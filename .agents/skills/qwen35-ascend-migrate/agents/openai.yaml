@@ -1,0 +1,4 @@
+interface:
+  display_name: "Qwen3.5 昇腾迁移"
+  short_description: "把 Qwen3.5 checkpoint 自动迁移到昇腾 NPU 并验证精度与性能"
+  default_prompt: "检查昇腾环境与 checkpoint，然后在 NPU 上加载模型、对齐 HF logits、跑算子测试并实测并发吞吐，产出迁移报告。"

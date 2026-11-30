@@ -22,7 +22,7 @@
 
 1. **全栈适配** —— MindSpeed-MM FSDP2 训练 + KV cache/批量调度的 OpenAI 兼容服务 + 250k 长上下文 + MTP 投机解码 + COCO 多模态 SFT + 科学 Agent 后训练。
 2. **Triton 算子深度优化** —— GDN chunk/prefill 中位 **10.56x**、decode **5.78x**，全部带原始 JSON/日志。
-3. **赛题核心 Skill** —— `.agents/skills/qwen35-ascend-migrate`：一条命令完成「环境门禁 → NPU 加载 → 真实推理 smoke → HF/NPU logits 对齐 → 5 项严格算子测试 → 并发 1/4/8 实测 → 机器可读报告」，失败即非零退出，**没有 CPU 回退，没有 mock 指标**。
+3. **赛题核心 Skill** —— `.agents/skills/qwen35-ascend-migrate`：一条命令完成「环境门禁 → NPU 加载 → 真实推理 smoke → HF/NPU logits 对齐 → 5 项严格算子测试 → 并发 1/4/8 实测 → 机器可读报告」，另有 `validate_dataset_precision.py` 在 COCO 数据集上验证微调精度（BLEU-4 / ROUGE-L / CIDEr）。失败即非零退出，**没有 CPU 回退，没有 mock 指标**。
 
 本仓库的纪律只有一条：**只引用本仓库某条命令能复现的数字**。旧的 AI 生成报告不是事实来源，修正后的数字在 `reports/`。
 
@@ -56,16 +56,16 @@ python3 .agents/skills/qwen35-ascend-migrate/scripts/deploy.py \
 
 ### Skill 可重定位
 
-Skill 自己会向上查找持有 `server.py` 且含 `mindspeed_mm/` 的目录作为仓库根，因此**不依赖固定目录深度**，以下两种放置方式都能直接跑：
+Skill 不依赖固定目录深度，解析顺序为：`--repo-root` / `QWEN35_REPO_ROOT`（显式优先）→ 便携副本自带的 `assets/repo/` → 向上查找持有 `server.py` 且含 `mindspeed_mm/` 的目录。因此以下放置方式都能直接跑：
 
 ```text
 <repo>/.agents/skills/qwen35-ascend-migrate/scripts/migrate.py
 <repo>/01_official/harness-challenge-2026/<Team>/<Skill>/scripts/migrate.py
 ```
 
-找不到时会列出搜索过的目录并退出，而不是把 `server.py` 指到错误路径。可用 `--repo-root` 或 `QWEN35_REPO_ROOT` 覆盖。
+找不到时会列出搜索过的目录并退出，而不是把 `server.py` 指到错误路径。
 
-Skill 不是独立脚本，它驱动本仓库的真实代码，需要旁边有：`server.py`、`mindspeed_mm/`、`evaluation/final/align_hf_logits.py`、`tests/test_npu_operators.py`。
+本仓内的这份是**开发副本**：不带 `assets/repo/`，直接用仓根的 `server.py` 与 `mindspeed_mm/`，单一事实来源、不会出现双份拷贝漂移。提交到 CANN 社区竞赛仓的那份是**便携副本**，带 `assets/repo/`（三个入口的机械 import 闭包，191 个 `.py`），可单独检出运行。除 `assets/repo/` 外两份完全一致。
 
 ## 目录结构
 
@@ -80,7 +80,11 @@ scenario/agentic/             app-idea 数据生成与训练配置
 scripts/                      复现、评测、检索、知识库脚本
 hydra_configs/                训练配置
 examples/                     MindSpeed-MM 示例与训练 yaml
-.agents/skills/qwen35-ascend-migrate/   【赛题核心】自动迁移/部署 Skill
+.agents/skills/qwen35-ascend-migrate/   【赛题核心】自动迁移/部署/精度验证 Skill
+  ├── scripts/                          migrate / deploy / validate_dataset_precision / check_env / _repo_root
+  ├── references/                       验收阈值 / 数字来源 / 环境与路径 / 数据集精度门
+  ├── agents/openai.yaml                接口元数据
+  └── logs/raw/                         一次保留的、可引用的真实运行
 .agents/skills/sciforge-*/              精简版 SciForge idea-stage skills
 .agents/skills/_sciforge_common/        确定性 SciForge 引擎
 frontend/sciforge-oss/       证据优先控制台（Qwen 提案 + critic + verifier）
