@@ -91,6 +91,22 @@ from a full checkout — it is not a standalone script:
 `[tool.setuptools.packages.find]`), so `import cann_ops` no longer depends on
 the current working directory.
 
+**This folder is the archive copy.** The CANN community competition repository
+accepts the Skill folder only; the code it drives lives in the award
+open-source repository. To run it, clone that repository and use this folder in
+place (or point `--repo-root` at the clone):
+
+```bash
+git clone https://gitcode.com/GewisLab/bukesiyi-sciforge.git
+# then either
+python3 bukesiyi-sciforge/.agents/skills/qwen35-ascend-migrate/scripts/migrate.py ...
+# or, with this archive copy checked out elsewhere
+python3 scripts/migrate.py --repo-root /path/to/bukesiyi-sciforge ...
+```
+
+Model weights are not committed anywhere; download a Qwen3.5-0.8B HuggingFace
+checkpoint and pass `--model-path` (see the open-source repository's README).
+
 ## One-click deployment and tuning
 
 `deploy.py` performs a real configuration sweep and leaves a persistent server:
