@@ -7,7 +7,7 @@
 | **赛队名称** | 不可思议 |
 | **作品名称** | SciForge-OSS |
 | **参赛赛道** | 2026 中国高校计算机大赛—人工智能创意赛 · 昇腾 AI 创新大赛（C4-AI Ascend） |
-| **参赛学校** | 南京大学 |
+| **参赛学校** | 天津商业大学 |
 | **代码仓库** | <https://gitcode.com/GewisLab/bukesiyi-sciforge> |
 | **许可证** | 代码 MIT；Qwen3.5 权重 Apache-2.0（见 `MODEL_README.md`） |
 

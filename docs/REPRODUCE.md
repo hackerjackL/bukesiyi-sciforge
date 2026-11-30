@@ -235,7 +235,7 @@ Both need a free `npu:0` and ~10 minutes each; they load and kill
 ## Clean-clone check
 
 ```bash
-git clone https://atomgit.com/GewisLab/qwen3_5_0.8B_ascend.git
+git clone https://gitcode.com/GewisLab/bukesiyi-sciforge.git
 cd qwen3_5_0.8B_ascend
 git lfs install && git lfs pull
 bash scripts/bootstrap.sh

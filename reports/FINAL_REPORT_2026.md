@@ -98,7 +98,7 @@ token 等价。最终模型部署按并发扩展性标定（`reports/experiments
 ## 7. 复现
 
 ```bash
-git clone https://atomgit.com/GewisLab/qwen3_5_0.8B_ascend.git
+git clone https://gitcode.com/GewisLab/bukesiyi-sciforge.git
 cd qwen3_5_0.8B_ascend
 git lfs install && git lfs pull
 bash scripts/bootstrap.sh          # base LFS + app-idea SFT release asset

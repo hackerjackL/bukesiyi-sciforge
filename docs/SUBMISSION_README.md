@@ -1,8 +1,8 @@
 # 2026 C4-AI 昇腾赛道 · 作品 README
 
-**作品名称**：Qwen3.5-0.8B 昇腾 NPU 全栈适配、科学 Agent 后训练与可审计创意筛选台  
-**团队名称**：昇腾智算队（南京大学）  
-**仓库**：https://atomgit.com/GewisLab/qwen3_5_0.8B_ascend  
+**作品名称**：SciForge-OSS —— Qwen3.5-0.8B 昇腾 NPU 全栈适配、科学 Agent 后训练与可审计创意筛选台  
+**团队名称**：不可思议（天津商业大学）  
+**仓库**：https://gitcode.com/GewisLab/bukesiyi-sciforge  
 **文档版本**：2026-10-24 final
 
 ## 1. 环境版本
@@ -119,7 +119,7 @@ SciForge-OSS 有三种工作模式，共用同一套证据引擎与 critic：
 ## 4. 复现步骤（从零）
 
 ```bash
-git clone https://atomgit.com/GewisLab/qwen3_5_0.8B_ascend.git
+git clone https://gitcode.com/GewisLab/bukesiyi-sciforge.git
 cd qwen3_5_0.8B_ascend
 git lfs install && git lfs pull
 bash scripts/bootstrap.sh
@@ -184,7 +184,7 @@ python3 evaluation/final/eval_public.py \
 
 ## 6. 仓库发布
 
-https://atomgit.com/GewisLab/qwen3_5_0.8B_ascend （`main` 分支；无待合并 PR）
+https://gitcode.com/GewisLab/bukesiyi-sciforge （`main` 分支；无待合并 PR）
 
 `main` 内含最终交付件、冻结评测、复现脚本与文档。
 
