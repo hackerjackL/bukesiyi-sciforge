@@ -1,0 +1,123 @@
+{
+ "schema_version": "1.0",
+ "source": "arxiv-api",
+ "query": "coral reef bleaching prediction",
+ "resolved_query": "coral reef bleaching prediction",
+ "resolve_method": "passthrough-en",
+ "retrieved_at": "2026-10-26T15:45:05+00:00",
+ "papers": [
+  {
+   "id": "2604.13131",
+   "title": "Depth-Resolved Coral Reef Thermal Fields from Satellite SST and Sparse In-Situ Loggers Using Physics-Informed Neural Networks",
+   "authors": [
+    "Alzayat Saleh",
+    "Mostafa Rahimi Azghadi"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "categories": [
+    "cs.LG",
+    "cs.CV"
+   ],
+   "url": "https://arxiv.org/abs/2604.13131",
+   "doi": "10.48550/arXiv.2604.13131",
+   "abstract": "Satellite sea surface temperature (SST) products underpin global coral bleaching monitoring, yet they measure only the ocean skin. Corals inhabit depths from the shallows to beyond 20 metres, where temperatures can be 1-3°C cooler than the surface; applying satellite SST uniformly to all depths therefore overestimates subsurface thermal stress. We present a physics-informed neural network (PINN) that fuses NOAA Coral Reef Watch SST with sparse in-situ temperature loggers within the one-dimensional vertical heat equation, enforcing SST as a hard surface boundary condition and jointly learning effective thermal diffusivity (\\k{appa}) and light attenuation (Kd). Validated across four Great Barrier Reef sites (30 holdout experiments), the PINN achieves 0.25-1.38°C RMSE at unseen depths. Under extreme sparsity (three training depths), the PINN maintains 0.27°C RMSE at the 5 metre holdout and 0.32°C at the 9.1 metre holdout, where statistical baselines collapse to >1.8°C; it outperforms a physics-only finite-difference baseline in 90% of experiments. Depth-resolved Degree Heating Day (DHD) profiles show that thermal stress attenuates with depth: at Davies Reef, DHD drops from 0.29 at the surface to zero by 10.7 metres, consistent with logger observations, while satellite DHD remains constant at 0.31 across all depths. However, the PINN underestimates absolute DHD at shallow depths because its smooth predictions attenuate the short-duration peaks that drive threshold exceedances; PINN DHD values should be interpreted as conservative lower bounds on depth-resolved stress. These results demonstrate that physics-constrained fusion of satellite SST with sparse loggers can extend bleaching assessment to the depth dimension using existing observational infrastructure.",
+   "limitations": ""
+  },
+  {
+   "id": "2111.04003",
+   "title": "Predictive Model for Gross Community Production Rate of Coral Reefs using Ensemble Learning Methodologies",
+   "authors": [
+    "Umanandini S",
+    "Rishivardhan M",
+    "Aouthithiye Barathwaj SR Y",
+    "Jasline Augusta J",
+    "Shrirang Sapate",
+    "Reenasree S",
+    "Vigneash M"
+   ],
+   "year": 2021,
+   "venue": "arXiv",
+   "categories": [
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2111.04003",
+   "doi": "10.48550/arXiv.2111.04003",
+   "abstract": "Coral reefs play a vital role in maintaining the ecological balance of the marine ecosystem. Various marine organisms depend on coral reefs for their existence and their natural processes. Coral reefs provide the necessary habitat for reproduction and growth for various exotic species of the marine ecosystem. In this article, we discuss the most important parameters which influence the lifecycle of coral and coral reefs such as ocean acidification, deoxygenation and other physical parameters such as flow rate and surface area. Ocean acidification depends on the amount of dissolved Carbon dioxide (CO2). This is due to the release of H+ ions upon the reaction of the dissolved CO2 gases with the calcium carbonate compounds in the ocean. Deoxygenation is another problem that leads to hypoxia which is characterized by a lesser amount of dissolved oxygen in water than the required amount for the existence of marine organisms. In this article, we highlight the importance of physical parameters such as flow rate which influence gas exchange, heat dissipation, bleaching sensitivity, nutrient supply, feeding, waste and sediment removal, growth and reproduction. In this paper, we also bring out these important parameters and propose an ensemble machine learning-based model for analyzing these parameters and provide better rates that can help us to understand and suitably improve the ocean composition which in turn can eminently improve the sustainability of the marine ecosystem, mainly the coral reefs",
+   "limitations": ""
+  },
+  {
+   "id": "1808.05298",
+   "title": "Monitoring through many eyes: Integrating disparate datasets to improve monitoring of the Great Barrier Reef",
+   "authors": [
+    "Erin E Peterson",
+    "Edgar Santos-Fernández",
+    "Carla Chen",
+    "Sam Clifford",
+    "Julie Vercelloni",
+    "Alan Pearse",
+    "Ross Brown",
+    "Bryce Christensen",
+    "Allan James",
+    "Ken Anthony",
+    "Jennifer Loder",
+    "Manuel González-Rivero",
+    "Chris Roelfsema",
+    "M. Julian Caley",
+    "Tomasz Bednarz",
+    "Kerrie Mengersen"
+   ],
+   "year": 2018,
+   "venue": "arXiv",
+   "categories": [
+    "stat.AP"
+   ],
+   "url": "https://arxiv.org/abs/1808.05298",
+   "doi": "10.48550/arXiv.1808.05298",
+   "abstract": "Numerous organisations collect data in the Great Barrier Reef (GBR), but they are rarely analysed together due to different program objectives, methods, and data quality. We developed a weighted spatiotemporal Bayesian model and used it to integrate image based hard coral data collected by professional and citizen scientists, who captured and or classified underwater images. We used the model to predict coral cover across the GBR with estimates of uncertainty; thus filling gaps in space and time where no data exist. Additional data increased the models predictive ability by 43 percent, but did not affect model inferences about pressures (e.g. bleaching and cyclone damage). Thus, effective integration of professional and high-volume citizen data could enhance the capacity and cost efficiency of monitoring programs. This general approach is equally viable for other variables collected in the marine environment or other ecosystems; opening up new opportunities to integrate data and provide pathways for community engagement and stewardship.",
+   "limitations": ""
+  },
+  {
+   "id": "2201.13111",
+   "title": "Statistical Downscaling of Model Projections with Multivariate Basis Graphical Lasso",
+   "authors": [
+    "Ayesha Ekanayaka",
+    "Emily Kang",
+    "Peter Kalmus",
+    "Amy Braverman"
+   ],
+   "year": 2022,
+   "venue": "arXiv",
+   "categories": [
+    "stat.ME",
+    "stat.AP"
+   ],
+   "url": "https://arxiv.org/abs/2201.13111",
+   "doi": "10.48550/arXiv.2201.13111",
+   "abstract": "We describe an improved statistical downscaling method for Earth science applications using multivariate Basis Graphical Lasso (BGL). We demonstrate our method using a case study of sea surface temperature (SST) projections from CMIP6 Earth system models, which has direct applications for studies of multi-decadal projections of coral reef bleaching. We find that the BGL downscaling method is computationally tractable for large data sets, and that mean squared predictive error is roughly 8% lower than the current state-of-the-art interpolation-based statistical downscaling method. Finally, unlike most ofthe currently available methods, BGL downscaling produces uncertainty estimates. Our novel method can be applied to any model output variable for which corresponding higher-resolution observational data is available.",
+   "limitations": ""
+  },
+  {
+   "id": "2505.17483",
+   "title": "Hyperspectral in situ remote sensing of water surface nitrate in the Fitzroy River estuary, Queensland, Australia, using deep learning",
+   "authors": [
+    "Yiqing Guo",
+    "Nagur Cherukuru",
+    "Eric Lehmann",
+    "S. L. Kesav Unnithan",
+    "Gemma Kerrisk",
+    "Tim Malthus",
+    "Faisal Islam"
+   ],
+   "year": 2025,
+   "venue": "arXiv",
+   "categories": [
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2505.17483",
+   "doi": "10.48550/arXiv.2505.17483",
+   "abstract": "Nitrate ($\\text{NO}_3^-$) is a form of dissolved inorganic nitrogen derived primarily from anthropogenic sources. The recent increase in river-discharged nitrate poses a major risk for coral bleaching in the Great Barrier Reef (GBR) lagoon. Although nitrate is an optically inactive (i.e., colourless) constituent, previous studies have demonstrated there is an indirect, non-causal relationship between water surface nitrate and water-leaving reflectance that is mediated through optically active water quality parameters such as total suspended solids and coloured dissolved organic matter. This work aims to advance our understanding of this relationship with an effort to measure time-series nitrate and simultaneous hyperspectral reflectance at the Fitzroy River estuary, Queensland, Australia. Time-series observations revealed periodic cycles in nitrate loads due to the tidal influence in the estuarine study site. The water surface nitrate loads were predicted from hyperspectral reflectance and water salinity measurements, with hyperspectral reflectance indicating the concentrations of optically active variables and salinity indicating the mixing of river water and seawater proportions. The accuracy assessment of model-predicted nitrate against in-situ measured nitrate values showed that the predicted nitrate values correlated well with the ground-truth data, with an $R^2$ score of 0.86, and an RMSE of 0.03 mg/L. This work demonstrates the feasibility of predicting water surface nitrate from hyperspectral reflectance and salinity measurements.",
+   "limitations": ""
+  }
+ ]
+}

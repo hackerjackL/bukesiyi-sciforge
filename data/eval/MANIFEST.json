@@ -1,0 +1,78 @@
+{
+ "schema": 1,
+ "generated_at": "2026-10-23T05:44:02+00:00",
+ "source_root": "/workspace/agentic_data",
+ "output_dir": "data/eval",
+ "format": {
+  "records": [
+   "id",
+   "input",
+   "ref"
+  ],
+  "encoding": "utf-8",
+  "json": "ensure_ascii=False, indent=1"
+ },
+ "freeze_command": "AGENTIC_DATA=/workspace/agentic_data python3 scripts/freeze_eval_slices.py",
+ "slices": {
+  "scitldr_test618.json": {
+   "dataset": "scitldr",
+   "loader": "load_scitldr(618)",
+   "count": 618,
+   "sha256": "910078464c1d583708665a141818fa2199486f43cad8976c229efc25f09a4df8",
+   "bytes": 1011335,
+   "source_paths": [
+    "/workspace/agentic_data/scitldr/Abstract/test/0000.parquet"
+   ],
+   "freeze_command": "AGENTIC_DATA=/workspace/agentic_data python3 scripts/freeze_eval_slices.py",
+   "eval_command": "python3 evaluation/final/eval_public.py --dataset scitldr --limit 618 --slice data/eval/scitldr_test618.json --tag frozen"
+  },
+  "qasper_val661.json": {
+   "dataset": "qasper",
+   "loader": "load_qasper(661)",
+   "count": 661,
+   "sha256": "000534fda25776d3ae583ea40eeacfc48c8e79ff8663562fe0fb5042faeacda4",
+   "bytes": 841008,
+   "source_paths": [
+    "/workspace/agentic_data/qasper/qasper/validation/0000.parquet"
+   ],
+   "freeze_command": "AGENTIC_DATA=/workspace/agentic_data python3 scripts/freeze_eval_slices.py",
+   "eval_command": "python3 evaluation/final/eval_public.py --dataset qasper --limit 661 --slice data/eval/qasper_val661.json --tag frozen"
+  },
+  "proposals_190.json": {
+   "dataset": "proposals",
+   "loader": "load_proposals(190, offset=1200)",
+   "count": 190,
+   "sha256": "8b94b0cfa88a552a60073c5077bc7cfcc92b90a6e07cc3dfe7f040352042404b",
+   "bytes": 1195514,
+   "source_paths": [
+    "/workspace/agentic_data/arxiv_research_proposals/train_cot.jsonl"
+   ],
+   "freeze_command": "AGENTIC_DATA=/workspace/agentic_data python3 scripts/freeze_eval_slices.py",
+   "eval_command": "python3 evaluation/final/eval_public.py --dataset proposals --limit 190 --proposal-offset 1200 --slice data/eval/proposals_190.json --tag frozen"
+  },
+  "openreview_95.json": {
+   "dataset": "openreview",
+   "loader": "load_openreview(100)",
+   "count": 95,
+   "sha256": "3878ab5cd80bb16d1b5266038952ee5c1c5cb63f00bb5d75f83c573885bb637d",
+   "bytes": 182653,
+   "source_paths": [
+    "/workspace/agentic_data/openreview_papers_reviews/data/train-*.parquet"
+   ],
+   "freeze_command": "AGENTIC_DATA=/workspace/agentic_data python3 scripts/freeze_eval_slices.py",
+   "eval_command": "python3 evaluation/final/eval_public.py --dataset openreview --limit 100 --slice data/eval/openreview_95.json --tag frozen"
+  },
+  "coco_caption_refs200.json": {
+   "dataset": "coco_caption",
+   "loader": "captions_train2017 filtered to the 200 val images",
+   "count": 200,
+   "sha256": "f4a270686ab57a446d58fd2cab613e2015b088c5437c167ac19fc98e54242923",
+   "bytes": 68843,
+   "source_paths": [
+    "data/COCO/annotations/captions_train2017.json"
+   ],
+   "freeze_command": "python3 (see data/COCO/README.md; refs match reports/final/coco_official_caption.json rows)",
+   "eval_command": "python3 evaluation/final/eval_coco_official.py --tag caption"
+  }
+ }
+}

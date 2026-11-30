@@ -1,0 +1,41 @@
+{
+  "device": "npu:0",
+  "dtype": "bfloat16",
+  "note": "decode-time GDN recurrence; the chunk kernel covers prefill. T=1 is the single-token decode step, T=2 is the MTP verify forward. Median of repeats x 50 iterations.",
+  "results": [
+    {
+      "tokens_per_call": 1,
+      "shape": "B=1,H=16,dk=128,dv=128",
+      "eager_ms_median": 0.633,
+      "triton_ms_median": 0.1095,
+      "speedup": 5.78,
+      "out_max_abs": 0.00195312,
+      "state_max_abs": 0.00462592,
+      "out_cosine": 0.999995,
+      "passed": true
+    },
+    {
+      "tokens_per_call": 2,
+      "shape": "B=1,H=16,dk=128,dv=128",
+      "eager_ms_median": 1.0392,
+      "triton_ms_median": 0.1108,
+      "speedup": 9.38,
+      "out_max_abs": 0.00195312,
+      "state_max_abs": 0.00615048,
+      "out_cosine": 0.999994,
+      "passed": true
+    },
+    {
+      "tokens_per_call": 4,
+      "shape": "B=1,H=16,dk=128,dv=128",
+      "eager_ms_median": 1.3607,
+      "triton_ms_median": 0.1065,
+      "speedup": 12.78,
+      "out_max_abs": 0.00195312,
+      "state_max_abs": 0.00594351,
+      "out_cosine": 0.999994,
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

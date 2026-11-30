@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qwen3_5_0.8B_ascend"
+version = "1.1.0"
+description = "Qwen3.5-0.8B Ascend NPU 适配项目（MindSpeed-MM 框架集成）"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+    "torch>=2.2.0",
+    "torch-npu>=2.2.0",
+    "transformers>=4.40.0",
+    "safetensors>=0.4.0",
+    "pillow>=10.0.0",
+    "numpy>=1.24.0",
+]
+
+[project.scripts]
+mm-convert = "mindspeed_mm.checkpoint.convert_cli:main"
+
+[tool.setuptools.packages.find]
+# cann_ops is imported as `import cann_ops` by tests/test_npu_operators.py and
+# tests/triton/*. It used to work only when the cwd happened to be the repo
+# root; listing it here makes `pip install -e .` install it like mindspeed_mm.
+include = ["mindspeed_mm*", "cann_ops*"]
+exclude = ["tests*", "examples*"]

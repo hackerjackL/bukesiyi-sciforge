@@ -1,0 +1,43 @@
+{
+  "note": "Capacity (prefill time) and quality (needle retrieval) are separate claims. A miss here is reported as a limitation.",
+  "depth": 0.5,
+  "results": [
+    {
+      "requested_tokens": 8192,
+      "actual_tokens": 8165,
+      "depth": 0.5,
+      "code": "ZX-224906-QY",
+      "output": "ZX-224906-QY",
+      "exact": true,
+      "secs": 2.69
+    },
+    {
+      "requested_tokens": 32768,
+      "actual_tokens": 32742,
+      "depth": 0.5,
+      "code": "ZX-435003-QY",
+      "output": "ZX-435003-QY",
+      "exact": true,
+      "secs": 10.17
+    },
+    {
+      "requested_tokens": 131072,
+      "actual_tokens": 131048,
+      "depth": 0.5,
+      "code": "ZX-626925-QY",
+      "output": "ZX-626925-QY",
+      "exact": true,
+      "secs": 43.74
+    },
+    {
+      "requested_tokens": 262144,
+      "actual_tokens": 262103,
+      "depth": 0.5,
+      "code": "ZX-636685-QY",
+      "output": "ZX-636685-QY",
+      "exact": true,
+      "secs": 100.02
+    }
+  ],
+  "pass_rate": 1.0
+}

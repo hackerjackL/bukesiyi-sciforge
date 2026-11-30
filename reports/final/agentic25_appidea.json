@@ -1,0 +1,966 @@
+{
+  "aggregate": {
+    "tag": "new25",
+    "n_groups": 25,
+    "elapsed_sec": 944.2,
+    "tasks": {
+      "survey": {
+        "n": 25,
+        "valid_n": 25,
+        "json_valid": 1.0,
+        "schema_ok": 1.0,
+        "citation_ok": 1.0,
+        "quote_ok": 0.98,
+        "copy_rate": 0.0,
+        "ref_token_f1": 0.491
+      },
+      "gaps": {
+        "n": 25,
+        "valid_n": 25,
+        "json_valid": 1.0,
+        "schema_ok": 1.0,
+        "citation_ok": 1.0
+      },
+      "ideas": {
+        "n": 25,
+        "valid_n": 25,
+        "json_valid": 1.0,
+        "schema_ok": 1.0,
+        "citation_ok": 1.0
+      },
+      "critic": {
+        "n": 25,
+        "valid_n": 24,
+        "json_valid": 0.96,
+        "schema_ok": 0.96,
+        "citation_ok": 0.96,
+        "verdict_match_ref": 0.833
+      }
+    }
+  },
+  "rows": [
+    {
+      "group_id": 0,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 91.05,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.532
+        },
+        "gaps": {
+          "secs": 68.25,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 82.8,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 39.76,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 1,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 96.01,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.432
+        },
+        "gaps": {
+          "secs": 63.75,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 81.61,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 49.62,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 2,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 164.83,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.867
+        },
+        "gaps": {
+          "secs": 138.53,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 190.08,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "json_valid": false,
+          "schema_ok": false,
+          "citation_ok": false,
+          "error": "JSONDecodeError: Expecting ',' delimiter: line 1 column 436 (char 435)"
+        }
+      }
+    },
+    {
+      "group_id": 3,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 136.15,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.868
+        },
+        "gaps": {
+          "secs": 111.3,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 156.21,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 146.4,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": false
+        }
+      }
+    },
+    {
+      "group_id": 4,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 152.09,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.629
+        },
+        "gaps": {
+          "secs": 104.82,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 139.28,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 94.14,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 5,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 159.43,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 0.75,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.281
+        },
+        "gaps": {
+          "secs": 121.63,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 172.62,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 138.45,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 6,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 155.68,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.438
+        },
+        "gaps": {
+          "secs": 91.02,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 2
+        },
+        "ideas": {
+          "secs": 121.89,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 118.45,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 7,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 148.03,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 0.75,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.311
+        },
+        "gaps": {
+          "secs": 109.56,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 119.35,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 110.67,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 8,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 162.2,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.171
+        },
+        "gaps": {
+          "secs": 90.69,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 127.86,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 96.78,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": false
+        }
+      }
+    },
+    {
+      "group_id": 9,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 121.97,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.578
+        },
+        "gaps": {
+          "secs": 106.8,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 159.69,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 90.94,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 10,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 118.54,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.376
+        },
+        "gaps": {
+          "secs": 95.11,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 137.99,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 113.43,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 11,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 129.88,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.531
+        },
+        "gaps": {
+          "secs": 119.72,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 2
+        },
+        "ideas": {
+          "secs": 153.23,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 126.97,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 12,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 136.32,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.415
+        },
+        "gaps": {
+          "secs": 91.93,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 118.37,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 87.55,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 13,
+      "n_papers": 3,
+      "tasks": {
+        "survey": {
+          "secs": 110.76,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.468
+        },
+        "gaps": {
+          "secs": 86.45,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 121.05,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 112.27,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 14,
+      "n_papers": 3,
+      "tasks": {
+        "survey": {
+          "secs": 122.72,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.268
+        },
+        "gaps": {
+          "secs": 109.37,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 138.71,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 112.0,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": false
+        }
+      }
+    },
+    {
+      "group_id": 15,
+      "n_papers": 3,
+      "tasks": {
+        "survey": {
+          "secs": 124.84,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.886
+        },
+        "gaps": {
+          "secs": 119.95,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 139.25,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 91.37,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 16,
+      "n_papers": 3,
+      "tasks": {
+        "survey": {
+          "secs": 97.04,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.284
+        },
+        "gaps": {
+          "secs": 108.69,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 105.85,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 83.98,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 17,
+      "n_papers": 3,
+      "tasks": {
+        "survey": {
+          "secs": 125.58,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.391
+        },
+        "gaps": {
+          "secs": 130.4,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 156.98,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 121.25,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 18,
+      "n_papers": 3,
+      "tasks": {
+        "survey": {
+          "secs": 123.11,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.617
+        },
+        "gaps": {
+          "secs": 96.12,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 2
+        },
+        "ideas": {
+          "secs": 150.06,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 103.46,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 19,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 141.91,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.535
+        },
+        "gaps": {
+          "secs": 94.82,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 139.72,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 101.02,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 20,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 140.31,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.182
+        },
+        "gaps": {
+          "secs": 135.18,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 155.33,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 117.38,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 21,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 119.46,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.73
+        },
+        "gaps": {
+          "secs": 128.77,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 113.37,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 103.23,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 22,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 142.54,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.526
+        },
+        "gaps": {
+          "secs": 107.67,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 153.37,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 98.87,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": false
+        }
+      }
+    },
+    {
+      "group_id": 23,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 146.27,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.618
+        },
+        "gaps": {
+          "secs": 104.42,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 126.07,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 106.13,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    },
+    {
+      "group_id": 24,
+      "n_papers": 4,
+      "tasks": {
+        "survey": {
+          "secs": 116.88,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "quote_ok": 1.0,
+          "copy_rate": 0.0,
+          "ref_token_f1": 0.349
+        },
+        "gaps": {
+          "secs": 93.22,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_gaps": 3
+        },
+        "ideas": {
+          "secs": 138.51,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "n_ideas": 3
+        },
+        "critic": {
+          "secs": 112.58,
+          "json_valid": true,
+          "schema_ok": true,
+          "citation_ok": true,
+          "verdict": "weak",
+          "verdict_match_ref": true
+        }
+      }
+    }
+  ]
+}

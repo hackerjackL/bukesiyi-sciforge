@@ -1,0 +1,164 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-25T14:02:47+00:00",
+  "problem_anchor": "What shared retrieval bottleneck appears across these four local papers, and which minimal ablation separates memory limits from attention limits?",
+  "gaps": [
+    {
+      "gap_id": "GAP-01",
+      "gap_type": "generalization_blank",
+      "statement": "P1 reports the limitation: First, we identify a key limitation of prior models: the ability to efficiently select data in an input-dependent manner (i.e. focus on or ignore particular inputs). No verified method in the supplied corpus is shown to remove this limitation.",
+      "evidence": [
+        "@P1"
+      ],
+      "source_paper_ids": [
+        "P1"
+      ],
+      "priority": "high",
+      "confidence": "stated",
+      "origin": "stated_limitation",
+      "status": "open",
+      "anchor_terms": [
+        "first",
+        "identify",
+        "key",
+        "prior",
+        "ability",
+        "efficiently",
+        "select",
+        "input-dependent"
+      ],
+      "anchor_question": "Does the result in @P1 generalize beyond its reported setting?",
+      "suggested_perspectives": [
+        "computational",
+        "empirical",
+        "qualitative"
+      ]
+    },
+    {
+      "gap_id": "GAP-02",
+      "gap_type": "method_blank",
+      "statement": "P2 reports the limitation: However, the efficiency of attention-based models is bottle-necked during inference by the KV-cache’s aggressive memory consumption. No verified method in the supplied corpus is shown to remove this limitation.",
+      "evidence": [
+        "@P2"
+      ],
+      "source_paper_ids": [
+        "P2"
+      ],
+      "priority": "high",
+      "confidence": "stated",
+      "origin": "stated_limitation",
+      "status": "open",
+      "anchor_terms": [
+        "efficiency",
+        "attention-based",
+        "bottle-necked",
+        "inference",
+        "kv-cache",
+        "aggressive",
+        "memory",
+        "consumption"
+      ],
+      "anchor_question": "Can the method family evidenced by @P2 be extended to cover the stated setting?",
+      "suggested_perspectives": [
+        "theoretical",
+        "computational",
+        "empirical"
+      ]
+    },
+    {
+      "gap_id": "GAP-03",
+      "gap_type": "unsolved_node",
+      "statement": "P3 reports the limitation: However, these models still underperform transformers especially on tasks that require in-context retrieval. No verified method in the supplied corpus is shown to remove this limitation.",
+      "evidence": [
+        "@P3"
+      ],
+      "source_paper_ids": [
+        "P3"
+      ],
+      "priority": "medium",
+      "confidence": "stated",
+      "origin": "stated_limitation",
+      "status": "open",
+      "anchor_terms": [
+        "underperform",
+        "transformers",
+        "especially",
+        "tasks",
+        "require",
+        "in-context",
+        "retrieval"
+      ],
+      "anchor_question": "What mechanism or method can resolve the open problem evidenced by @P3?",
+      "suggested_perspectives": [
+        "theoretical",
+        "computational",
+        "qualitative",
+        "empirical"
+      ]
+    },
+    {
+      "gap_id": "GAP-04",
+      "gap_type": "method_blank",
+      "statement": "P4 reports the limitation: Linear Transformers have gained attention as efficient alternatives to standard Transformers, but their performance in retrieval and long-context tasks has been limited. No verified method in the supplied corpus is shown to remove this limitation.",
+      "evidence": [
+        "@P4"
+      ],
+      "source_paper_ids": [
+        "P4"
+      ],
+      "priority": "high",
+      "confidence": "stated",
+      "origin": "stated_limitation",
+      "status": "open",
+      "anchor_terms": [
+        "transformers",
+        "linear",
+        "gained",
+        "attention",
+        "efficient",
+        "alternatives",
+        "standard",
+        "retrieval"
+      ],
+      "anchor_question": "Can the method family evidenced by @P4 be extended to cover the stated setting?",
+      "suggested_perspectives": [
+        "theoretical",
+        "computational",
+        "empirical"
+      ]
+    },
+    {
+      "gap_id": "GAP-05",
+      "gap_type": "method_blank",
+      "statement": "The method family of @P3 (linear, transformers) has not been evaluated under the limitation reported by @P4: Linear Transformers have gained attention as efficient alternatives to standard Transformers, but their performance in retrieval and long-context tasks has been limited. This is a candidate connection, not a validated gap.",
+      "evidence": [
+        "@P3",
+        "@P4"
+      ],
+      "source_paper_ids": [
+        "P3",
+        "P4"
+      ],
+      "priority": "low",
+      "confidence": "low",
+      "origin": "cross_paper_connection",
+      "status": "open",
+      "anchor_terms": [
+        "transformers",
+        "linear",
+        "family",
+        "gained",
+        "attention",
+        "efficient",
+        "alternatives",
+        "standard"
+      ],
+      "anchor_question": "Can the method family evidenced by @P3, @P4 be extended to cover the stated setting?",
+      "suggested_perspectives": [
+        "theoretical",
+        "computational",
+        "empirical"
+      ]
+    }
+  ]
+}

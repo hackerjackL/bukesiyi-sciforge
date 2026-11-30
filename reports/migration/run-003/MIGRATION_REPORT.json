@@ -1,0 +1,187 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-06T18:59:17+00:00",
+  "status": "ok",
+  "model_path": "/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export",
+  "device": "npu:0",
+  "out_dir": "/workspace/qwen3_5_0.8B_ascend/reports/migration/run-003",
+  "ascend_env": {
+    "loaded": true,
+    "source": "already-set"
+  },
+  "git_commit": "ee238098fb20b54163ab8df003fb7edc038fab78",
+  "skill_version": "1.1.0",
+  "steps": [
+    {
+      "name": "environment_and_model",
+      "ok": true,
+      "code": 0,
+      "duration_s": 9.61,
+      "stdout": "{\n  \"status\": \"ok\",\n  \"device\": \"npu:0\",\n  \"ascend_env\": {\n    \"loaded\": true,\n    \"source\": \"already-set\"\n  },\n  \"npu_smi\": {\n    \"ok\": true,\n    \"code\": 0,\n    \"stdout\": \"+------------------------------------------------------------------------------------------------------------------+\\n| npu-smi 26.1.1                              Version: 26.1.1                                                      |\\n+---------------------------+---------------+----------------------------------------------------------------------+\\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\\n| Chip  Phy-ID              | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\\n+===========================+===============+======================================================================+\\n| 4     Ascend910           | OK            | 165.8                44                      0    / 0                |\\n| 0     8                   | 0000:8D:00.0  | 0                    0    / 0                3121 / 65536            |\\n+------------------------------------------------------------------------------------------------------------------+\\n| 4     Ascend910           | OK            | -                    44                      0    / 0                |\\n| 1     9                   | 0000:8F:00.0  | 0                    0    / 0                2883 / 65536            |\\n+===========================+===============+======================================================================+\\n+---------------------------+---------------+----------------------------------------------------------------------+\\n| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |\\n+===========================+===============+======================================================================+\\n| No running processes found in NPU 4                                                                              |\\n+===========================+===============+======================================================================+\\n\",\n    \"stderr\": \"\"\n  },\n  \"model\": {\n    \"path\": \"/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export\",\n    \"exists\": true,\n    \"config\": true,\n    \"weights\": [\n      {\n        \"name\": \"model.safetensors\",\n        \"bytes\": 2214590296,\n        \"sha256\": \"6f77d663887cf201ca964baadbe6542346888e5e6cb355a994f7b91da88e70d7\"\n      }\n    ],\n    \"model_type\": \"qwen3_5\",\n    \"architectures\": [\n      \"Qwen3_5ForConditionalGeneration\"\n    ],\n    \"num_hidden_layers\": 24,\n    \"vocab_size\": 248320,\n    \"hidden_size\": 1024\n  },\n  \"python\": \"3.12.13\",\n  \"packages\": {\n    \"torch\": \"2.7.1+cpu\",\n    \"torch_npu\": \"2.7.1.post10\",\n    \"transformers\": \"5.13.1\",\n    \"triton\": \"3.2.0\"\n  },\n  \"npu_available\": true,\n  \"npu_count\": 2\n}\n",
+      "stderr": ""
+    },
+    {
+      "name": "migration_manifest",
+      "ok": true,
+      "duration_s": 0.0,
+      "path": "/workspace/qwen3_5_0.8B_ascend/reports/migration/run-003/MIGRATION_MANIFEST.json"
+    },
+    {
+      "name": "npu_server_start",
+      "ok": true,
+      "duration_s": 228.07,
+      "port": 36131,
+      "model_id": "qwen3.5-0.8b",
+      "server_log": "/workspace/qwen3_5_0.8B_ascend/reports/migration/run-003/server.log"
+    },
+    {
+      "name": "npu_inference_smoke",
+      "ok": true,
+      "expected": "ready",
+      "duration_s": 0.11,
+      "text": "ready",
+      "prompt_tokens": 20,
+      "completion_tokens": 1,
+      "latency_s": 0.11
+    },
+    {
+      "name": "hf_logits_alignment",
+      "ok": true,
+      "code": 0,
+      "duration_s": 99.34,
+      "stdout": "onv1d use NPU triton ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:36,949 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,074 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,074 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,199 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,199 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,434 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,434 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,558 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,558 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,683 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:37,683 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:58,259 WARNING [mindspeed_mm.fsdp.distributed.parallel_state:340] => Parallel state has not been initialized. returning default Single-process state.\n[Rank 0 | Local Rank 0] 2026-11-06 19:03:58,267 INFO [mindspeed_mm.fsdp.distributed.parallel_state:87] => Parallel state initialized:\n [dp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('dp',)) \n[cp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('cp',)) \n[ulysses] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('ulysses',)) \n[ring] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('ring',)) \n[tp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('tp',)) \n[edp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('edp',)) \n[efsdp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('efsdp',)) \n[ep] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('ep',)) \n[fsdp] = True | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('dp_shard_cp',)) \n\n[info] loading HF reference\n{\n  \"model_path\": \"/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export\",\n  \"device\": \"npu:0\",\n  \"prompt\": \"A research group studies efficient long-context attention on Ascend NPUs. Summarize the core trade-off between memory, latency and accuracy in one paragraph.\",\n  \"tokens\": 31,\n  \"repo_impl\": \"mindspeed_mm.fsdp.models.qwen3_5\",\n  \"hf_impl\": \"transformers.models.qwen3_5\",\n  \"repo_gdn\": \"triton\",\n  \"repo_attn\": \"sdpa\",\n  \"hf_attn\": \"sdpa\",\n  \"max_abs\": 0.3125,\n  \"mean_abs\": 0.03316419944167137,\n  \"rel_l2\": 0.013174762018024921,\n  \"cosine\": 0.9997972846031189,\n  \"top1_agreement\": 0.9354838728904724,\n  \"top5_overlap\": 1.0,\n  \"finite\": true,\n  \"thresholds\": {\n    \"cosine_min\": 0.999,\n    \"rel_l2_max\": 0.02,\n    \"top1_min\": 0.93,\n    \"top5_overlap_min\": 1.0\n  },\n  \"note\": \"bf16 end-to-end comparison; the repo GDN kernel and the HF torch fallback are independent implementations, so a small logit delta is expected. Kernel-level rel_l2 is 4.99e-4.\",\n  \"passed\": true\n}\nwrote /workspace/qwen3_5_0.8B_ascend/reports/migration/run-003/hf_alignment.json\n",
+      "stderr": "**********************\n    \n  warnings.warn(msg, ImportWarning)\n/usr/local/python3.12.13/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:311: RuntimeWarning: torch.jit.script and torch.jit.script_method will be disabled by transfer_to_npu, which currently does not support them, if you need to enable them, please do not use transfer_to_npu.\n  warnings.warn(msg, RuntimeWarning)\nUsing /root/.cache/torch_extensions/py312_cpu as PyTorch extensions root...\n/usr/local/python3.12.13/lib/python3.12/site-packages/wandb/analytics/sentry.py:90: SentryHubDeprecationWarning: `sentry_sdk.Hub` is deprecated and will be removed in a future major release. Please consult our 1.x to 2.x migration guide for details on how to migrate `Hub` usage to the new API: https://docs.sentry.io/platforms/python/migration/1.x-to-2.x\n  self.hub = sentry_sdk.Hub(client)\n/opt/MindSpeed-26.1/mindspeed/patch_utils.py:129: UserWarning: Torchaudio's I/O functions now support par-call bakcend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the udnerlying implementation directly.\n  if self.orig_func_name is not None and hasattr(value, self.orig_func_name) \\\n/opt/MindSpeed-26.1/mindspeed/patch_utils.py:129: DeprecationWarning: version is deprecated and will be removed in Python 3.14\n  if self.orig_func_name is not None and hasattr(value, self.orig_func_name) \\\n/opt/MindSpeed-26.1/mindspeed/core/tensor_parallel/tp_2d/layernorm_2d.py:88: FutureWarning: `torch_npu.npu.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='npu')` instead.\n  @custom_fwd\n/opt/MindSpeed-26.1/mindspeed/core/tensor_parallel/tp_2d/layernorm_2d.py:147: FutureWarning: `torch_npu.npu.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='npu')` instead.\n  @custom_bwd\n/opt/MindSpeed-26.1/mindspeed/core/tensor_parallel/tp_2d/rms_norm_2d.py:66: FutureWarning: `torch_npu.npu.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='npu')` instead.\n  @custom_fwd\n/opt/MindSpeed-26.1/mindspeed/core/tensor_parallel/tp_2d/rms_norm_2d.py:87: FutureWarning: `torch_npu.npu.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='npu')` instead.\n  @custom_bwd\n[rank0]:[W1106 19:03:58.021949850 TensorFactories.cpp:423] Warning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (function operator())\n[transformers] The fast path is not available because one of the required library is not installed. Falling back to torch implementation. To install follow https://github.com/fla-org/flash-linear-attention#installation and https://github.com/Dao-AILab/causal-conv1d\n\nLoading weights:   0%|          | 0/474 [00:00<?, ?it/s]\nLoading weights: 100%|██████████| 474/474 [00:00<00:00, 10184.47it/s]\n",
+      "metrics": {
+        "model_path": "/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export",
+        "device": "npu:0",
+        "prompt": "A research group studies efficient long-context attention on Ascend NPUs. Summarize the core trade-off between memory, latency and accuracy in one paragraph.",
+        "tokens": 31,
+        "repo_impl": "mindspeed_mm.fsdp.models.qwen3_5",
+        "hf_impl": "transformers.models.qwen3_5",
+        "repo_gdn": "triton",
+        "repo_attn": "sdpa",
+        "hf_attn": "sdpa",
+        "max_abs": 0.3125,
+        "mean_abs": 0.03316419944167137,
+        "rel_l2": 0.013174762018024921,
+        "cosine": 0.9997972846031189,
+        "top1_agreement": 0.9354838728904724,
+        "top5_overlap": 1.0,
+        "finite": true,
+        "thresholds": {
+          "cosine_min": 0.999,
+          "rel_l2_max": 0.02,
+          "top1_min": 0.93,
+          "top5_overlap_min": 1.0
+        },
+        "note": "bf16 end-to-end comparison; the repo GDN kernel and the HF torch fallback are independent implementations, so a small logit delta is expected. Kernel-level rel_l2 is 4.99e-4.",
+        "passed": true
+      }
+    },
+    {
+      "name": "operator_tests",
+      "ok": true,
+      "code": 0,
+      "duration_s": 9.94,
+      "stdout": ".....                                                                    [100%]\n5 passed in 6.26s\n",
+      "stderr": ""
+    },
+    {
+      "name": "http_benchmark",
+      "ok": true,
+      "results": [
+        {
+          "concurrency": 1,
+          "wall_s": 0.944,
+          "requests_ok": 1,
+          "requests_failed": 0,
+          "output_tokens": 32,
+          "aggregate_tok_s": 33.89,
+          "per_request_latency_s": [
+            0.944
+          ],
+          "cold_first_request_s": 0.978
+        },
+        {
+          "concurrency": 4,
+          "wall_s": 1.03,
+          "requests_ok": 4,
+          "requests_failed": 0,
+          "output_tokens": 128,
+          "aggregate_tok_s": 124.29,
+          "per_request_latency_s": [
+            1.028,
+            1.028,
+            1.028,
+            1.028
+          ],
+          "cold_first_request_s": 0.947
+        },
+        {
+          "concurrency": 8,
+          "wall_s": 1.061,
+          "requests_ok": 8,
+          "requests_failed": 0,
+          "output_tokens": 256,
+          "aggregate_tok_s": 241.32,
+          "per_request_latency_s": [
+            1.057,
+            1.058,
+            1.058,
+            1.058,
+            1.058,
+            1.058,
+            1.058,
+            1.058
+          ],
+          "cold_first_request_s": 0.937
+        }
+      ]
+    }
+  ],
+  "env": {
+    "status": "ok",
+    "device": "npu:0",
+    "ascend_env": {
+      "loaded": true,
+      "source": "already-set"
+    },
+    "npu_smi": {
+      "ok": true,
+      "code": 0,
+      "stdout": "+------------------------------------------------------------------------------------------------------------------+\n| npu-smi 26.1.1                              Version: 26.1.1                                                      |\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU   Name                | Health        | Power(W)             Temp(C)                 Hugepages-Usage(page)   |\n| Chip  Phy-ID              | Bus-Id        | AICore(%)            Memory-Usage(MB)        HBM-Usage(MB)           |\n+===========================+===============+======================================================================+\n| 4     Ascend910           | OK            | 165.8                44                      0    / 0                |\n| 0     8                   | 0000:8D:00.0  | 0                    0    / 0                3121 / 65536            |\n+------------------------------------------------------------------------------------------------------------------+\n| 4     Ascend910           | OK            | -                    44                      0    / 0                |\n| 1     9                   | 0000:8F:00.0  | 0                    0    / 0                2883 / 65536            |\n+===========================+===============+======================================================================+\n+---------------------------+---------------+----------------------------------------------------------------------+\n| NPU     Chip              | Process id    | Process name       | Process memory(MB)    | Process id in container |\n+===========================+===============+======================================================================+\n| No running processes found in NPU 4                                                                              |\n+===========================+===============+======================================================================+\n",
+      "stderr": ""
+    },
+    "model": {
+      "path": "/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export",
+      "exists": true,
+      "config": true,
+      "weights": [
+        {
+          "name": "model.safetensors",
+          "bytes": 2214590296,
+          "sha256": "6f77d663887cf201ca964baadbe6542346888e5e6cb355a994f7b91da88e70d7"
+        }
+      ],
+      "model_type": "qwen3_5",
+      "architectures": [
+        "Qwen3_5ForConditionalGeneration"
+      ],
+      "num_hidden_layers": 24,
+      "vocab_size": 248320,
+      "hidden_size": 1024
+    },
+    "python": "3.12.13",
+    "packages": {
+      "torch": "2.7.1+cpu",
+      "torch_npu": "2.7.1.post10",
+      "transformers": "5.13.1",
+      "triton": "3.2.0"
+    },
+    "npu_available": true,
+    "npu_count": 2
+  },
+  "server_stopped": true,
+  "duration_s": 354.68,
+  "finished_at": "2026-11-06T19:05:11+00:00"
+}

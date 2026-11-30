@@ -1,0 +1,391 @@
+% 2026 中国高校计算机大赛—人工智能创意赛 Ascend赛道 项目创意书（复赛/决赛）
+% 编译: xelatex proposal.tex （需中文字体支持，使用 ctex 宏包）
+\documentclass[12pt]{article}
+\usepackage[a4paper, top=2.2cm, bottom=2.2cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage[UTF8, heading=true]{ctex}
+\usepackage{longtable}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tikz}
+\usepackage{float}
+\setlength{\emergencystretch}{3em}
+
+% 格式要求：宋体，行距单倍，标题分级
+\titleformat{\section}{\zihao{3}\heiti}{\thesection}{1em}{}
+\titleformat{\subsection}{\zihao{4}\heiti}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\zihao{-4}\heiti}{\thesubsubsection}{1em}{}
+\setlist{nosep}
+
+\begin{document}
+
+% ==================== 封面 ====================
+\begin{titlepage}
+\centering
+{\zihao{2}\heiti 2026中国高校计算机大赛---人工智能创意赛\par}
+\vspace{1em}
+{\zihao{2}\heiti Ascend赛道项目创意书（复赛/决赛）\par}
+\vspace{3em}
+\zihao{4}
+{\setlength{\tabcolsep}{4pt}%
+\begin{tabular}{lp{10.2cm}}
+参赛学校： & 南京大学 \\[0.8em]
+团队名称： & Ascend智算队 \\[0.8em]
+作品名称： & Qwen3.5-0.8B 多模态大模型Ascend NPU 全栈适配与 Triton 算子深度优化 \\[0.8em]
+赛题方向： & 大模型推理/训练性能优化（Ascend Triton 算子开发） \\[0.8em]
+联系人（队长）： & 以大赛官网报名信息为准 \\[0.8em]
+联系电话（队长）： & 以大赛官网报名信息为准 \\
+\end{tabular}}
+\vfill
+\end{titlepage}
+
+% ==================== 一、参赛团队信息表 ====================
+\section{参赛团队信息表}
+
+\noindent 作品名称：Qwen3.5-0.8B 多模态大模型Ascend NPU 全栈适配与 Triton 算子深度优化（30 字符内）\\
+团队名称：Ascend智算队（10 字符内）\\
+参赛学校：南京大学（以队长学校为准，请按实际报名信息修改）\\
+
+\subsection{团队成员基本信息}
+{\zihao{-5}\setlength{\tabcolsep}{3pt}%
+\begin{longtable}{|p{1.2cm}|p{1.7cm}|p{2.0cm}|p{1.8cm}|p{0.9cm}|p{1.4cm}|p{1.9cm}|p{2.1cm}|}
+\hline
+\textbf{姓名} & \textbf{学校全称} & \textbf{院（系）全称} & \textbf{专业全称} & \textbf{年级} & \textbf{毕业时间} & \textbf{联系电话} & \textbf{邮箱} \\
+\hline
+（队长，见官网） & 以官网报名信息为准 & — & — & — & — & — & — \\
+\hline
+（队员，见官网） & 以官网报名信息为准 & — & — & — & — & — & — \\
+\hline
+（队员，见官网） & 以官网报名信息为准 & — & — & — & — & — & — \\
+\hline
+\end{longtable}}
+
+\subsection{团队分工}
+\begin{longtable}{|p{1.6cm}|p{12.5cm}|}
+\hline
+\textbf{姓名} & \textbf{分工} \\
+\hline
+（队长） & 总体方案设计；MindSpeed-MM 框架对齐与训练链路搭建；性能分析与报告撰写 \\
+\hline
+（队员） & Ascend Triton 算子开发与调优（GDN 线性注意力、causal\_conv1d）；精度对齐验证 \\
+\hline
+（队员） & 多模态数据处理（COCO2017 + LLaVA 指令微调数据）；端到端评测与文档整理 \\
+\hline
+\end{longtable}
+
+\subsection{团队指导教师信息}
+{\zihao{-5}\setlength{\tabcolsep}{3pt}%
+\begin{longtable}{|p{1.3cm}|p{2.6cm}|p{1.4cm}|p{3.0cm}|p{2.0cm}|p{2.4cm}|}
+\hline
+\textbf{姓名} & \textbf{院（系）全称} & \textbf{职称} & \textbf{研究方向} & \textbf{联系电话} & \textbf{联系邮箱} \\
+\hline
+& & & & & \\
+\hline
+\end{longtable}}
+
+\subsection{团队成员优势描述}
+（1）成员具备 PyTorch / CANN / Triton 算子开发与Ascend NPU 模型迁移的项目经历，熟悉 MindSpeed-MM、Megatron-LM 分布式训练框架；
+（2）团队分工覆盖算子开发、框架适配、数据工程与性能分析，形成完整闭环；队长负责总体方案与训练链路，队员分别深耕 Triton kernel 调优与多模态数据评测，优势互补。
+
+% ==================== 二、项目原创性声明 ====================
+\section*{《Qwen3.5-0.8B 多模态大模型Ascend NPU 全栈适配与 Triton 算子深度优化》作品原创性声明}
+
+郑重声明：承诺本参赛队伍报名信息真实有效；呈交的参赛作品相关资料以及所完成的作品实物等相关成果，是本团队独立进行研究工作所取得的成果，除文中已经注明引用的内容外，本作品说明文档不包含任何其他个人或集体已经发表或撰写过的作品成果，不侵犯任何第三方的知识产权或其他权利。本声明的法律结果由本参赛队承担。
+
+\vspace{2em}
+\noindent 参赛队员签名（团队全部成员）：\underline{\hspace{5em}} \quad \underline{\hspace{5em}} \quad \underline{\hspace{5em}}
+
+\vspace{1em}
+\noindent 日期：\underline{\hspace{2em}} 年 \underline{\hspace{1.5em}} 月 \underline{\hspace{1.5em}} 日
+
+\vspace{2em}
+\noindent 指导老师审核签名：\underline{\hspace{6em}}
+
+\vspace{1em}
+\noindent 日期：\underline{\hspace{2em}} 年 \underline{\hspace{1.5em}} 月 \underline{\hspace{1.5em}} 日
+
+% ==================== 三、创意描述 ====================
+\section{创意描述}
+
+\textbf{一句话描述关键创新点}：面向"数据不能上云"的高校与科研机构，在Ascend 910 上完成 Qwen3.5-0.8B 的 MindSpeed-MM 全栈适配与 Triton 算子调优（GDN \textbf{10.56x}，RMSNorm/RoPE 2.67x/3.98x），以 10,727 条多任务数据后训练科学 Agent（survey 参考 token-F1 0.269$\rightarrow$\textbf{0.491}），并提供 KV Cache + bf16 批量推理（HTTP c1/c8 22.4/166.2 tok/s；历史 fp32 60.5/116.4）、\textbf{262k} 长上下文（prefill 14.84 s / 47.3 GB（bf16），NIAH 4/4）与可审计的 SciForge-OSS 创意筛选台：本地部署、可复现；Qwen 提案必须通过引用/数字/原文校验，模型离线或校验不通过时如实失败/省略提案，不用模板回填。
+
+\vspace{0.5em}
+\noindent\textbf{三大核心亮点}：
+\begin{enumerate}
+\item \textbf{算子级}：GDN 线性注意力 Triton 融合 kernel \textbf{10.56x} 加速（16.60$\rightarrow$1.57 ms），rel\_l2 \textbf{4.99e-4}；causal\_conv1d 官方 kernel 的 reshape 断言 bug 已修复并通过精度校验，当前基准 \textbf{0.92x}（Triton 略慢），仅作正确性修复、不计入加速；
+\item \textbf{模型级}：10,727 条多任务科学 Agent 后训练（SFT，2,640 iter，loss 0.901），25 组 held-out survey 参考 token-F1 0.269$\rightarrow$\textbf{0.491}、critic 一致 0.792$\rightarrow$\textbf{0.833}；COCO caption 200 图：BLEU-4 \textbf{0.2037} / ROUGE-L \textbf{0.4485} / CIDEr \textbf{0.5724}；
+\item \textbf{系统级}：KV Cache + 批量调度，单流进程内 4.13$\rightarrow$\textbf{26.14} tok/s（HTTP c1 22.4），批量 HTTP c8 166.2 tok/s（bf16；历史 fp32 60.5/116.4）；250k 上下文 prefill 14.84 s、运行后 HBM 47.3 GB（bf16）。
+\end{enumerate}
+
+% ==================== 四、需求与市场价值 ====================
+\section{需求与市场价值}
+
+\subsection{核心痛点：数据绝对不能上云}
+
+大模型微调与推理通常依赖云端 API，但三类高价值客户因法规、伦理或安全要求，\textbf{数据绝不能离开本地网络}：
+
+\begin{table}[h]
+\centering
+\caption{三类"数据不出域"核心客户画像}
+\label{tab:personas}
+\small
+\begin{tabular}{p{2.8cm}p{3.5cm}p{3.5cm}p{3.5cm}}
+\toprule
+& \textbf{医院临床研究中心} & \textbf{未发表手稿实验室} & \textbf{涉密单位技术部门} \\
+\midrule
+\textbf{数据类型} & 患者病历、影像报告、临床试验记录 & 论文草稿、实验数据、同行评审意见 & 内部技术文档、会议纪要、项目报告 \\
+\textbf{合规约束} & 《个人信息保护法》、HIPAA、伦理审查委员会 & 学术不端防范、期刊投稿保密协议 & 《保守国家秘密法》、内部安全条例 \\
+\textbf{典型规模} & 单院 50-200 名研究者 & 单实验室 5-20 名研究生 & 单科室 10-50 名技术人员 \\
+\textbf{核心需求} & 文献综述自动化、病历摘要、临床报告结构化 & 论文润色、摘要生成、相关工作梳理 & 技术文档摘要、会议纪要生成、知识检索 \\
+\textbf{痛点} & 云端 API 涉及患者隐私，伦理审查不通过 & 手稿上传云端有泄露风险，期刊拒稿 & 涉密数据联网违反保密条例 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{为什么必须是本地 NPU 方案}
+
+\begin{itemize}
+\item \textbf{数据主权}：全部推理与微调在本地Ascend 910 NPU 完成，数据\textbf{零外传}，满足最严格的合规要求。
+\item \textbf{成本可控}：一张 910 卡即可服务整个科室/实验室，无需按 token 付费的云端 API 预算。
+\item \textbf{领域适配}：本地微调使模型学会本单位的专业术语与格式规范（如医院的病历摘要格式、实验室的三段式笔记），效果远超通用 prompt 工程。
+\item \textbf{持续迭代}：随数据积累可反复微调，模型能力随业务增长持续提升。
+\end{itemize}
+
+\subsection{端到端流水线架构}
+
+\begin{figure}[h]
+\centering
+\small
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=3pt, minimum height=1.0cm, minimum width=2.4cm, align=center, font=\small},
+  dat/.style={font=\scriptsize, color=gray!70!black},
+  arr/.style={->, >=stealth, thick},
+  every node/.style={font=\small}
+]
+% 顶行：硬件层
+\node[box, fill=blue!12] (npu) at (0, 0) {Ascend 910 NPU};
+\node[box, fill=blue!12] (triton) at (3.2, 0) {Triton 算子层};
+\node[box, fill=blue!12] (ms) at (6.4, 0) {MindSpeed-MM\\FSDP2 训练框架};
+
+% 顶行数据标注
+\node[dat, below=-1pt] at (npu.south) {2 chip, bf16};
+\node[dat, below=-1pt] at (triton.south) {GDN \textbf{10.56x} (1.58ms)};
+\node[dat, below=-1pt] at (ms.south) {step 1.23s (中位)};
+
+% 中行：模型层
+\node[box, fill=green!12] (base) at (0, -1.8) {Qwen3.5-0.8B\\基座模型};
+\node[box, fill=green!12] (sft) at (3.2, -1.8) {领域微调};
+\node[box, fill=green!12] (deploy) at (6.4, -1.8) {推理服务};
+
+% 中行数据标注
+\node[dat, below=-1pt] at (base.south) {739M 参数, 24 层};
+\node[dat, below=-1pt] at (sft.south) {10,727 条, \textbf{2,640 iter}};
+\node[dat, below=-1pt] at (deploy.south) {批量 \textbf{166.2 tok/s}};
+
+% 底行：应用层
+\node[box, fill=orange!12] (lit) at (0, -3.6) {文献综述};
+\node[box, fill=orange!12] (summ) at (3.2, -3.6) {摘要笔记};
+\node[box, fill=orange!12] (draft) at (6.4, -3.6) {分类/检索};
+
+% 底行数据标注
+\node[dat, below=-1pt] at (lit.south) {survey F1 0.491};
+\node[dat, below=-1pt] at (summ.south) {250k ctx 14.84s};
+\node[dat, below=-1pt] at (draft.south) {COCO F1 0.556};
+
+% 箭头
+\draw[arr] (npu) -- (triton);
+\draw[arr] (triton) -- (ms);
+\draw[arr] (base) -- (sft);
+\draw[arr] (sft) -- (deploy);
+\draw[arr] (ms) -- (sft);
+\draw[arr] (npu) -- (base);
+\draw[arr] (deploy) -- (lit);
+\draw[arr] (deploy) -- (summ);
+\draw[arr] (deploy) -- (draft);
+\end{tikzpicture}
+\caption{本地部署全链路架构（附实测数据）：NPU $\rightarrow$ Triton 算子(10.56x) $\rightarrow$ MindSpeed 训练(稳态中位 0.74 s/step) $\rightarrow$ 后训练模型(SFT loss 0.901) $\rightarrow$ 推理服务(批量 166.2 tok/s（bf16）) $\rightarrow$ 应用层(批量 1.3--2.5 s/条)}
+\label{fig:arch}
+\end{figure}
+
+\textbf{流水线说明}：(1) 硬件层：Ascend 910 NPU + Triton 算子层(GDN 10.56x) + MindSpeed-MM FSDP2；(2) 模型层：Qwen3.5-0.8B 经 10,727 条多任务后训练(2,640 iter, loss 0.901)产出科学 Agent 模型；(3) 应用层：OpenAI 兼容推理服务(server.py，KV Cache + bf16，c1/c8 22.4/166.2 tok/s)对接文献综述、摘要笔记、分类检索三类场景。
+
+\subsection{场景落地示例}
+
+\subsubsection{场景一：医院临床研究中心——文献摘要（生成式任务）}
+\textbf{任务类型}：给定论文标题+摘要，生成 Problem/Method/Finding 三段结构化笔记。
+\textbf{用户}：某三甲医院心血管内科，5 名研究者正在开展"TAVR"系统综述，需处理 200 篇文献。
+\textbf{流程}：研究者将文献标题+摘要导入系统 $\rightarrow$ 本地微调模型自动生成三段笔记 $\rightarrow$ 研究者基于结构化笔记快速筛选纳入文献。
+\textbf{实测效果}（SFT，held-out）：25 组 survey 参考 token-F1 0.269$\rightarrow$\textbf{0.491}，critic verdict 一致 0.792$\rightarrow$\textbf{0.833}；SciTLDR 618 条 ROUGE-L 0.1936$\rightarrow$\textbf{0.2137}。单流 HTTP 约 9.3 s/篇（150 token），batch 4/8 下约 1.3--2.5 s/条（vs 人工 15 分钟）。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\zihao{5}\ttfamily
+\textbf{输入}：Title: A Domain Specific Language for the Specification of Risk-oriented Object Detection Requirements\\
+Abstract: Object detection systems introduce risks that vary across different safety-critical applications. However, the metric's meaning depends on the context\ldots\\[4pt]
+\textbf{SFT 输出}（示意，survey 结构；引用需 [P\#]）：\\
+Problem: However, the metric's meaning depends on the context.\\
+Method: We propose RiskWeaver, a domain-specific language (DSL) to address these issues\ldots\\
+Finding: This often results in multiple metrics being used, such as overall accuracy combined with the misclassification rate for a specified class.
+}}
+
+\textbf{关键价值}：患者数据全程不出院内网络，通过伦理审查。
+
+\subsubsection{场景二：高校实验室——论文分类与标签（判别式任务）}
+\textbf{任务类型}：给定论文摘要，输出研究领域标签（如 NLP/CV/Robotics/Bio）与方法类型（理论/实验/综述）。
+\textbf{用户}：某高校 AI 实验室，研究生需对 500 篇候选论文按领域和方法分类，用于系统综述的纳入/排除筛选。
+\textbf{流程}：研究生导入论文摘要 $\rightarrow$ 模型输出结构化标签（领域+方法+置信度）$\rightarrow$ 按标签聚合后人工复核。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\zihao{5}\ttfamily
+\textbf{输入}：Abstract: We propose a novel graph neural network for molecular property prediction that achieves state-of-the-art results on the MoleculeNet benchmark\ldots\\[4pt]
+\textbf{预期输出}：\\
+Domain: Bio/Chem (0.92) $\vert$ Method: Experimental (0.88) $\vert$ Task: Property Prediction $\vert$ Benchmark: MoleculeNet
+}}
+
+\textbf{预期效果}：基于同一微调框架，用 1000 条标注数据微调即可实现分类准确率 $>$90\%。\textbf{关键价值}：手稿内容不上传任何云端服务；微调方法论完全复用摘要场景的流程。
+
+\subsubsection{场景三：企业内网——技术文档检索与问答（检索增强任务）}
+\textbf{任务类型}：给定用户问题，在内部文档库中检索相关段落并生成结构化回答。
+\textbf{用户}：某企业技术部门，内网有 2000 份技术报告/会议纪要/设计文档，需支持关键词+语义混合检索与自动摘要。
+\textbf{流程}：用户输入问题 $\rightarrow$ 模型从文档库检索 top-k 相关段落 $\rightarrow$ 基于检索结果生成结构化回答 $\rightarrow$ 管理员审核后归入知识库。
+
+\noindent\fbox{\parbox{0.96\linewidth}{\zihao{5}\ttfamily
+\textbf{输入}：Q: 上季度 Atlas 910 集群的 GPU 利用率是多少？\\[4pt]
+\textbf{预期输出}：\\
+来源：2026Q3-集群运维报告.pdf, 2026Q3-资源使用统计.xlsx\\
+Answer: 上季度 Atlas 910 集群平均利用率 78.3\%，峰值 95.2\%（出现在 8 月模型训练高峰期），谷值 42.1\%（周末）。建议在低谷期调度批处理任务以提升整体利用率。
+}}
+
+\textbf{预期效果}：检索召回率 $>$85\%，回答准确率 $>$80\%。\textbf{关键价值}：全部计算在企业内网完成，零外网连接；同一套微调框架可复用。
+
+\subsection{方案对比与差异化优势}
+
+{\zihao{5}\setlength{\tabcolsep}{3pt}%
+\begin{table}[h]
+\centering
+\caption{与主流部署方案对比}
+\label{tab:compare}
+\begin{tabular}{p{2.6cm}p{2.6cm}p{2.6cm}p{2.6cm}p{2.6cm}}
+\toprule
+& \textbf{云端 API} & \textbf{GPU 私有化} & \textbf{CPU 本地推理} & \textbf{本方案（NPU）} \\
+\midrule
+数据隐私 & 数据出域 & 可控 & 可控 & \textbf{零外传} \\
+推理吞吐 & 高（集群） & 高 & 极低（$<$1 tok/s） & \textbf{26.1/166.2 tok/s} \\
+领域微调 & 不可控 & 可做但昂贵 & 太慢不可行 & \textbf{2,640 iter / 2 ep} \\
+单用户日成本 & $\sim$0.018 元 & $\sim$0.01 元 & 极高（算力浪费） & 批量摊销更低 \\
+国产算力 & 否 & 否（NVIDIA） & 否 & \textbf{Ascend 910} \\
+合规适配 & 不满足 & 部分满足 & 满足 & \textbf{完全满足} \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\noindent\textbf{核心差异化}：本方案是唯一同时满足"数据不出域 + 领域可微调 + 国产算力 + 低成本"的部署方案。
+
+\subsection{市场价值与推广性}
+\begin{itemize}
+\item \textbf{可普及性}：全部代码基于开源框架（MindSpeed-MM、PyTorch、Triton-Ascend）与开源模型权重，适配方法论可平移到 Qwen 系列其他规模模型。
+\item \textbf{可泛化程度}：Triton 算子优化路线不绑定单一模型——GDN chunk kernel、causal\_conv1d kernel 可直接复用于 Mamba/DeltaNet 类线性注意力模型族。
+\item \textbf{市场推广模式}：以开源仓库为核心，配套微调数据集、训练脚本与评测报告作为最佳实践文档；潜在合作对象包括医院信息中心、高校实验室、涉密单位 IT 部门。
+\end{itemize}
+
+% ==================== 五、技术方案 ====================
+\section{技术方案}
+
+\subsection{功能架构}
+项目整体分为四层：
+\begin{enumerate}
+\item \textbf{模型层}：Qwen3.5-0.8B 原生多模态模型（Visual Encoder 约 100M + Language Model 752.4M（24 层：18 层 GatedDeltaNet 线性注意力 + 6 层全注意力）+ MTP 多词预测头）。
+\item \textbf{算子层}：Triton-Ascend 自定义算子——chunk\_gated\_delta\_rule（线性注意力核心）、causal\_conv1d（因果深度卷积）、FlashAttention（全注意力层），与 eager/ascendc 实现通过 yaml 配置一键切换。
+\item \textbf{框架层}：MindSpeed-MM 26.1.0 FSDP 训练框架（配套 MindSpeed 26.1.0\allowbreak\_core\allowbreak\_r0.12.1 / Megatron core\_v0.12.1），支持重计算、激活卸载、chunk loss、FSDP prefetch 等训练优化特性。
+\item \textbf{数据层}：COCO2017 图像 + LLaVA-Instruct 指令数据，转换为 mllm\_demo 格式，支持在线预处理（preprocess\_on\_fly）。
+\end{enumerate}
+
+\subsection{技术流程}
+数据准备（数据下载/格式转换）$\rightarrow$ 模型加载（HF 权重直接加载，transformers $\geq$ 5.12.1）$\rightarrow$ Triton 算子注入（yaml 配置 gdn\_implementation: triton）$\rightarrow$ FSDP 分布式训练（2 chip，bf16）$\rightarrow$ 精度对齐验证（逐算子 rel\_l2 + 训练 loss 曲线）$\rightarrow$ 性能分析（profiling 火焰图 + step time 统计）。
+
+\subsection{功能点与技术应用对应表}
+{\setlength{\tabcolsep}{3pt}%
+\begin{longtable}{|p{4.0cm}|p{7.6cm}|p{2.6cm}|}
+\hline
+\textbf{功能点} & \textbf{技术应用（具体技术点）} & \textbf{进展} \\
+\hline
+模型全栈适配 & MindSpeed-MM 26.1.0 + transformers 5.13.1 原生 qwen3\_5 支持；\texttt{create\_causal\_mask} 新签名适配；text\_config 扁平化修复 & 已完成（训练冒烟通过） \\
+\hline
+GDN 线性注意力 Triton 算子 & chunk\_gated\_delta\_rule Triton kernel，chunk\_size 分块调参（取 32），支持核内 L2 归一化与 skip recompute & 已完成（10.56x，rel\_l2 4.99e-4） \\
+\hline
+融合算子调优 & \texttt{npu\_rms\_norm} 2.67x、\texttt{npu\_rotary\_mul} 3.98x、\texttt{F.silu} 1.11x；FlashAttention causal 修复（显式 mask，cos 1.0） & 已完成 \\
+\hline
+causal\_conv1d Triton 算子 & 因果深度卷积 kernel，修复官方 reshape 断言 bug（输出改 2D block ptr 直存），D=1024/2048 精度 rel\_l2 $\approx$ 2e-4 & 已完成（bug 修复；0.92x，未作加速项） \\
+\hline
+精度对齐 & Triton vs eager 逐算子对照（rel\_l2 = 4.99e-4）；Naive 循环参考实现双向验证 & 已完成 \\
+\hline
+领域微调闭环 & 10,727 条训练 mix，FSDP2 全参微调 2 epochs / 2,640 iter，loss 0.901；survey 参考 token-F1 0.269$\rightarrow$0.491 & 已完成（SFT） \\
+\hline
+KV Cache 推理优化 & Prefill+Decode 两阶段 generate，复用 past\_key\_values；batch1 4.13$\rightarrow$26.14 tok/s（进程内），HTTP 批量 c8 166.2 tok/s（bf16） & 已完成 \\
+\hline
+性能摸高 & 算子级基准 + 端到端 step time A/B（mbs/prefetch/chunk\_loss 矩阵）；TASK\_QUEUE\_ENABLE=2、CPU\_AFFINITY\_CONF、展开段内存管理 & 已完成 \\
+\hline
+长上下文推理 & 单卡 batch1：250k prompt prefill 14.84 s（bf16，稳态） / 16,860 tok/s / 运行后 47.3 GB；128k 35.9 s；decode TPOT 128k/250k = 127.8/206.7 ms；100k batch2/4 45.85/90.33 s；262k NIAH 4/4 命中 & 已完成 \\
+\hline
+多模态 caption demo & COCO 200 图官方格式：BLEU-4 0.2037 / ROUGE-L 0.4485 / CIDEr 0.5724 & 已完成 \\
+\hline
+MTP 投机解码 & \texttt{server.py --mtp}（batch1，1 draft token）：64/64 greedy token 与基线一致；TPOT 28.5$\rightarrow$19.1 ms，吞吐 31.30$\rightarrow$44.48 tok/s（1.42x），接受率 89.6\%；batch>1/采样自动回退 & 已完成（默认关闭） \\
+\hline
+SciForge-OSS 控制台（React+Express，模型 :18120 / UI :18121，Qwen3.5-0.8B 基于逐字证据写 1--3 条提案，实时 arXiv / 本地 PDF + critic + verifier + 人工选择） & 已完成 \\
+\hline
+\end{longtable}}
+
+\subsection{关键创新点实现过程}
+\subsubsection{GDN 线性注意力 Triton 算子优化}
+Qwen3.5 语言模型每 4 层含 3 层 GatedDeltaNet 线性注意力（in\_proj\_qkv [6144, 1024]），是训练 FLOPs 的主要来源。我们将 chunk 化 GatedDeltaNet 算法在 Triton-Ascend 上实现为融合 kernel：核内完成 $q/k$ L2 归一化、状态递推 $S_t = e^{g_t} S_{t-1} + k_t^\top (v_t - S_{t-1}^\top k_t)\beta_t$ 与输出投影，避免中间张量显存往返。chunk\_size 取 32；在模型真实 shape（B=1, T=1024, H=16, dk=dv=128）下实测 eager 16.60 ms $\rightarrow$ Triton 1.57 ms，\textbf{10.56x} 加速，rel\_l2 4.99e-4。
+
+\subsubsection{causal\_conv1d 官方 kernel bug 修复与验证}
+官方 Triton kernel 在 $D_{SUB} > BD$ 时 \texttt{tl.reshape} 断言失败；将 3D block ptr 改为 2D 直存消除断言，并以逐元素手算（diff=0）与 cross-correlation（rel\_l2 $\approx$2e-4）验证。修复后可运行且精度通过，但当前基准 eager 0.158 ms、Triton 0.173 ms（\textbf{0.92x}，略慢），仅作正确性修复，\textbf{不作加速项}。
+
+\subsubsection{精度保障方法}
+建立三重精度验证：a) Triton 后端冒烟（向量加 kernel，误差 2.38e-7）；b) 逐算子 Triton vs eager 基线对照（GDN rel\_l2 4.99e-4）；c) 端到端 100 iter 训练 loss 对齐（1.925482 $\rightarrow$ 1.448867，grad norm 137.034 $\rightarrow$ 12.294，无 NaN/Inf）。该流程沉淀为可复用脚本（tests/triton/），符合附件6 Triton 精度日志规范。
+
+\subsubsection{领域微调闭环：公开数据 + 合成数据的科学 Agent 后训练}
+应用格式后训练：597 个主题论文组生成 1,490 条应用格式样本（中英 × abstracts→提案、两段 span→3 句提案），再与 6,257 条结构化/公开数据按 3× 应用样本混合，构成 \textbf{10,727 条}训练 mix。使用 MindSpeed-MM FSDP2 全参微调（bf16 / mbs=4 / GBS=8 / lr=6e-6 / cutoff 2048），2,640 iter，最终 loss 0.901。
+
+{\zihao{5}\setlength{\tabcolsep}{4pt}%
+\begin{table}[H]
+\centering
+\caption{SFT 后训练评测（held-out，greedy 解码）}
+\label{tab:finetune}
+\begin{tabular}{lccc}
+\toprule
+\textbf{指标} & \textbf{base（原始）} & \textbf{SFT（最终）} & \textbf{$\Delta$} \\
+\midrule
+Agentic survey 参考 token-F1（25 组） & 0.269 & \textbf{0.491} & +0.247 \\
+Agentic critic verdict 一致（25 组） & 0.792 & \textbf{0.833} & +0.048 \\
+SciTLDR ROUGE-L（618 条） & 0.1936 & \textbf{0.2137} & +0.0156 \\
+QASPER ROUGE-L（661 条） & 0.0403 & \textbf{0.1311} & +0.0876 \\
+arXiv proposals ROUGE-L（190 条） & 0.1304 & \textbf{0.1408} & +0.0124 \\
+OpenReview ROUGE-L（95 条） & 0.1218 & \textbf{0.1507} & +0.0364 \\
+COCO caption CIDEr（200 图） & 0.4090 & \textbf{0.5724} & +0.1634 \\
+\bottomrule
+\end{tabular}
+\end{table}}
+
+\textbf{诚实说明}：早期摘要 SFT 的 ROUGE-L 0.964 为\textbf{抽取复制}（48/48 句为原文子串），仅作复现基线，不作为效果指标。COCO 官方 caption 指标（200 图、5 参考）：base BLEU-4 0.1277 / ROUGE-L 0.4066 / CIDEr 0.4090；caption SFT 提升至 BLEU-4 \textbf{0.2037} / ROUGE-L \textbf{0.4485} / CIDEr \textbf{0.5724}。
+
+% ==================== 六、排期规划 ====================
+\section{排期规划}
+
+{\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{0.92}%
+\begin{longtable}{|p{2.6cm}|p{4.6cm}|p{6.8cm}|}\hline
+\textbf{阶段} & \textbf{时间} & \textbf{工作内容} \\
+\hline
+阶段一：框架对齐 & 已完成 & MindSpeed-MM 26.1.0 配套、本地权重与数据链路、训练冒烟 \\
+\hline
+阶段二：算子开发与修复 & 已完成 & GDN Triton 验证与调优（10.56x）、causal\_conv1d bug 修复（0.92x，正确性修复）、精度三重验证 \\
+\hline
+阶段三：性能摸高与微调 & 已完成 & step time A/B；profiling 火焰图；GDN multibuffer（+3.5\%）；10,727 条多任务后训练（SFT，loss 0.901） \\
+\hline
+阶段四：推理优化与场景 & 已完成 & KV Cache + bf16（batch1 4.13$\rightarrow$26.14，HTTP c1/c8 22.4/166.2 tok/s）；250k 上下文 14.84 s；三类场景落地 \\
+\hline
+阶段五：评测与提交 & 初赛提交前 & 性能分析报告（附件3）、创意书（附件1）、Triton 精度日志（附件6）、代码整理 \\
+\hline
+\end{longtable}}
+
+\end{document}

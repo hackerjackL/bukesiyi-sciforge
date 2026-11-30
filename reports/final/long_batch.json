@@ -1,0 +1,72 @@
+[
+  {
+    "concurrency": 2,
+    "tokens": 95446,
+    "wall_s": 45.85,
+    "ok": 2,
+    "results": [
+      {
+        "ok": true,
+        "secs": 45.84,
+        "usage": {
+          "prompt_tokens": 95457,
+          "completion_tokens": 4,
+          "total_tokens": 95461
+        }
+      },
+      {
+        "ok": true,
+        "secs": 45.84,
+        "usage": {
+          "prompt_tokens": 95457,
+          "completion_tokens": 4,
+          "total_tokens": 95461
+        }
+      }
+    ]
+  },
+  {
+    "concurrency": 4,
+    "tokens": 95446,
+    "wall_s": 90.33,
+    "ok": 4,
+    "results": [
+      {
+        "ok": true,
+        "secs": 90.31,
+        "usage": {
+          "prompt_tokens": 95457,
+          "completion_tokens": 4,
+          "total_tokens": 95461
+        }
+      },
+      {
+        "ok": true,
+        "secs": 90.32,
+        "usage": {
+          "prompt_tokens": 95457,
+          "completion_tokens": 4,
+          "total_tokens": 95461
+        }
+      },
+      {
+        "ok": true,
+        "secs": 90.32,
+        "usage": {
+          "prompt_tokens": 95457,
+          "completion_tokens": 4,
+          "total_tokens": 95461
+        }
+      },
+      {
+        "ok": true,
+        "secs": 90.33,
+        "usage": {
+          "prompt_tokens": 95457,
+          "completion_tokens": 4,
+          "total_tokens": 95461
+        }
+      }
+    ]
+  }
+]

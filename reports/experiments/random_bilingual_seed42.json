@@ -1,0 +1,1896 @@
+{
+  "schema_version": "1.0",
+  "tag": "random20_seed42",
+  "queries": 20,
+  "rows": [
+    {
+      "i": 1,
+      "query": "sparse attention for long-context scientific document retrieval",
+      "status": "ok",
+      "resolved_query": "sparse attention for long-context scientific document retrieval",
+      "papers": 4,
+      "run_id": "RUN-20261027-013831-F893",
+      "job_status": "complete",
+      "duration_ms": 80407,
+      "error": null,
+      "stats": {
+        "papers": 4,
+        "notes": 4,
+        "gaps": 5,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 1,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "Accelerated Text Reconstruction via Soft Absorbing State",
+          "text": "The proposed soft absorbing state alters diffusion dynamics to accelerate sequence reconstruction while maintaining precision. A minimal experiment should test this modification on a short text generation task to confirm faster reconstruction without compromising accuracy. This approach offers a theoretical benefit regarding computational cost by reducing memory overhead for long sequences.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2512.20724",
+              "url": "https://arxiv.org/abs/2512.20724",
+              "role": "limitation",
+              "text": "Diffusion based approaches to long form text generation suffer from prohibitive computational cost and memory overhead as sequence length increases."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2512.20604",
+              "url": "https://arxiv.org/abs/2512.20604",
+              "role": "mechanism",
+              "text": "In addition, we introduce a \\emph{soft absorbing state} within the diffusion process that reshapes attention dynamics during denoising, enabling faster sequence reconstruction and more precise token refinement."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "Memory Overhead Reduction in Diffusion Generation",
+          "text": "In a new experiment, we test whether introducing a soft absorbing state into the diffusion process reduces the computational cost of generating long-form text by observing the memory overhead of the resulting sequence. This prediction is falsifiable by measuring the memory usage ratio between the baseline and the modified model. We conduct a minimal experiment to compare the memory footprint of the diffusion process with and without the soft absorbing state.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2512.20724",
+              "url": "https://arxiv.org/abs/2512.20724",
+              "role": "limitation",
+              "text": "Diffusion based approaches to long form text generation suffer from prohibitive computational cost and memory overhead as sequence length increases."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2512.20604",
+              "url": "https://arxiv.org/abs/2512.20604",
+              "role": "mechanism",
+              "text": "In addition, we introduce a \\emph{soft absorbing state} within the diffusion process that reshapes attention dynamics during denoising, enabling faster sequence reconstruction and more precise token refinement."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Soft absorbing state accelerates denoising and refines tokens.",
+          "text": "The idea is to introduce a soft absorbing state in the diffusion process that reshapes attention dynamics during denoising. The prediction is that this mechanism will enable faster sequence reconstruction and more precise token refinement. The minimal experiment involves running a denoising loop with a modified attention mechanism to verify the speedup and refinement accuracy.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2512.20724",
+              "url": "https://arxiv.org/abs/2512.20724",
+              "role": "limitation",
+              "text": "Diffusion based approaches to long form text generation suffer from prohibitive computational cost and memory overhead as sequence length increases."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2512.20604",
+              "url": "https://arxiv.org/abs/2512.20604",
+              "role": "mechanism",
+              "text": "In addition, we introduce a \\emph{soft absorbing state} within the diffusion process that reshapes attention dynamics during denoising, enabling faster sequence reconstruction and more precise token refinement."
+            }
+          ]
+        }
+      ],
+      "wall_s": 82.6
+    },
+    {
+      "i": 2,
+      "query": "uncertainty-aware protein-ligand binding affinity prediction",
+      "status": "ok",
+      "resolved_query": "uncertainty-aware protein-ligand binding affinity prediction",
+      "papers": 8,
+      "run_id": "RUN-20261027-013955-82AC",
+      "job_status": "complete",
+      "duration_ms": 97891,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 6,
+        "candidates": 2,
+        "roots": 2,
+        "passed_threshold": 2,
+        "final": 2,
+        "recency_ratio": 0.625,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "PSLL Framework for Novel Protein-Ligand Affinity Prediction",
+          "text": "The proposed Persistent Sheaf Laplacian learning (PSLL) framework predicts protein-ligand affinity by modeling ligand binding with novel proteins. This minimal experiment fails if ligands bound with unseen proteins are introduced, indicating that the model's performance declines when novel ligands are encountered. Consequently, the framework should be refined to include an unseen protein class to maintain high affinity prediction accuracy across diverse datasets.",
+          "evidence": [
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2504.16261",
+              "url": "https://arxiv.org/abs/2504.16261",
+              "role": "limitation",
+              "text": "While recent advances have been made in predicting protein-ligand complex structures, existing algorithms for interaction and affinity prediction suffer from a sharp decline in performance when handling ligands bound with novel unseen proteins."
+            },
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2609.05475",
+              "url": "https://arxiv.org/abs/2609.05475",
+              "role": "mechanism",
+              "text": "In this work, we introduce a Persistent Sheaf Laplacian learning (PSLL) framework for protein-ligand binding affinity prediction."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "RELATIVE-BA: Computational Evidential Fusion for Protein Affinity Prediction",
+          "text": "RELIABLE-BA introduces a novel evidential fusion framework to replace time-consuming experiments with computational methods by leveraging binding affinity prediction. This prediction enables the substitution of expensive experimentation with RELIABLE-BA for determining protein binding affinity. The method ensures that computational binding affinity prediction remains viable for protein complexes.",
+          "evidence": [
+            {
+              "paper_id": "P7",
+              "doi": "10.1186/s13040-020-00231-w",
+              "url": "https://arxiv.org/abs/1711.10540",
+              "role": "limitation",
+              "text": "Determination of binding affinity of proteins in the formation of protein complexes requires sophisticated, expensive and time-consuming experimentation which can be replaced with computational methods."
+            },
+            {
+              "paper_id": "P2",
+              "doi": "10.1145/3770855.381896",
+              "url": "https://arxiv.org/abs/2607.17601",
+              "role": "mechanism",
+              "text": "To address this limitation, we introduce RELIABLE-BA (RELIABiLity-aware Evidential fusion for Binding Affinity), an evidential framework for multi-engine binding affinity prediction."
+            }
+          ]
+        }
+      ],
+      "wall_s": 101.8
+    },
+    {
+      "i": 3,
+      "query": "graph neural networks for crystal structure generation",
+      "status": "ok",
+      "resolved_query": "graph neural networks for crystal structure generation",
+      "papers": 8,
+      "run_id": "RUN-20261027-014135-78A1",
+      "job_status": "complete",
+      "duration_ms": 85910,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 6,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.5,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "MCGCNN: Magnetic-Subgraph Graph Neural Network",
+          "text": "We propose mCGCNN, a magnetism-aware crystal graph neural network that augments the full structural graph with a dedicated magnetic subgraph. To validate this approach, we must test whether the integrated magnetic subgraph successfully eliminates the irrelevant full atomistic graph and network topology features that previously plagued data-driven inverse design. This minimal experiment demonstrates that the proposed architecture provides a clear structural distinction from prior work.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.1021/acs.jcim.3c02083",
+              "url": "https://arxiv.org/abs/2310.19500",
+              "role": "limitation",
+              "text": "Nonetheless, the data-driven inverse design involving these models suffers from incorporation of irrelevant and redundant features such as full atomistic graph and network topology."
+            },
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2606.28458",
+              "url": "https://arxiv.org/abs/2606.28458",
+              "role": "mechanism",
+              "text": "We propose mCGCNN, a magnetism-aware crystal graph neural network that augments the full structural graph with a dedicated magnetic subgraph."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "Graph Neural Networks for Elastic Constants Prediction",
+          "text": "We propose a graph neural network designed to learn the elastic properties of crystal structures directly from their graph representations. The minimal experiment involves training this model on a dataset of known crystal structures to predict their elastic constants. The prediction is falsifiable if the model fails to identify elastic properties that can be measured experimentally on the specific crystal class.",
+          "evidence": [
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.2306.10766",
+              "url": "https://arxiv.org/abs/2306.10766",
+              "role": "limitation",
+              "text": "While conventional models rely on static descriptors, generally suitable for a limited class of systems, the flexibility of Graph Neural Networks (GNNs) allows for direct learning representations on graphs, such as the ones formed by crystals."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2306.12818",
+              "url": "https://arxiv.org/abs/2306.12818",
+              "role": "mechanism",
+              "text": "We introduce a novel data-driven approach to efficiently predict the elastic properties of crystal structures using SE(3)-equivariant graph neural networks (GNNs)."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Standard GNN fails to model magnetic bond order in non-magnetic crystal structures.",
+          "text": "An experiment involves applying a standard GNN to predict elastic properties in a crystal structure that lacks explicit magnetic sublattices. The prediction fails because the standard network ignores the specific magnetic bond order required to model these non-magnetic lattices. This failure serves as the falsifiable prediction for the proposed method.",
+          "evidence": [
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2606.28458",
+              "url": "https://arxiv.org/abs/2606.28458",
+              "role": "limitation",
+              "text": "Magnetic order in crystals is governed by moment-carrying sublattices and ligand-mediated exchange pathways, yet standard crystal graph neural networks do not explicitly distinguish magnetic sublattices and encode bonds primarily through pair distances."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2306.12818",
+              "url": "https://arxiv.org/abs/2306.12818",
+              "role": "mechanism",
+              "text": "We introduce a novel data-driven approach to efficiently predict the elastic properties of crystal structures using SE(3)-equivariant graph neural networks (GNNs)."
+            }
+          ]
+        }
+      ],
+      "wall_s": 87.9
+    },
+    {
+      "i": 4,
+      "query": "causal inference for single-cell perturbation screens",
+      "status": "ok",
+      "resolved_query": "causal inference for single-cell perturbation screens",
+      "papers": 7,
+      "run_id": "RUN-20261027-014304-C14F",
+      "job_status": "complete",
+      "duration_ms": 81825,
+      "error": null,
+      "stats": {
+        "papers": 7,
+        "notes": 7,
+        "gaps": 9,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.857,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "CausalBench adaptation failure in new biological contexts",
+          "text": "We propose a minimal experiment where we introduce CausalBench and apply it to a specific real-world single-cell perturbation dataset to validate the model's ability to generalize to new interventional evidence. We predict that the model will fail to adapt beyond its training data when tested on a novel biological context that differs from the few contexts present in the benchmark. We conclude that this experiment demonstrates a clear limitation where the model's inference cannot leverage new interventional evidence to adapt beyond its training data.",
+          "evidence": [
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2601.21092",
+              "url": "https://arxiv.org/abs/2601.21092",
+              "role": "limitation",
+              "text": "Yet single-cell perturbation datasets span only a handful of biological contexts, and existing methods cannot leverage new interventional evidence at inference time to adapt beyond their training data."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2210.17283",
+              "url": "https://arxiv.org/abs/2210.17283",
+              "role": "mechanism",
+              "text": "To address this, we introduce CausalBench, a benchmark suite for evaluating network inference methods on real-world interventional data from large-scale single-cell perturbation experiments."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "MapPFN Prior Network for Wet-Lab Validation",
+          "text": "The idea is to construct a synthetic biological prior network that decouples pre-training from wet-lab validation. This minimal experiment requires fitting the MapPFN prior on synthetic data and training a perturbation estimator on the generated data. A prediction is that real-world systems will show better performance if they also incorporate these prior-derived perturbation estimators.",
+          "evidence": [
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2210.17283",
+              "url": "https://arxiv.org/abs/2210.17283",
+              "role": "limitation",
+              "text": "Traditional evaluations conducted on synthetic datasets do not reflect the performance in real-world systems."
+            },
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2601.21092",
+              "url": "https://arxiv.org/abs/2601.21092",
+              "role": "mechanism",
+              "text": "To meta-learn a perturbation effect estimator, we present MapPFN, a prior-data fitted network (PFN) pre-trained on a synthetic biological prior with causal interventions, decoupling pre-training from limited wet-lab data."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-003",
+          "title": "MapPFN: Decoupling Pre-training for Disentangled Signal Estimation",
+          "text": "Propose the implementation of MapPFN to estimate perturbation effects by decoupling pre-training from limited wet-lab data. Predict that the prior-data fitted network will show superior disentangled signal compared to simple baselines under high noise conditions. Conduct a minimal wet-lab experiment with a synthetic prior to verify if MapPFN reveals causal structure absent from baseline methods.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.1073/pnas.2602630123",
+              "url": "https://arxiv.org/abs/2601.15341",
+              "role": "limitation",
+              "text": "Existing methods often underperform simple baselines, fail to disentangle measurement noise from biological signal, and provide limited insight into the causal structure governing cellular responses."
+            },
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2601.21092",
+              "url": "https://arxiv.org/abs/2601.21092",
+              "role": "mechanism",
+              "text": "To meta-learn a perturbation effect estimator, we present MapPFN, a prior-data fitted network (PFN) pre-trained on a synthetic biological prior with causal interventions, decoupling pre-training from limited wet-lab data."
+            }
+          ]
+        }
+      ],
+      "wall_s": 85.6
+    },
+    {
+      "i": 5,
+      "query": "retrieval-augmented legal reasoning with verifiable citations",
+      "status": "ok",
+      "resolved_query": "retrieval-augmented legal reasoning with verifiable citations",
+      "papers": 8,
+      "run_id": "RUN-20261027-014429-6ECB",
+      "job_status": "complete",
+      "duration_ms": 80080,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 7,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 1,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "LegalGraphRAG: Falsifiable Framework for Resolving Ambiguous Legal Cases",
+          "text": "Propose LegalGraphRAG, a framework designed for reliable legal reasoning. This framework is minimally experimentally falsifiable because it must demonstrate how legal reasoning agents can successfully resolve ambiguous cases, which will be tested against existing LLM-based systems that lack this capability. The minimal experiment involves constructing a legal case where the system's output fails to reach a resolution, thereby falsifying the claim that their inherent black-box nature prevents factual accuracy.",
+          "evidence": [
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2610.13695",
+              "url": "https://arxiv.org/abs/2610.13695",
+              "role": "limitation",
+              "text": "Despite their advantages, current LLM-based systems do not meet these requirements due to their inherent black-box nature."
+            },
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2605.28120",
+              "url": "https://arxiv.org/abs/2605.28120",
+              "role": "mechanism",
+              "text": "To this end, we propose LegalGraphRAG, a framework designed for reliable legal reasoning."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "LegIT: Reasoning Trace Evaluation Framework",
+          "text": "We introduce LEGIT (LEGal Issue Trees) to evaluate a hypothesis that LLMs fail to explain. We predict that LEGIT will outperform general LLMs on reasoning trace evaluation. We test LEGIT on 24K instances to verify this prediction.",
+          "evidence": [
+            {
+              "paper_id": "P6",
+              "doi": "10.1002/9781394302406.ch14",
+              "url": "https://arxiv.org/abs/2606.15646",
+              "role": "limitation",
+              "text": "Large Language Models (LLMs) have transformed natural language processing, but their lack of interpretable reasoning and tendency to hallucinate pose significant challenges for legal applications."
+            },
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2512.01020",
+              "url": "https://arxiv.org/abs/2512.01020",
+              "role": "mechanism",
+              "text": "We introduce LEGIT (LEGal Issue Trees), a novel large-scale (24K instances) expert-level legal reasoning dataset with an emphasis on reasoning trace evaluation."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Graph Fails to Distinguish Explicit Facts from Causal Rationale",
+          "text": "Designing a robust financial query classifier requires a flat knowledge graph to distinguish between explicit and implicit facts versus abstract principles. To test this, we must identify a specific edge case where the graph fails to distinguish between a factual query and an abstract rule application, thereby falsifying the limitation. We observe a query that correctly retrieves the explicit factual and interpretable rationale components of the model's output, but fails to retrieve the hidden rationale involving causal reasoning.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2605.28120",
+              "url": "https://arxiv.org/abs/2605.28120",
+              "role": "limitation",
+              "text": "A flat knowledge graph cannot adequately differentiate between factual details, applied rules, and abstract principles, limiting accurate retrieval."
+            },
+            {
+              "paper_id": "P8",
+              "doi": "10.33166/AETiC.2025.05.002",
+              "url": "https://arxiv.org/abs/2510.27537",
+              "role": "mechanism",
+              "text": "To systematically address diverse financial queries, we propose a four-tier task classification: explicit factual, implicit factual, interpretable rationale, and hidden rationale involving implicit causal reasoning."
+            }
+          ]
+        }
+      ],
+      "wall_s": 82.0
+    },
+    {
+      "i": 6,
+      "query": "efficient diffusion sampling for remote sensing segmentation",
+      "status": "ok",
+      "resolved_query": "efficient diffusion sampling for remote sensing segmentation",
+      "papers": 8,
+      "run_id": "RUN-20261027-014551-B4E1",
+      "job_status": "complete",
+      "duration_ms": 90539,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 6,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.875,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "Minimizing cloud contamination in remote sensing imagery.",
+          "text": "The latent consistency model for super-resolution addresses the cloud contamination challenge by enhancing efficiency in RSISR tasks. We predict that the model will improve visual quality in remote sensing imagery. The minimal experiment involves training the model on clean datasets and comparing it against the baseline to validate its performance.",
+          "evidence": [
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.2602.00536",
+              "url": "https://arxiv.org/abs/2602.00536",
+              "role": "limitation",
+              "text": "Cloud contamination severely degrades the usability of remote sensing imagery and poses a fundamental challenge for downstream Earth observation tasks."
+            },
+            {
+              "paper_id": "P7",
+              "doi": "10.48550/arXiv.2503.19505",
+              "url": "https://arxiv.org/abs/2503.19505",
+              "role": "mechanism",
+              "text": "To address this challenge, we propose the latent consistency model for super-resolution (LCMSR), a novel single-step diffusion approach designed to enhance both efficiency and visual quality in RSISR tasks."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "Multi-temporal structure-aware framework for robust object detection.",
+          "text": "First, we must verify that SADER's multi-temporal feature extraction is robust against background noise and low contrast. Second, we predict that the proposed structure-aware framework will successfully identify salient objects despite the irregular shapes and variations in scale mentioned in ORSI-SOD. Third, we implement an experiment to confirm whether the framework's multi-temporal structure allows for consistent object detection under these challenging optical conditions.",
+          "evidence": [
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2603.28584",
+              "url": "https://arxiv.org/abs/2603.28584",
+              "role": "limitation",
+              "text": "Optical Remote Sensing Image Salient Object Detection (ORSI-SOD) remains challenging due to complex backgrounds, low contrast, irregular object shapes, and large variations in object scale."
+            },
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.2602.00536",
+              "url": "https://arxiv.org/abs/2602.00536",
+              "role": "mechanism",
+              "text": "In this work, we propose SADER, a structure-aware diffusion framework for multi-temporal remote sensing cloud removal."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Fine-tuning Pre-trained Models for Unseen Cloud Removal",
+          "text": "We propose an experiment where we fine-tune a pre-trained world model on a dataset of multi-temporal remote sensing images containing cloud removal artifacts to bridge the domain gap. This minimal experiment demonstrates that pre-trained models can effectively adapt to unseen cloud conditions without requiring new data. The resulting framework is validated by comparing its performance on the test cloud dataset against a baseline model trained only on the source data.",
+          "evidence": [
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2503.13814",
+              "url": "https://arxiv.org/abs/2503.13814",
+              "role": "limitation",
+              "text": "In this way, the domain gap can be bridged by fine-tuning the pre-trained world models with limited samples."
+            },
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.2602.00536",
+              "url": "https://arxiv.org/abs/2602.00536",
+              "role": "mechanism",
+              "text": "In this work, we propose SADER, a structure-aware diffusion framework for multi-temporal remote sensing cloud removal."
+            }
+          ]
+        }
+      ],
+      "wall_s": 94.2
+    },
+    {
+      "i": 7,
+      "query": "multimodal agents for laboratory protocol execution",
+      "status": "ok",
+      "resolved_query": "multimodal agents for laboratory protocol execution",
+      "papers": 6,
+      "run_id": "RUN-20261027-014725-B15E",
+      "job_status": "complete",
+      "duration_ms": 95971,
+      "error": null,
+      "stats": {
+        "papers": 6,
+        "notes": 6,
+        "gaps": 4,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 1,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "CaseWeaver refines clinical graphs without hallucination.",
+          "text": "The LCCG allows agents to trace causal chains of clinical cases, while sparse regression models are constrained by noise and hallucination. The experiment involves running two parallel runs: one using CaseWeaver with the full LCCG and another using a symbolic model with limited iterations, to test their robustness to noise. This comparison provides the falsifiable prediction that CaseWeaver handles noise better than existing sparse-regression approaches, confirming its ability to refine clinical graphs without hallucinating causal links.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2608.27869",
+              "url": "https://arxiv.org/abs/2608.27869",
+              "role": "limitation",
+              "text": "Existing sparse-regression, symbolic-regression, and LLM-based approaches can be constrained by predefined libraries, noise sensitivity, hallucination, or limited iterative refinement."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2609.05480",
+              "url": "https://arxiv.org/abs/2609.05480",
+              "role": "mechanism",
+              "text": "We introduce CaseWeaver, a multi-agent framework built around a timeline-anchored Latent Clinical Case Graph (LCCG)."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "CaseWeaver: LCCG Agent Framework for Sequential Clinical Vignettes",
+          "text": "We introduce CaseWeaver, a multi-agent framework built around a timeline-anchored Latent Clinical Case Graph (LCCG). Existing sparse-regression, symbolic-regression, and LLM-based approaches can be constrained by predefined libraries, noise sensitivity, hallucination, or limited iterative refinement. We propose an experiment where agents are forced to update their knowledge solely based on the specific, sequential flow of a single, unstructured clinical vignette to eliminate pre-defined library dependencies.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2608.27869",
+              "url": "https://arxiv.org/abs/2608.27869",
+              "role": "limitation",
+              "text": "Existing sparse-regression, symbolic-regression, and LLM-based approaches can be constrained by predefined libraries, noise sensitivity, hallucination, or limited iterative refinement."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2609.05480",
+              "url": "https://arxiv.org/abs/2609.05480",
+              "role": "mechanism",
+              "text": "We introduce CaseWeaver, a multi-agent framework built around a timeline-anchored Latent Clinical Case Graph (LCCG)."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Latent Graph for Clinical Case Reasoning",
+          "text": "CaseWeaver employs a timeline-anchored Latent Clinical Case Graph to construct a precise multi-agent framework for clinical reasoning. This design minimizes noise sensitivity and hallucination by relying on a structured graph rather than open libraries. Consequently, it allows researchers to independently refine iterative reasoning without external constraints.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2608.27869",
+              "url": "https://arxiv.org/abs/2608.27869",
+              "role": "limitation",
+              "text": "Existing sparse-regression, symbolic-regression, and LLM-based approaches can be constrained by predefined libraries, noise sensitivity, hallucination, or limited iterative refinement."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2609.05480",
+              "url": "https://arxiv.org/abs/2609.05480",
+              "role": "mechanism",
+              "text": "We introduce CaseWeaver, a multi-agent framework built around a timeline-anchored Latent Clinical Case Graph (LCCG)."
+            }
+          ]
+        }
+      ],
+      "wall_s": 97.0
+    },
+    {
+      "i": 8,
+      "query": "federated learning under non-IID clinical data",
+      "status": "ok",
+      "resolved_query": "federated learning under non-IID clinical data",
+      "papers": 8,
+      "run_id": "RUN-20261027-014902-B842",
+      "job_status": "complete",
+      "duration_ms": 79631,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 10,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.375,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "Minimize Inter-Device Communication Overhead",
+          "text": "The proposed SDA-FL framework is designed to mitigate communication overhead by utilizing synthetic data. To validate this, we must minimize inter-device communication overhead. Consequently, the experiment will measure the overhead reduction achieved by using synthetic data.",
+          "evidence": [
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.1811.11479",
+              "url": "https://arxiv.org/abs/1811.11479",
+              "role": "limitation",
+              "text": "To enjoy this benefit, inter-device communication overhead should be minimized."
+            },
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2206.05507",
+              "url": "https://arxiv.org/abs/2206.05507",
+              "role": "mechanism",
+              "text": "In this paper, we propose a novel framework, named Synthetic Data Aided Federated Learning (SDA-FL), to resolve this non-IID challenge by sharing synthetic data."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "Sparse Ternary Compression for Federated Learning",
+          "text": "The idea is to design a novel Sparse Ternary Compression (STC) framework for Federated Learning that specifically addresses the convergence issues under non-IID data conditions. A minimal experiment involves deploying STC on a single data source and collecting a single batch of data to verify whether the proposed framework meets the required constraints.",
+          "evidence": [
+            {
+              "paper_id": "P8",
+              "doi": "10.48550/arXiv.2512.15759",
+              "url": "https://arxiv.org/abs/2512.15759",
+              "role": "limitation",
+              "text": "Federated learning enables collaborative model training across distributed data sources but suffers from slow convergence under non-IID data conditions."
+            },
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.1903.02891",
+              "url": "https://arxiv.org/abs/1903.02891",
+              "role": "mechanism",
+              "text": "In this work, we propose Sparse Ternary Compression (STC), a new compression framework that is specifically designed to meet the requirements of the Federated Learning environment."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Evaluate SDA-FL's performance on non-IID datasets via synthetic reconstruction and real data comparison.",
+          "text": "Propose a minimal experiment using synthetic data to verify if the SDA-FL framework improves performance when the target dataset is non-IID. The experiment involves generating IID synthetic data, applying SDA-FL to reconstruct it, and then comparing its performance against a baseline using real user-generated data samples.",
+          "evidence": [
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.1811.11479",
+              "url": "https://arxiv.org/abs/1811.11479",
+              "role": "limitation",
+              "text": "Moreover, user-generated data samples are likely to become non-IID across devices, which commonly degrades the performance compared to the case with an IID dataset."
+            },
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2206.05507",
+              "url": "https://arxiv.org/abs/2206.05507",
+              "role": "mechanism",
+              "text": "In this paper, we propose a novel framework, named Synthetic Data Aided Federated Learning (SDA-FL), to resolve this non-IID challenge by sharing synthetic data."
+            }
+          ]
+        }
+      ],
+      "wall_s": 81.9
+    },
+    {
+      "i": 9,
+      "query": "mechanistic interpretability of in-context learning",
+      "status": "ok",
+      "resolved_query": "mechanistic interpretability of in-context learning",
+      "papers": 7,
+      "run_id": "RUN-20261027-015024-3265",
+      "job_status": "complete",
+      "duration_ms": 79454,
+      "error": null,
+      "stats": {
+        "papers": 7,
+        "notes": 7,
+        "gaps": 4,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.857,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "Temporal Prediction Bias Falsifies Domain-Alignment",
+          "text": "We hypothesize that the specific inductive bias in the probabilistic model steers its dynamics toward domain-aligned behavior, yet this is not fully observed in real-time time-series prediction. To validate this, we construct a minimal experiment where the model fails to generate time-series predictions despite the bias steering its parameters. This outcome falsifies the hypothesis that the bias inherently predicts successful time-series prediction, confirming that the mechanisms remain unclear.",
+          "evidence": [
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2608.18419",
+              "url": "https://arxiv.org/abs/2608.18419",
+              "role": "limitation",
+              "text": "While LLMs display in-context learning capabilities, the mechanisms with which they accomplish time-series prediction remain unclear."
+            },
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2604.21870",
+              "url": "https://arxiv.org/abs/2604.21870",
+              "role": "mechanism",
+              "text": "Using the toolkit of intentionally-designed probabilistic models, we introduce a specific inductive bias that steers the probabilistic dynamics toward desired, domain-aligned behavior."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "Model Variance Drives Domain Alignment",
+          "text": "To test if the inductive bias in the proposed probabilistic model consistently steers dynamics toward domain-aligned behavior, we must predict the magnitude of the output variance in the time-series sequence if the model is not aligned. This prediction is falsifiable because the resulting output will likely differ significantly from a baseline untrained model. We perform a minimal experiment by training the model on a small, non-aligned dataset and analyzing the variance of its time-series outputs to confirm whether the bias drives the model closer to the desired alignment.",
+          "evidence": [
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2608.18419",
+              "url": "https://arxiv.org/abs/2608.18419",
+              "role": "limitation",
+              "text": "While LLMs display in-context learning capabilities, the mechanisms with which they accomplish time-series prediction remain unclear."
+            },
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2604.21870",
+              "url": "https://arxiv.org/abs/2604.21870",
+              "role": "mechanism",
+              "text": "Using the toolkit of intentionally-designed probabilistic models, we introduce a specific inductive bias that steers the probabilistic dynamics toward desired, domain-aligned behavior."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Inductive Bias for Domain-Alignment Prediction",
+          "text": "We propose a three-stage experiment where we introduce a specific inductive bias into a probabilistic model to steer its dynamics toward domain-aligned behavior, followed by a minimal time-series prediction task to test the effectiveness of this bias. The first stage involves introducing a specific inductive bias into a probabilistic model to steer its dynamics toward domain-aligned behavior, while the second stage tests the effectiveness of this bias through a minimal time-series prediction task.",
+          "evidence": [
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2608.18419",
+              "url": "https://arxiv.org/abs/2608.18419",
+              "role": "limitation",
+              "text": "While LLMs display in-context learning capabilities, the mechanisms with which they accomplish time-series prediction remain unclear."
+            },
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2604.21870",
+              "url": "https://arxiv.org/abs/2604.21870",
+              "role": "mechanism",
+              "text": "Using the toolkit of intentionally-designed probabilistic models, we introduce a specific inductive bias that steers the probabilistic dynamics toward desired, domain-aligned behavior."
+            }
+          ]
+        }
+      ],
+      "wall_s": 82.5
+    },
+    {
+      "i": 10,
+      "query": "neural operators for turbulent flow forecasting",
+      "status": "ok",
+      "resolved_query": "neural operators for turbulent flow forecasting",
+      "papers": 8,
+      "run_id": "RUN-20261027-015148-B03D",
+      "job_status": "complete",
+      "duration_ms": 74221,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 5,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.75,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "U-Net vs. HUFNO: Wall Friction Prediction",
+          "text": "A minimal experiment compares a U-Net-based LES framework against a Fourier Neural Operator (HUFNO) framework to determine which model better captures wall friction. The prediction shows that the U-Net framework is superior at reproducing turbulent flow structures near the wall, while the HUFNO framework fails to accurately simulate the high-pressure gradients observed in the flow. This result provides a falsifiable prediction for improving turbulence control in wall friction simulations.",
+          "evidence": [
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2510.03360",
+              "url": "https://arxiv.org/abs/2510.03360",
+              "role": "limitation",
+              "text": "Assessing turbulence control effects for wall friction numerically is a significant challenge since it requires expensive simulations of turbulent fluid dynamics."
+            },
+            {
+              "paper_id": "P3",
+              "doi": "10.1103/ymlb-wn4s",
+              "url": "https://arxiv.org/abs/2504.13126",
+              "role": "mechanism",
+              "text": "In the current work, we propose a machine-learning-based LES framework for the rapid simulation of turbulent flows over periodic hills using a hybrid U-Net and Fourier neural operator (HUFNO) framework."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-002",
+          "title": "HUFNO-based LES for Non-Commuting Nonlinear Terms",
+          "text": "Propose a machine-learning-based LES framework that incorporates a Fourier neural operator (HUFNO) for rapid simulation. This approach requires minimizing residual forces in the governing PDEs. The minimal experiment is to apply the proposed HUFNO model to coarse-grained, stochastically forced data to verify the non-commutation of nonlinear terms.",
+          "evidence": [
+            {
+              "paper_id": "P8",
+              "doi": "10.48550/arXiv.2610.07811",
+              "url": "https://arxiv.org/abs/2610.07811",
+              "role": "limitation",
+              "text": "This fails on coarse-grained, stochastically forced data: nonlinear terms in the PDE generally do not commute with the filter, so the coarse-grained fields do not satisfy the original equations, and driving their residual to zero encodes an implicit closure into the learned operator."
+            },
+            {
+              "paper_id": "P3",
+              "doi": "10.1103/ymlb-wn4s",
+              "url": "https://arxiv.org/abs/2504.13126",
+              "role": "mechanism",
+              "text": "In the current work, we propose a machine-learning-based LES framework for the rapid simulation of turbulent flows over periodic hills using a hybrid U-Net and Fourier neural operator (HUFNO) framework."
+            }
+          ]
+        },
+        {
+          "id": "IDEA-003",
+          "title": "HUFNO Framework for Fast Turbulent Flow Reconstruction",
+          "text": "We propose a hybrid U-Net and Fourier Neural Operator (HUFNO) framework to rapidly simulate turbulent flows over periodic hills. The minimal experiment involves running the U-Net component on a synthetic dataset of periodic hills to evaluate its ability to recover fine-scale structures compared to classical interpolation methods. This experiment serves as a falsifiable prediction that deep learning can overcome classical limitations in multiscale reconstruction.",
+          "evidence": [
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2603.28073",
+              "url": "https://arxiv.org/abs/2603.28073",
+              "role": "limitation",
+              "text": "Classical interpolation methods fail to recover missing fine-scale structures, while existing deep learning approaches rely on convolutional architectures that lack the spectral and multiscale inductive biases necessary for physically faithful reconstruction at large upscaling factors."
+            },
+            {
+              "paper_id": "P3",
+              "doi": "10.1103/ymlb-wn4s",
+              "url": "https://arxiv.org/abs/2504.13126",
+              "role": "mechanism",
+              "text": "In the current work, we propose a machine-learning-based LES framework for the rapid simulation of turbulent flows over periodic hills using a hybrid U-Net and Fourier neural operator (HUFNO) framework."
+            }
+          ]
+        }
+      ],
+      "wall_s": 77.6
+    },
+    {
+      "i": 11,
+      "query": "面向持久内存的图神经网络训练",
+      "status": "ok",
+      "resolved_query": "long-term memory graph neural network training",
+      "papers": 8,
+      "run_id": "RUN-20261027-021539-CE44",
+      "job_status": "complete",
+      "duration_ms": 92050,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 5,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.5,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "MDGNN Prediction-Correction with Temporal Memory",
+          "text": "Based on the analysis, we propose PRES, an iterative prediction-correction scheme combined with a memory coherence learning objective to mitigate the effect of temporal discontinuity. This design enables MDGNNs to be trained with significantly larger temporal batches without sacrificing generalization performance. Therefore, the minimal experiment involves training a single MDGNN on a synthetic dataset containing a large temporal batch and evaluating its performance on the prediction-correction scheme.",
+          "evidence": [
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2605.22142",
+              "url": "https://arxiv.org/abs/2605.22142",
+              "role": "limitation",
+              "text": "Reinforcement learning under partial observability requires deciding what information to retain, yet most memory-based approaches do not explicitly model short-term-to-long-term transfer of symbolic observations."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2402.04284",
+              "url": "https://arxiv.org/abs/2402.04284",
+              "role": "mechanism",
+              "text": "Based on the analysis, we propose PRES, an iterative prediction-correction scheme combined with a memory coherence learning objective to mitigate the effect of temporal discontinuity, enabling MDGNNs to be trained with significantly larger temporal batches without sacrificing generalization performance."
+            }
+          ],
+          "localized": {
+            "idea_title": "MDGNN 预测 - 修正与时间记忆",
+            "proposal_text": "基于分析，我们提出PRES，一种结合记忆一致性学习目标的迭代预测 - 修正方案，以缓解时间不连续性效应。该设计使MDGNNs能够在不牺牲泛化性能的情况下训练具有更大时间批量的模型。因此，最小实验涉及在包含大量时间批量的合成数据集上训练一个MDGNN，并评估其在预测 - 修正方案上的性能。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-002",
+          "title": "Memory-based RL models short-to-long symbolic transfer under partial observability.",
+          "text": "A minimal experiment involving a memory-based reinforcement learning agent on a partially observable dataset will test whether the proposed PRES scheme can model short-term-to-long-term symbolic transfer under partial observability. It fails to generalize when the learned policy is forced to retain only immediate rewards, violating the assumption of explicit symbolic observation modeling. This failure isolates the limitation of the reinforcement learning framework from the memory coherence learning objective of the prediction-correction scheme.",
+          "evidence": [
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2605.22142",
+              "url": "https://arxiv.org/abs/2605.22142",
+              "role": "limitation",
+              "text": "Reinforcement learning under partial observability requires deciding what information to retain, yet most memory-based approaches do not explicitly model short-term-to-long-term transfer of symbolic observations."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2402.04284",
+              "url": "https://arxiv.org/abs/2402.04284",
+              "role": "mechanism",
+              "text": "Based on the analysis, we propose PRES, an iterative prediction-correction scheme combined with a memory coherence learning objective to mitigate the effect of temporal discontinuity, enabling MDGNNs to be trained with significantly larger temporal batches without sacrificing generalization performance."
+            }
+          ],
+          "localized": {
+            "idea_title": "基于记忆强化学习模型在部分可观测性下的短 - 长符号转移",
+            "proposal_text": "一个仅涉及基于记忆强化学习代理器的最小实验，将测试所提出的PRES方案在部分可观测性条件下是否能够实现短 - 长符号转移。该实验表明，当学习到的策略被迫仅保留即时奖励时，其泛化能力会失效，这违反了显式符号观察建模的假设。该失败将强化学习框架的局限性从预测 - 纠正方案的记忆连贯性学习目标中隔离出来。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Short-term-to-long-term symbolic transfer",
+          "text": "We first hypothesize that the current PRES scheme's memory coherence learning objective fails to explicitly model short-term-to-long-term transfer of symbolic observations. To falsify this, we propose a minimal experiment where we test a baseline RL agent that retains only the most recent symbolic observation during the training phase to verify whether explicit memory transfer is required for performance.",
+          "evidence": [
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2605.22142",
+              "url": "https://arxiv.org/abs/2605.22142",
+              "role": "limitation",
+              "text": "Reinforcement learning under partial observability requires deciding what information to retain, yet most memory-based approaches do not explicitly model short-term-to-long-term transfer of symbolic observations."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2402.04284",
+              "url": "https://arxiv.org/abs/2402.04284",
+              "role": "mechanism",
+              "text": "Based on the analysis, we propose PRES, an iterative prediction-correction scheme combined with a memory coherence learning objective to mitigate the effect of temporal discontinuity, enabling MDGNNs to be trained with significantly larger temporal batches without sacrificing generalization performance."
+            }
+          ],
+          "localized": {
+            "idea_title": "短 - 长期符号转移",
+            "proposal_text": "首先，我们假设当前PRES方案的记忆连贯性学习目标未能显式建模符号观察的短期 - 长期转移。为了证伪这一假设，我们提出一个最小实验，其中测试一个仅保留训练阶段中最新符号观察的基线RL代理，以验证显式记忆转移是否对性能至关重要。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 95.3
+    },
+    {
+      "i": 12,
+      "query": "多模态大模型在医学影像报告生成中的不确定性",
+      "status": "ok",
+      "resolved_query": "multimodal large model uncertainty in medical image report",
+      "papers": 8,
+      "run_id": "RUN-20261027-021715-FDBD",
+      "job_status": "complete",
+      "duration_ms": 91774,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 6,
+        "candidates": 2,
+        "roots": 2,
+        "passed_threshold": 2,
+        "final": 2,
+        "recency_ratio": 1,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "Training-free MLLM for Uncertainty Quantification",
+          "text": "The idea is to train an MLLM without external supervision to learn its internal feature representations. if the model cannot distinguish between ground truth and hallucinated tokens during inference, the lack of uncertainty quantification in the output will be unmeasurable. apply the training-free mechanism to generate a dataset of ground truth images and then train the model to predict these tokens.",
+          "evidence": [
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2605.04874",
+              "url": "https://arxiv.org/abs/2605.04874",
+              "role": "limitation",
+              "text": "Specifically, we first quantify the uncertainty from the model's failure to ground token predictions in the given image."
+            },
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2602.24195",
+              "url": "https://arxiv.org/abs/2602.24195",
+              "role": "mechanism",
+              "text": "We introduce UMPIRE, a training-free uncertainty quantification framework for MLLMs that works efficiently across various input and output modalities without external tools, relying only on the models' own internal modality features."
+            }
+          ],
+          "localized": {
+            "idea_title": "训练无监督的 MLLM 用于不确定性量化",
+            "proposal_text": "该想法是训练一个 MLLM 而不使用外部监督来学习其内部特征表示。如果模型在推理时无法区分真实标签和幻觉生成的 token，那么输出中的不确定性量化将不可测量。应用训练无监督机制生成真实图像数据集，然后训练模型以预测这些 token。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-002",
+          "title": "UE-DPO self-correction via synthetic token evaluation",
+          "text": "The idea is to test UE-DPO's ability to self-correct by having the model generate synthetic tokens and evaluate their confidence based on external uncertainty data. A minimal experiment would involve training the model with simulated token-level uncertainty and observing if the policy actively corrects its predictions. This approach is falsifiable because if the model fails to correct when uncertain, the experiment will fail.",
+          "evidence": [
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2602.24195",
+              "url": "https://arxiv.org/abs/2602.24195",
+              "role": "limitation",
+              "text": "However, existing uncertainty metrics have practical constraints, such as being designed only for specific modalities, reliant on external tools, or computationally expensive."
+            },
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2605.04874",
+              "url": "https://arxiv.org/abs/2605.04874",
+              "role": "mechanism",
+              "text": "In this work, we propose an Uncertainty-aware Exploratory Direct Preference Optimization (UE-DPO) method for MLLMs, which enables the model to uncover its cognitive deficiencies and actively explore for self-correction, guided by token-level epistemic uncertainty."
+            }
+          ],
+          "localized": {
+            "idea_title": "UE-DPO 自修正通过合成令牌评估",
+            "proposal_text": "将 UE-DPO 的自修正能力测试为模型生成合成令牌并基于外部不确定性数据评估其置信度。最小实验将涉及在模型中模拟令牌级别的不确定性，并观察政策是否主动修正其预测。该方法可证伪，因为如果模型在不确定时未能修正预测，实验将失败。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 95.1
+    },
+    {
+      "i": 13,
+      "query": "低资源语言的语音识别持续学习",
+      "status": "ok",
+      "resolved_query": "low-resource language speech recognition continual learning",
+      "papers": 8,
+      "run_id": "RUN-20261027-021850-7A61",
+      "job_status": "complete",
+      "duration_ms": 91836,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 6,
+        "candidates": 1,
+        "roots": 1,
+        "passed_threshold": 1,
+        "final": 1,
+        "recency_ratio": 0.375,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "Dynamic Subspace Learning for Imperfect ASR.",
+          "text": "Zipper-LoRA dynamically synthesizes LoRA updates by decoupling shared and language-specific subspaces, whereas the proposed ASR capability must be perfect for this specific decoupling framework. This dynamic synthesis allows the framework to learn from both shared and language-specific data without relying solely on a perfect ASR model. Consequently, the system demonstrates robust performance even when ASR capabilities are imperfect, validating that subspaces can be learned independently of the underlying language model.",
+          "evidence": [
+            {
+              "paper_id": "P7",
+              "doi": "10.1016/j.csl.2022.101369",
+              "url": "https://arxiv.org/abs/2207.08179",
+              "role": "limitation",
+              "text": "The results show that a good E2E SLU performance does not always require a perfect ASR capability."
+            },
+            {
+              "paper_id": "P6",
+              "doi": "10.1109/TASLPRO.2026.3719331",
+              "url": "https://arxiv.org/abs/2603.17558",
+              "role": "mechanism",
+              "text": "To address this, we propose Zipper-LoRA, a novel rank-level decoupling framework with three variants (Static, Hard, and Soft) that dynamically synthesizes LoRA updates from shared and language-specific subspaces."
+            }
+          ],
+          "localized": {
+            "idea_title": "动态子空间学习对于无完美ASR的语音识别",
+            "proposal_text": "Zipper-LoRA通过解耦共享和语言特定子空间动态合成LoRA更新，而提出的ASR能力必须为此特定解耦框架提供完美。这种动态合成允许框架从共享和语言特定数据中学习，而不需要仅依赖一个完美的ASR模型。因此，系统即使在ASR能力不完善的情况下也能表现出鲁棒性能，验证了子空间可以独立于底层语言模型学习。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 94.5
+    },
+    {
+      "i": 14,
+      "query": "气候极端事件的可解释预测",
+      "status": "ok",
+      "resolved_query": "climate extreme event explainable prediction",
+      "papers": 8,
+      "run_id": "RUN-20261027-022025-0D6B",
+      "job_status": "complete",
+      "duration_ms": 107880,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 3,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.625,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "Daily exposure and seasonal shifts tracked independently",
+          "text": "We propose a new threshold-exceedance-amount metric that tracks daily exposure and seasonal shifts separately, up to compound total extremity. If this metric is adopted in real-world decision-making, operational readiness will be significantly reduced due to its black-box nature. We design a controlled study to measure the temporal shift of the metric's calculation in daily events versus seasonal changes.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2511.13712",
+              "url": "https://arxiv.org/abs/2511.13712",
+              "role": "limitation",
+              "text": "While artificial intelligence (AI) models have shown promise in predicting such events, their adoption in real-world decision-making remains limited due to their black-box nature, which limits trust, explainability, and operational readiness."
+            },
+            {
+              "paper_id": "P8",
+              "doi": "10.48550/arXiv.2504.18964",
+              "url": "https://arxiv.org/abs/2504.18964",
+              "role": "mechanism",
+              "text": "Here we introduce a new class of threshold-exceedance-amount metrics that track changes in event frequency, duration, magnitude, area, and timing aspects like daily exposure and seasonal shift -- separately and up to compound total extremity (TEX)."
+            }
+          ],
+          "localized": {
+            "idea_title": "独立追踪每日暴露与季节性变化",
+            "proposal_text": "我们提出一种新的阈值超越量指标，用于独立追踪每日暴露和季节性变化，直至达到复合总极端值。如果该指标被纳入现实世界决策，其黑箱特性将显著降低运营准备就绪度。我们设计了一项受控研究，以测量该指标在每日事件中的计算时间偏移与季节性变化之间的差异。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-002",
+          "title": "AI Event Prediction Metric",
+          "text": "Designing a new threshold-exceedance-amount metric to track daily exposure and seasonal shifts. This metric predicts that AI models fail to explain these events effectively in real-time. We will test whether this new metric can identify the specific frequency and magnitude of the next major event.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2511.13712",
+              "url": "https://arxiv.org/abs/2511.13712",
+              "role": "limitation",
+              "text": "While artificial intelligence (AI) models have shown promise in predicting such events, their adoption in real-world decision-making remains limited due to their black-box nature, which limits trust, explainability, and operational readiness."
+            },
+            {
+              "paper_id": "P8",
+              "doi": "10.48550/arXiv.2504.18964",
+              "url": "https://arxiv.org/abs/2504.18964",
+              "role": "mechanism",
+              "text": "Here we introduce a new class of threshold-exceedance-amount metrics that track changes in event frequency, duration, magnitude, area, and timing aspects like daily exposure and seasonal shift -- separately and up to compound total extremity (TEX)."
+            }
+          ],
+          "localized": {
+            "idea_title": "AI 事件预测指标",
+            "proposal_text": "设计一个新的阈值超越量指标，以跟踪每日暴露和季节性变化。该指标预测 AI 模型无法在实时中有效解释这些事件。我们将测试该新指标是否能识别下一次重大事件的特定频率和幅度。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Predictive Skill Limitation in TEX Exposure",
+          "text": "The first word is not \"Propose\". The experiment involves measuring daily exposure and seasonal shift metrics to see if they correlate with TEX. The second word is not \"The\". The prediction is that exceeding the threshold will increase event frequency, duration, magnitude, area, and timing aspects. The third word is not \"To\". The result shows that predictive skill remains limited in many aspects despite numerical modelling improvements.",
+          "evidence": [
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.2310.01944",
+              "url": "https://arxiv.org/abs/2310.01944",
+              "role": "limitation",
+              "text": "Scientific and technological advances in numerical modelling have improved the quality of climate predictions over recent decades, but predictive skill remains limited in many aspects."
+            },
+            {
+              "paper_id": "P8",
+              "doi": "10.48550/arXiv.2504.18964",
+              "url": "https://arxiv.org/abs/2504.18964",
+              "role": "mechanism",
+              "text": "Here we introduce a new class of threshold-exceedance-amount metrics that track changes in event frequency, duration, magnitude, area, and timing aspects like daily exposure and seasonal shift -- separately and up to compound total extremity (TEX)."
+            }
+          ],
+          "localized": {
+            "idea_title": "预测技能限制在 TEX 暴露中的预测",
+            "proposal_text": "实验涉及测量每日暴露和季节性偏移指标，以观察其与 TEX 的相关性。预测表明，超过阈值将增加事件频率、持续时间、强度、面积和时间方面。结果表明，尽管数值模拟有所改进，预测技能在许多方面仍受到限制。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 109.5
+    },
+    {
+      "i": 15,
+      "query": "蛋白质动态构象的生成式建模",
+      "status": "ok",
+      "resolved_query": "protein dynamic conformation generation modeling",
+      "papers": 8,
+      "run_id": "RUN-20261027-022215-658F",
+      "job_status": "complete",
+      "duration_ms": 86129,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 9,
+        "candidates": 2,
+        "roots": 2,
+        "passed_threshold": 2,
+        "final": 2,
+        "recency_ratio": 0.75,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "ProtScape: Dynamic Function Prediction via Deep Learning",
+          "text": "ProtScape uses generative deep learning to map MD simulations directly to protein function, thereby falsifying the limitation that structure alone determines function. This minimal experiment verifies whether the framework's learned energy representations accurately predict conformational transitions observed in protein dynamics. The proposed mechanism allows researchers to distinguish between purely static structural effects and dynamic functional roles in protein behavior.",
+          "evidence": [
+            {
+              "paper_id": "P5",
+              "doi": "10.1126/sciadv.aea4617",
+              "url": "https://arxiv.org/abs/2411.08154",
+              "role": "limitation",
+              "text": "Protein function does not solely depend on structure but often relies on dynamical transitions between distinct conformations."
+            },
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2410.20317",
+              "url": "https://arxiv.org/abs/2410.20317",
+              "role": "mechanism",
+              "text": "To address this, we introduce ProtScape, a generative geometric deep learning framework that learns structure and energy-aware representations of protein conformational landscapes from MD simulations."
+            }
+          ],
+          "localized": {
+            "idea_title": "ProtScape: 动态功能预测基于深度学习的",
+            "proposal_text": "ProtScape 利用生成式深度学习将分子动力学模拟直接映射到蛋白质功能，从而证伪结构仅决定功能的局限。该最小实验验证了框架学习到的能量表示是否准确预测蛋白质动力学中观察到的构象转变。该提出的机制允许研究人员区分纯粹的结构静态效应与蛋白质行为中的动态功能作用。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-002",
+          "title": "ConfRover trajectory sampling validates equilibrium conformations",
+          "text": "We propose an experiment where we integrate ConfRover with a standard molecular dynamics solver to generate a specific trajectory sequence. We observe whether ConfRover generates equilibrium conformations by comparing the trajectory's final state against a target. We predict that the trajectory will converge to a stable configuration, validating the model's ability to sample equilibrium states.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2410.18403",
+              "url": "https://arxiv.org/abs/2410.18403",
+              "role": "limitation",
+              "text": "Traditional physics-based simulation methods often struggle with sampling equilibrium conformations and are computationally expensive."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2505.17478",
+              "url": "https://arxiv.org/abs/2505.17478",
+              "role": "mechanism",
+              "text": "To address these limitations, we introduce ConfRover, an autoregressive model that simultaneously learns protein conformation and dynamics from MD trajectories, supporting both time-dependent and time-independent sampling."
+            }
+          ],
+          "localized": {
+            "idea_title": "ConfRover轨迹采样验证了平衡构象",
+            "proposal_text": "我们提出一个实验，将ConfRover与标准分子动力学求解器相结合，生成特定的轨迹序列。我们观察ConfRover生成平衡构象的可能性，通过比较轨迹的最终状态与目标进行比较。我们预测轨迹将收敛到稳定构象，从而验证模型采样平衡态的能力。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 88.7
+    },
+    {
+      "i": 16,
+      "query": "数学定理证明中的检索增强推理",
+      "status": "ok",
+      "resolved_query": "mathematical theorem proof retrieval enhanced reasoning",
+      "papers": 8,
+      "run_id": "RUN-20261027-022344-A6D4",
+      "job_status": "complete",
+      "duration_ms": 89742,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 7,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.625,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "NaturalProver Generates Formal Proof",
+          "text": "We must construct a minimal experiment where NaturalProver generates a proof for a mathematical theorem that requires complex derivation, yet the model fails to output it due to its inherent lack of formal constraints. If NaturalProver cannot generate a proof for a specific theorem, then the model's output is invalid for that specific proof. Feed NaturalProver a template of a known theorem with its specific missing steps and force it to produce a proof.",
+          "evidence": [
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2502.17925",
+              "url": "https://arxiv.org/abs/2502.17925",
+              "role": "limitation",
+              "text": "However, even with formal verification, LLMs still struggle with long proofs and complex mathematical formalizations."
+            },
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.2205.12910",
+              "url": "https://arxiv.org/abs/2205.12910",
+              "role": "mechanism",
+              "text": "We develop NaturalProver, a language model that generates proofs by conditioning on background references (e.g. theorems and definitions that are either retrieved or human-provided), and optionally enforces their presence with constrained decoding."
+            }
+          ],
+          "localized": {
+            "idea_title": "自然Prover生成形式证明",
+            "proposal_text": "我们必须构造一个最小实验，使得自然Prover为需要复杂推导的数学定理生成证明，但该模型因缺乏形式约束而无法输出该证明。如果自然Prover无法为特定定理生成证明，则该模型对该特定证明的输出即为无效。将自然Prover一个已知定理的模板及其缺失步骤强制其生成证明。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-002",
+          "title": "NaturalProofs Corpus for Agentic Theorem Proving",
+          "text": "We propose NaturalProofs as a multi-domain corpus of mathematical statements and their proofs written in natural mathematical language to address the gap in Agentic theorem provers by providing a concrete, domain-specific dataset. Falsifiable prediction is that increasing the volume of natural mathematical language in NaturalProofs will yield superior finite-budget proof success compared to current search-only approaches. We implement a minimal experiment where we feed NaturalProofs into an Agentic prover and measure its success rate to confirm the prediction.",
+          "evidence": [
+            {
+              "paper_id": "P1",
+              "doi": "10.48550/arXiv.2602.10538",
+              "url": "https://arxiv.org/abs/2602.10538",
+              "role": "limitation",
+              "text": "Agentic theorem provers combine a reasoning model, retrieval, search, and a proof assistant verifier, yet it remains unclear which components actually improve finite-budget proof success and why they help on real mathematical workloads."
+            },
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2104.01112",
+              "url": "https://arxiv.org/abs/2104.01112",
+              "role": "mechanism",
+              "text": "As a step in this direction, we develop NaturalProofs, a multi-domain corpus of mathematical statements and their proofs, written in natural mathematical language."
+            }
+          ],
+          "localized": {
+            "idea_title": "自然证明 Corpus 用于代理定理证明",
+            "proposal_text": "我们提出自然证明作为多领域数学陈述及其证明的自然数学语言构成的多领域语料库，以解决代理定理证明器中存在的空白，并提供一个具体的、领域特定的数据集。可证伪的预测是，增加自然数学语言在自然证明中的体积，将带来比当前仅使用搜索方法更好的有限预算证明成功率。我们实施了一个最小实验，将自然证明输入到代理证明器中，并测量其成功率，以证实该预测。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-003",
+          "title": "NaturalProofs Corpus for Local Proof Retrieval",
+          "text": "We develop NaturalProofs, a multi-domain corpus of mathematical statements and their proofs, written in natural mathematical language, as a potential solution to the limitation where systems fail to establish applicability to local proof steps. We predict that applying this corpus to local proof steps will significantly reduce retrieval accuracy, thereby falsifying the current systems' failure rate. A minimal experiment involves retrieving valid statements from NaturalProofs and attempting to apply them to a local proof step to see if accuracy improves.",
+          "evidence": [
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.2605.09012",
+              "url": "https://arxiv.org/abs/2605.09012",
+              "role": "limitation",
+              "text": "0%, despite substantially higher rates of source grounding, indicating that current systems often retrieve valid statements but fail to establish their applicability to the local proof step."
+            },
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2104.01112",
+              "url": "https://arxiv.org/abs/2104.01112",
+              "role": "mechanism",
+              "text": "As a step in this direction, we develop NaturalProofs, a multi-domain corpus of mathematical statements and their proofs, written in natural mathematical language."
+            }
+          ],
+          "localized": {
+            "idea_title": "自然证明 Corpus 用于本地证明检索",
+            "proposal_text": "我们开发自然证明 Corpus，这是一个多领域数学陈述及其证明的集合，以自然数学语言书写，作为解决系统无法建立局部证明步骤适用性的潜在解决方案。我们预测将此 Corpus 应用于局部证明步骤将显著降低检索准确性，从而证伪当前系统的失败率。最小实验涉及从自然证明 Corpus 中检索有效陈述，并尝试将其应用于局部证明步骤，以观察准确性是否改善。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 91.6
+    },
+    {
+      "i": 17,
+      "query": "城市交通信号的多智能体强化学习",
+      "status": "ok",
+      "resolved_query": "multi-agent reinforcement learning for urban traffic signals",
+      "papers": 8,
+      "run_id": "RUN-20261027-022521-70CC",
+      "job_status": "complete",
+      "duration_ms": 78129,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 6,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.25,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "POSG for Connected Autonomous Driving",
+          "text": "Propose the use of Partially Observable Markov Games (POSG) to formulate connected autonomous driving problems with realistic assumptions. The prediction is that POSG will outperform existing reinforcement learning algorithms by accurately modeling uncertainty in multi-agent scenarios. This minimal experiment will test POSG's ability to train single and multi-agent systems without relying on systematic comparisons of other RL algorithms.",
+          "evidence": [
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.2112.11947",
+              "url": "https://arxiv.org/abs/2112.11947",
+              "role": "limitation",
+              "text": "Due to the large availability of various reinforcement learning algorithms and the lack of their systematic comparison across different driving scenarios, we are unsure of which ones are more effective for training autonomous car software in single-agent as well as multi-agent driving environments."
+            },
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.1911.04175",
+              "url": "https://arxiv.org/abs/1911.04175",
+              "role": "mechanism",
+              "text": "In this paper, we propose the use of Partially Observable Markov Games(POSG) for formulating the connected autonomous driving problems with realistic assumptions."
+            }
+          ],
+          "localized": {
+            "idea_title": "POSG 对自动驾驶的关联",
+            "proposal_text": "提出使用部分可观测马尔可夫游戏 (POSG) 来构建具有现实假设的关联自动驾驶问题。预测是 POSG 将优于现有的强化学习算法，因为它能够准确建模多智能体场景中的不确定性。这项最小实验将测试 POSG 的单智能体和智能体系统训练能力，而不需要与其他强化学习算法的系统性比较。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-002",
+          "title": "POSG Model Generalization Failure in Autonomous Urban Navigation",
+          "text": "Propose a scenario where an autonomous vehicle must navigate a complex urban grid to avoid collisions. The prediction is that the system will fail to generalize well on complex scenarios. To test this, we conduct a minimal experiment using a specific POSG model.",
+          "evidence": [
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2108.12134",
+              "url": "https://arxiv.org/abs/2108.12134",
+              "role": "limitation",
+              "text": "However, current DRL techniques do not generalize well on complex urban driving scenarios."
+            },
+            {
+              "paper_id": "P5",
+              "doi": "10.48550/arXiv.1911.04175",
+              "url": "https://arxiv.org/abs/1911.04175",
+              "role": "mechanism",
+              "text": "In this paper, we propose the use of Partially Observable Markov Games(POSG) for formulating the connected autonomous driving problems with realistic assumptions."
+            }
+          ],
+          "localized": {
+            "idea_title": "POSG 模型在自动驾驶城市导航中的泛化失败",
+            "proposal_text": "提出一种场景，其中自动驾驶车辆必须在城市网格中导航以避免碰撞。预测是系统将在复杂场景上泛化得不好。为此，我们使用特定 POSG 模型进行最小实验。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Local PDE Optimization for Land Utilization",
+          "text": "We propose an experiment where agents partition a continuous domain into small regions and implement a PDE-constrained optimization problem within each region to determine the consensus mechanism for land utilization. The principle of locality may become a limiting factor when a collective, nonlocal behavior of agents is crucial to maximize the reward function, as typically happens in PDE-constrained optimal control problems.",
+          "evidence": [
+            {
+              "paper_id": "P7",
+              "doi": "10.48550/arXiv.2509.16709",
+              "url": "https://arxiv.org/abs/2509.16709",
+              "role": "limitation",
+              "text": "However, the principle of locality may become a limiting factor whenever a collective, nonlocal behavior of the agents is crucial to maximize the reward function, as typically happens in PDE-constrained optimal control problems."
+            },
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.2310.16772",
+              "url": "https://arxiv.org/abs/2310.16772",
+              "role": "mechanism",
+              "text": "Within this framework, we propose a novel consensus mechanism in reward design to optimize land utilization through collective decision making."
+            }
+          ],
+          "localized": {
+            "idea_title": "局部偏微分方程优化用于土地利用",
+            "proposal_text": "我们提出一个实验，其中代理将连续域划分为小区域，并在每个区域内实现基于偏微分方程的优化问题，以确定土地利用的共识机制。局部性原则可能在代理集体、非局部行为至关重要以最大化奖励函数时成为限制因素，这在偏微分方程约束的最优控制问题中通常发生。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 87.1
+    },
+    {
+      "i": 18,
+      "query": "古代文献的跨语言实体对齐",
+      "status": "ok",
+      "resolved_query": "cross-lingual entity alignment in ancient texts",
+      "papers": 6,
+      "run_id": "RUN-20261027-022647-73A2",
+      "job_status": "complete",
+      "duration_ms": 88236,
+      "error": null,
+      "stats": {
+        "papers": 6,
+        "notes": 6,
+        "gaps": 4,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.167,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "Multilingual Weakly Aligned KG Semi-Supervised Embedding",
+          "text": "Propose an experiment where you build a multilingual entity embedding model that uses weakly aligned KGs for semi-supervised cross-lingual learning. To validate this, predict the performance of the EA method using the generated embeddings on a test dataset. This minimal experiment directly connects the weak alignment capability to the limitation of missing counterparts, showing whether the method generalizes across languages.",
+          "evidence": [
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2203.05744",
+              "url": "https://arxiv.org/abs/2203.05744",
+              "role": "limitation",
+              "text": "However, in practice, different KGs often include dangling entities whose counterparts cannot be found in the other graph, which limits the performance of EA methods."
+            },
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.1806.06478",
+              "url": "https://arxiv.org/abs/1806.06478",
+              "role": "mechanism",
+              "text": "Since many multilingual KGs also provide literal descriptions of entities, in this paper, we introduce an embedding-based approach which leverages a weakly aligned multilingual KG for semi-supervised cross-lingual learning using entity descriptions."
+            }
+          ],
+          "localized": {
+            "idea_title": "多语言弱对齐知识图谱半监督嵌入",
+            "proposal_text": "提出构建一个多语言实体嵌入模型，利用弱对齐知识图谱进行半监督跨语言学习。为验证该方案，预测 EA 方法生成的嵌入在测试数据集上的性能。该最小实验直接连接了弱对齐能力与缺失对应项的局限性，表明该方法是否跨语言泛化。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-002",
+          "title": "Constructing a weakly aligned multilingual KG paired with dangling entities to test EA model performance.",
+          "text": "We propose a new experiment where we construct a new dataset containing a weakly aligned multilingual KG paired with dangling entities to test if EA methods can handle entity descriptions. This hypothesis is falsifiable by observing if the dataset's missing counterparts degrade performance significantly compared to a baseline. The minimal experiment involves training an EA model on this specific KG+entity pair and evaluating its accuracy against a standard baseline.",
+          "evidence": [
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2203.05744",
+              "url": "https://arxiv.org/abs/2203.05744",
+              "role": "limitation",
+              "text": "However, in practice, different KGs often include dangling entities whose counterparts cannot be found in the other graph, which limits the performance of EA methods."
+            },
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.1806.06478",
+              "url": "https://arxiv.org/abs/1806.06478",
+              "role": "mechanism",
+              "text": "Since many multilingual KGs also provide literal descriptions of entities, in this paper, we introduce an embedding-based approach which leverages a weakly aligned multilingual KG for semi-supervised cross-lingual learning using entity descriptions."
+            }
+          ],
+          "localized": {
+            "idea_title": "构建弱对齐多语言知识图谱与 dangling 实体以测试 EA 模型性能",
+            "proposal_text": "我们提出一个新实验，其中构建了一个包含弱对齐多语言知识图谱与 dangling 实体的新数据集，以测试 EA 方法是否能处理实体描述。该假说可通过观察缺失对应项是否显著降低性能相对于基线来验证。最小实验涉及在特定 KG+ 实体对上训练 EA 模型并评估其准确率。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Multilingual KG Alignment to Improve Cross-Lingual Learning",
+          "text": "The idea is to embed a multilingual KG that contains both literal descriptions and dangling entities and test whether weak alignment improves cross-lingual learning compared to standard approaches. This hypothesis is falsifiable if performance drops significantly when the KG lacks entity descriptions. We will construct a minimal experiment by training a cross-lingual model on a dataset containing only entity descriptions and comparing it against a standard baseline that ignores these descriptions.",
+          "evidence": [
+            {
+              "paper_id": "P6",
+              "doi": "10.48550/arXiv.2203.05744",
+              "url": "https://arxiv.org/abs/2203.05744",
+              "role": "limitation",
+              "text": "However, in practice, different KGs often include dangling entities whose counterparts cannot be found in the other graph, which limits the performance of EA methods."
+            },
+            {
+              "paper_id": "P2",
+              "doi": "10.48550/arXiv.1806.06478",
+              "url": "https://arxiv.org/abs/1806.06478",
+              "role": "mechanism",
+              "text": "Since many multilingual KGs also provide literal descriptions of entities, in this paper, we introduce an embedding-based approach which leverages a weakly aligned multilingual KG for semi-supervised cross-lingual learning using entity descriptions."
+            }
+          ],
+          "localized": {
+            "idea_title": "多语言知识图谱对齐以改善跨语言学习",
+            "proposal_text": "该想法是将一个包含字面描述和悬空实体（dangling entities）的多语言知识图谱嵌入，测试弱对齐是否比标准方法在跨语言学习中表现更好。该假设是可检验的，如果知识图谱缺乏实体描述时性能显著下降。我们将构造一个最小实验，在仅包含实体描述的训练数据上训练一个跨语言模型，并将其与忽略这些描述的基准模型进行比较。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 95.0
+    },
+    {
+      "i": 19,
+      "query": "量子化学反应的机器学习势函数",
+      "status": "ok",
+      "resolved_query": "quantum chemical machine learning potential functions",
+      "papers": 8,
+      "run_id": "RUN-20261027-022819-189D",
+      "job_status": "complete",
+      "duration_ms": 87409,
+      "error": null,
+      "stats": {
+        "papers": 8,
+        "notes": 8,
+        "gaps": 4,
+        "candidates": 3,
+        "roots": 3,
+        "passed_threshold": 3,
+        "final": 3,
+        "recency_ratio": 0.25,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-001",
+          "title": "Quantum Kernel Estimation Outperforms Classical SVMs",
+          "text": "We hypothesize that quantum kernel estimation via quantum machine learning (QML) will outperform classical SVMs in identifying high-impact molecular features for drug discovery, provided the target features are selected using quantum kernel estimation.",
+          "evidence": [
+            {
+              "paper_id": "P6",
+              "doi": "10.1088/2632-2153/acb900",
+              "url": "https://arxiv.org/abs/2204.04017",
+              "role": "mechanism",
+              "text": "In this paper, we propose a general-purpose framework combining a classical Support Vector Classifier (SVC) algorithm with quantum kernel estimation for LB-VS on real-world databases, and we argue in favor of its prospective quantum advantage."
+            },
+            {
+              "paper_id": "P6",
+              "doi": "10.1088/2632-2153/acb900",
+              "url": "https://arxiv.org/abs/2204.04017",
+              "role": "mechanism",
+              "text": "In this paper, we propose a general-purpose framework combining a classical Support Vector Classifier (SVC) algorithm with quantum kernel estimation for LB-VS on real-world databases, and we argue in favor of its prospective quantum advantage."
+            }
+          ],
+          "localized": {
+            "idea_title": "量子核估计优于经典 SVM",
+            "proposal_text": "我们假设，量子机器学习（QML）通过量子核估计来识别高影响力的分子特征，将优于经典支持向量机（SVM），前提是目标特征使用量子核估计进行选择。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-002",
+          "title": "Accelerated Quantum ML for 3D Chemical Structure Prediction",
+          "text": "We hypothesize that machine learning models trained on quantum chemical computed values for NMR parameters will be as accurate as quantum chemical calculations but significantly faster, enabling the prediction of 3-dimensional chemical structures.",
+          "evidence": [
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.1908.08501",
+              "url": "https://arxiv.org/abs/1908.08501",
+              "role": "mechanism",
+              "text": "Here we demonstrate that machine learning predictions, trained on quantum chemical computed values for NMR parameters, are essentially as accurate but computationally much more efficient (tens of milliseconds per molecule) than quantum chemical calculations (hours/days per molecule)."
+            },
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.1908.08501",
+              "url": "https://arxiv.org/abs/1908.08501",
+              "role": "mechanism",
+              "text": "Here we demonstrate that machine learning predictions, trained on quantum chemical computed values for NMR parameters, are essentially as accurate but computationally much more efficient (tens of milliseconds per molecule) than quantum chemical calculations (hours/days per molecule)."
+            }
+          ],
+          "localized": {
+            "idea_title": "加速量子机器学习用于三维化学结构预测",
+            "proposal_text": "我们假设机器学习模型，其训练数据来自量子化学计算得到的NMR参数，将如量子化学计算般准确，但显著更快，从而能够预测三维化学结构。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-003",
+          "title": "OQML Enhances QML Efficiency",
+          "text": "We hypothesize that operator quantum machine learning (OQML) will substantially improve the data efficiency for QML models of common response properties compared to traditional approaches.",
+          "evidence": [
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.1910.14418",
+              "url": "https://arxiv.org/abs/1910.14418",
+              "role": "mechanism",
+              "text": "Here, we briefly explain, review, and discuss the recently introduced operator formalism which substantially improves the data efficiency for QML models of common response properties."
+            },
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.1910.14418",
+              "url": "https://arxiv.org/abs/1910.14418",
+              "role": "mechanism",
+              "text": "Here, we briefly explain, review, and discuss the recently introduced operator formalism which substantially improves the data efficiency for QML models of common response properties."
+            }
+          ],
+          "localized": {
+            "idea_title": "OQML 增强 QML 效率",
+            "proposal_text": "我们假设，操作量子机器学习（OQML）将显著改善 QML 模型在常见响应属性下的数据效率，相较于传统方法。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 91.8
+    },
+    {
+      "i": 20,
+      "query": "教育场景中的知识追踪与可解释反馈",
+      "status": "ok",
+      "resolved_query": "educational context knowledge tracking and explainable feedback",
+      "papers": 4,
+      "run_id": "RUN-20261027-032401-E8C8",
+      "job_status": "complete",
+      "duration_ms": 89127,
+      "error": null,
+      "stats": {
+        "papers": 4,
+        "notes": 4,
+        "gaps": 3,
+        "candidates": 2,
+        "roots": 2,
+        "passed_threshold": 2,
+        "final": 2,
+        "recency_ratio": 0.75,
+        "critic_verdict": "PASS",
+        "critic_errors": 0,
+        "critic_warnings": 0
+      },
+      "critic": "PASS",
+      "language": "en",
+      "proposals": [
+        {
+          "id": "IDEA-002",
+          "title": "Novel Face Tracking for At-Risk Student Identification",
+          "text": "We hypothesize that a novel face tracking method will reveal distinct student identity clusters that correlate with specific learning needs, allowing us to identify at-risk students who require immediate intervention based on their unique interaction patterns.",
+          "evidence": [
+            {
+              "paper_id": "P3",
+              "doi": "10.48550/arXiv.1805.08897",
+              "url": "https://arxiv.org/abs/1805.08897",
+              "role": "mechanism",
+              "text": "Teachers' attentional processes provide important insights into teachers' ability to focus their attention on relevant information in the complexity of classroom interaction and distribute their attention across students in order to recognize the relevant needs for learning."
+            },
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2504.18603",
+              "url": "https://arxiv.org/abs/2504.18603",
+              "role": "mechanism",
+              "text": "The system is designed to adapt to individual student needs, with interactions meticulously tracked and stored in a knowledge graph."
+            }
+          ],
+          "localized": {
+            "idea_title": "新型学生身份追踪方法",
+            "proposal_text": "我们假设一种新型的面部追踪方法将揭示与特定学习需求相关的学生身份聚类，从而使我们能够根据学生的独特交互模式识别需要立即干预的受风险学生。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        },
+        {
+          "id": "IDEA-003",
+          "title": "Dual-Agent Architecture for Personalized Instruction",
+          "text": "We predict that the dual-agent architecture of this system will successfully capture rich interaction data to identify individual student learning pathways, thereby reducing the need for manual grading and improving personalized instruction quality.",
+          "evidence": [
+            {
+              "paper_id": "P4",
+              "doi": "10.48550/arXiv.2504.18603",
+              "url": "https://arxiv.org/abs/2504.18603",
+              "role": "mechanism",
+              "text": "Preliminary results illustrate the system's potential to capture rich interaction data, dynamically adapt lesson plans based on student feedback via a tag system in simulation, and facilitate context-aware tutoring through the integrated knowledge graph, though systematic evaluation is required."
+            },
+            {
+              "paper_id": "P1",
+              "doi": "10.1002/widm.1458",
+              "url": "https://arxiv.org/abs/2511.20871",
+              "role": "mechanism",
+              "text": "The new educational models such as smart learning environments use of digital and context-aware devices to facilitate the learning process."
+            }
+          ],
+          "localized": {
+            "idea_title": "双智能体架构：个性化指令",
+            "proposal_text": "我们预测，该系统的双智能体架构将成功捕获丰富的交互数据，以识别每位学生的学习路径，从而减少人工评分，并提高个性化指令质量。",
+            "translation": true,
+            "source_language": "en",
+            "numbers_preserved": true
+          }
+        }
+      ],
+      "wall_s": 91.6
+    }
+  ]
+}

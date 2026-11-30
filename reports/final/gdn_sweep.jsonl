@@ -1,0 +1,8 @@
+{"BV": "128", "MB": "1", "chunk": 16, "triton_ms": 1.43}
+{"BV": "128", "MB": "1", "chunk": 32, "triton_ms": 1.538}
+{"BV": "128", "MB": "1", "chunk": 64, "triton_ms": 1.72}
+{"BV": "32", "MB": "1", "chunk": 32, "triton_ms": 1.73}
+{"BV": "64", "MB": "1", "chunk": 32, "triton_ms": 1.549}
+{"BV": "128", "MB": "1", "chunk": 32, "triton_ms": 1.632}
+{"BV": "256", "MB": "1", "chunk": 32, "triton_ms": 1.443}
+{"BV": "128", "MB": "0", "chunk": 32, "triton_ms": 1.487}

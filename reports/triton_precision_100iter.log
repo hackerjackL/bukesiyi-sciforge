@@ -1,0 +1,685 @@
+============================================================
+Qwen3.5-0.8B Triton 精度日志（正式 100 iter，对齐附件6格式）
+============================================================
+# 运行环境: Ascend910 x2 (HCCL), CANN 9.1.0-beta.3, torch 2.7.1+torch_npu 2.7.1.post10,
+#           transformers 5.17.0, triton-ascend 3.2.1, MindSpeed 26.1.0_core_r0.12.1,
+#           Megatron core_v0.12.1, MindSpeed-MM 26.1.0 (本仓 mindspeed_mm)
+# 配置: examples/qwen3_5/qwen3_5_0.8B_precision_100iter.yaml
+#   mbs=4, GBS=8 (dp2), bf16, reduce fp32, seed=42, lr 1e-5 cosine warmup 0.1,
+#   train_iters=100, gdn_implementation=triton, causal_conv1d_implementation=triton,
+#   chunk_loss 1024/4096, activation offload, recompute, skip gdn/flash recompute
+# 与官方差异: attn_implementation=sdpa（本机 CANN 9.1.0-beta.3 上
+#   aclnnFlashAttentionVarLenScore tiling 失败 161001，绕开 varlen 路径；
+#   不影响 GDN/conv1d Triton 算子验证与逐 iter loss 有效性）
+# 数据: data/COCO/dataset/annotations_slim.json (COCO2017 + LLaVA mllm_demo 格式)
+============================================================
+============ Configuration Details ============
+parallel:
+  data_parallel_size: 2
+  fully_shard_parallel_size: 2
+  fsdp_plan:
+    ignored_modules: []
+    apply_modules: ['model.visual', 'model.visual.blocks.{*}', 'model.language_model.embed_tokens', 'model.language_model', 'model.language_model.layers.{*}', 'lm_head', 'mtp']
+    param_dtype: bf16
+    reduce_dtype: fp32
+    output_dtype: None
+    cast_forward_inputs: True
+    reshard_after_forward: True
+    num_to_forward_prefetch: 1
+    num_to_backward_prefetch: 1
+    pregather: False
+    hook_modules: None
+    cpu_offload: False
+  tensor_parallel_size: 1
+  tp_plan:
+    colwise_parallel: []
+    rowwise_parallel: []
+    sequence_parallel: []
+  ring_attention_size: 1
+  ulysses_parallel_size: 1
+  expert_parallel_size: 1
+  expert_fully_shard_parallel_size: 2
+  ep_plan:
+    apply_modules: []
+    use_npu_fused_ops: True
+    dispatcher: alltoall
+    apply_efsdp_modules: []
+  recompute: False
+  recompute_plan:
+    apply_modules: []
+    use_reentrant: False
+  local_rank: 0
+  global_rank: 0
+  world_size: 2
+model:
+  model_id: qwen3_5
+  model_name_or_path: /workspace/qwen3_5_0.8B_ascend/models/Qwen3.5-0.8B
+  trust_remote_code: False
+  attn_implementation: sdpa
+  freeze: []
+  mtp_num_layers: 0
+  mtp_loss_scaling_factor: 0.1
+  gdn_implementation: triton
+  causal_conv1d_implementation: triton
+  skip_gdn_recompute: True
+  skip_flash_attn_recompute: True
+data:
+  dataset_param:
+    dataset_type: huggingface
+    basic_parameters:
+      cache_dir: ./cache_dir/
+      template: qwen3_vl_nothink
+      chat_template: None
+      enable_thinking: False
+      dataset_dir: /workspace/qwen3_5_0.8B_ascend/data/COCO/dataset
+      dataset: ['/workspace/qwen3_5_0.8B_ascend/data/COCO/dataset/annotations_slim.json']
+      cutoff_len: 1024
+      train_on_prompt: False
+      mask_history: False
+      streaming: False
+      overwrite_cache: False
+      preprocessing_batch_size: 1000
+      preprocessing_num_workers: 16
+      max_samples: None
+      tool_format: None
+      val_dataset: None
+      val_max_samples: None
+      val_rate: None
+      packing: None
+      neat_packing: False
+      preprocess_on_fly: True
+      async_preprocess: False
+      async_preprocess_buffer_size: None
+      stage: sft
+    preprocess_parameters:
+      model_name_or_path: /workspace/qwen3_5_0.8B_ascend/models/Qwen3.5-0.8B
+      use_fast_tokenizer: True
+      split_special_tokens: False
+      image_resolution: 512
+      video_resolution: 128
+      image_max_pixels: 262144
+      image_min_pixels: 1024
+      video_max_pixels: 16384
+      video_min_pixels: 0
+      video_fps: 2.0
+      video_maxlen: 64
+      image_do_pan_and_scan: False
+      crop_to_patches: False
+      use_audio_in_video: False
+      audio_sampling_rate: 16000
+      trust_remote_code: False
+    attr:
+      ranking: False
+      system: None
+      images: images
+      videos: None
+      audios: None
+      prompt: None
+      query: None
+      response: None
+      history: None
+      messages: messages
+      tools: None
+      role_tag: role
+      content_tag: content
+      user_tag: user
+      assistant_tag: assistant
+      observation_tag: observation
+      function_tag: function_call
+      system_tag: system
+      chosen: None
+      rejected: None
+      formatting: sharegpt
+  val_dataset_param: None
+  dataloader_param:
+    dataloader_mode: sampler
+    sampler_type: BaseRandomBatchSampler
+    shuffle: False
+    drop_last: True
+    pin_memory: True
+    collate_param:
+      collator_id: None
+      model_name: qwen3vl
+      ignore_pad_token_for_loss: True
+      pad_to_multiple_of: 8
+    num_workers: 8
+    enable_preload: False
+training:
+  profile:
+    enable: False
+    start_step: 1
+    end_step: 2
+    save_path: ./profiling
+    record_shapes: True
+    with_memory: True
+    with_stack: True
+    ranks: [0]
+    _train_steps: -1
+    local_rank: 0
+    global_rank: 0
+    world_size: 2
+    profile_this_rank: False
+  lora:
+    enable: False
+    rank: 8
+    alpha: 16
+    target_modules: ['q_proj', 'k_proj', 'v_proj']
+    dropout: 0.0
+    init_lora_weights: True
+    pretrained_lora_path: None
+    lora_target_modules_support: None
+  lr: 1e-05
+  lr_min: 0.0
+  lr_start: 0.0
+  weight_decay: 0.0
+  no_decay_modules: []
+  no_decay_params: []
+  optimizer: adamw
+  matched_adamw_rms: 0.2
+  muon_momentum: 0.95
+  ns_steps: 5
+  adam_fused: True
+  adam_beta1: 0.9
+  adam_beta2: 0.999
+  adam_eps: 1e-08
+  clip_grad: 0.0
+  clip_grad_foreach: True
+  micro_batch_size: 4
+  gradient_accumulation_steps: 1
+  lr_warmup_ratio: 0.1
+  lr_decay_style: cosine
+  lr_decay_ratio: 1.0
+  enable_full_determinism: False
+  ckpt_manager: dcp
+  save_async: False
+  load_checkpoint_path: None
+  save_steps: 0
+  seed: 42
+  max_steps: None
+  init_model_with_meta_device: True
+  train_iters: 100
+  train_epochs: None
+  load: /workspace/qwen3_5_0.8B_ascend/models/Qwen3.5-0.8B
+  load_format: auto
+  load_strict: False
+  load_rank0_and_broadcast: False
+  no_load_optim: True
+  no_load_rng: True
+  save: ./save_path
+  no_save_optim: True
+  no_save_rng: True
+  log_interval: 1
+  save_interval: 100
+  val_interval: 0
+  val_micro_batch_size: None
+  use_deter_comp: False
+  allow_hf32: None
+  plugin: ['mindspeed_mm/fsdp/models/qwen3_5', 'mindspeed_mm/fsdp/data/datasets/huggingface']
+  lr_scaling_plan: None
+  quantization_plan: QuantizeConfig(recipe_name=None, apply_modules=[], ignored_modules=[], quant_converters=[], extra_args={}, enable_fsdp_low_precision_all_gather=True, fsdp_low_precision_all_gather_mode='on-demand')
+  _train_steps: -1
+  local_rank: 0
+  global_rank: 0
+  world_size: 2
+  global_batch_size: 8
+tools:
+  profile:
+    enable: False
+    profile_type: static
+    ranks: [0]
+    static_param:
+      level: level1
+      with_stack: False
+      with_memory: False
+      record_shapes: False
+      with_cpu: False
+      save_path: ./profiling
+      start_step: 10
+      end_step: 11
+      data_simplification: False
+      aic_metrics_type: PipeUtilization
+      analyse_flag: True
+  memory_profile:
+    enable: False
+    start_step: 1
+    end_step: 2
+    save_path: ./memory_snapshot
+    dump_ranks: [0]
+    stacks: all
+    max_entries: None
+    mem_info: False
+features:
+  recompute_plan:
+    apply_modules: ['model.visual.blocks.{*}', 'model.language_model.layers.{*}']
+    use_reentrant: False
+  loss_cfg:
+    loss_type: default
+    router_aux_loss_coef: 0.0
+    router_aux_loss_offload: False
+  enable_chunk_loss: True
+  enable_dynamic_chunk_loss: False
+  chunkloss_plan:
+    apply_module: lm_head
+    chunk_size: 1024
+    total_chunk_size: 4096
+  enable_activation_offload: True
+  activation_offload_plan:
+    apply_modules: ['model.visual.blocks.{*}', 'model.language_model.layers.{*}']
+  enable_chunk_mbs: False
+  chunkmbs_plan:
+    apply_modules: None
+    chunk_mbs: 1
+    batch_dim: 0
+    chunk_arg_indexs: [0]
+    chunk_kwarg_names: []
+  enable_ep_balance: False
+  ep_balance_plan:
+    max_dup_experts_num: 2
+  recompute: True
+data.dataset_param.preprocess_parameters.model_name_or_path: /workspace/qwen3_5_0.8B_ascend/models/Qwen3.5-0.8B
+data.dataset_param.preprocess_parameters.use_fast_tokenizer: True
+data.dataset_param.preprocess_parameters.split_special_tokens: False
+data.dataset_param.preprocess_parameters.image_max_pixels: 262144
+data.dataset_param.preprocess_parameters.image_min_pixels: 1024
+data.dataset_param.preprocess_parameters.video_max_pixels: 16384
+data.dataset_param.preprocess_parameters.video_min_pixels: 0
+data.dataset_param.preprocess_parameters.video_fps: 2.0
+data.dataset_param.preprocess_parameters.video_maxlen: 64
+
+
+============ Dynamic Fields ============
+ data.dataset_param.preprocess_parameters.image_max_pixels
+ data.dataset_param.preprocess_parameters.image_min_pixels
+ data.dataset_param.preprocess_parameters.model_name_or_path
+ data.dataset_param.preprocess_parameters.split_special_tokens
+ data.dataset_param.preprocess_parameters.use_fast_tokenizer
+ data.dataset_param.preprocess_parameters.video_fps
+ data.dataset_param.preprocess_parameters.video_max_pixels
+ data.dataset_param.preprocess_parameters.video_maxlen
+ data.dataset_param.preprocess_parameters.video_min_pixels
+ features.recompute
+ model.causal_conv1d_implementation
+ model.gdn_implementation
+ model.skip_flash_attn_recompute
+ model.skip_gdn_recompute
+============================================================
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:13,224 INFO [__main__:52] => Start initializing training environment!!!
+[ERROR] `cache_position` is part of Qwen3_5TextModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py.
+[ERROR] `cache_position` is part of Qwen3_5Model.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py.
+[ERROR] `cache_position` is part of Qwen3_5ForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py.
+[Rank 1 | Local Rank 1] 2026-09-16 10:49:13,731 INFO [torch_npu.env:15] => get env MASTER_ADDR = 127.0.0.1
+[Rank 1 | Local Rank 1] 2026-09-16 10:49:13,731 INFO [torch_npu.env:15] => get env MASTER_PORT = 6339
+[Rank 1 | Local Rank 1] 2026-09-16 10:49:13,731 INFO [torch_npu.env:15] => get env TORCHELASTIC_USE_AGENT_STORE = True
+[Rank 1 | Local Rank 1] 2026-09-16 10:49:13,854 WARNING [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:340] => The fast path is not available because one of the required library is not installed. Falling back to torch implementation.
+Successfully imported: mindspeed_mm.fsdp.models.qwen3_5
+[ERROR] `cache_position` is part of Qwen3_5TextModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py.
+[ERROR] `cache_position` is part of Qwen3_5Model.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py.
+[ERROR] `cache_position` is part of Qwen3_5ForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py.
+Successfully imported: mindspeed_mm.fsdp.data.datasets.huggingface
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:13,941 INFO [torch_npu.env:15] => get env MASTER_ADDR = 127.0.0.1
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:13,941 INFO [torch_npu.env:15] => get env MASTER_PORT = 6339
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:13,941 INFO [torch_npu.env:15] => get env TORCHELASTIC_USE_AGENT_STORE = True
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:13,950 INFO [mindspeed_mm.fsdp.distributed.parallel_state:87] => Parallel state initialized:
+ [dp] = True | Group size: 2 | device mesh:DeviceMesh('npu', [0, 1], mesh_dim_names=('dp',)) 
+[cp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('cp',)) 
+[ulysses] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('ulysses',)) 
+[ring] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('ring',)) 
+[tp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('tp',)) 
+[edp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('edp',)) 
+[efsdp] = True | Group size: 2 | device mesh:DeviceMesh('npu', [0, 1], mesh_dim_names=('efsdp',)) 
+[ep] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('ep',)) 
+[fsdp] = True | Group size: 2 | device mesh:DeviceMesh('npu', [0, 1], mesh_dim_names=('dp_shard_cp',)) 
+
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:13,950 INFO [mindspeed_mm.fsdp.models.modelhub:48] => > Loading AutoConfig from /workspace/qwen3_5_0.8B_ascend/models/Qwen3.5-0.8B...
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:13,968 INFO [mindspeed_mm.fsdp.models.modelhub:48] => Building transformers model from configuration...
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,013 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,068 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,068 WARNING [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:340] => The fast path is not available because one of the required library is not installed. Falling back to torch implementation.
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,070 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,070 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,072 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,072 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,075 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,075 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,077 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,077 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,079 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,079 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,082 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,082 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,084 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,084 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,086 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,086 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,089 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,089 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,091 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,091 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,092 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,092 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,096 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,096 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,098 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,098 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,100 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,100 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,103 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,103 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,105 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,105 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,106 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,107 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,212 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.0
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,212 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.1
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,212 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.2
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.3
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.4
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.5
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.6
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.7
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.8
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.9
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.10
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.visual.blocks.11
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.0
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.1
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.2
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.3
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.4
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.5
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.6
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.7
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.8
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,213 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.9
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.10
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.11
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.12
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.13
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.14
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.15
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.16
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.17
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.18
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.19
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.20
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.21
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.22
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.recompute:48] => Applying recompute to module: model.language_model.layers.23
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.0, offload idx: 0, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.1, offload idx: 1, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.2, offload idx: 2, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,214 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.3, offload idx: 3, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.4, offload idx: 4, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.5, offload idx: 5, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.6, offload idx: 6, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.7, offload idx: 7, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.8, offload idx: 8, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.9, offload idx: 9, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.10, offload idx: 10, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.visual.blocks.11, offload idx: 11, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.0, offload idx: 12, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.1, offload idx: 13, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.2, offload idx: 14, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.3, offload idx: 15, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.4, offload idx: 16, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.5, offload idx: 17, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.6, offload idx: 18, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.7, offload idx: 19, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,215 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.8, offload idx: 20, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.9, offload idx: 21, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.10, offload idx: 22, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.11, offload idx: 23, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.12, offload idx: 24, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.13, offload idx: 25, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.14, offload idx: 26, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.15, offload idx: 27, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.16, offload idx: 28, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.17, offload idx: 29, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.18, offload idx: 30, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.19, offload idx: 31, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.20, offload idx: 32, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.21, offload idx: 33, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.22, offload idx: 34, offload_layers_num: 36
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,216 INFO [mindspeed_mm.fsdp.features.memory.async_offload:48] => Applying activation offload to module: model.language_model.layers.23, offload idx: 35, offload_layers_num: 36
+[rank0]:[W916 10:49:14.104357420 NPUCachingAllocator.cpp:198] Warning: The current CANN and Soc Version require processing for 32 padding size, with memory allocation. (function operator())
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,534 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual set forward prefetch: ['model.visual.blocks.0']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,534 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.0 set forward prefetch: ['model.visual.blocks.1']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,535 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.1 set forward prefetch: ['model.visual.blocks.2']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,535 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.2 set forward prefetch: ['model.visual.blocks.3']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,535 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.3 set forward prefetch: ['model.visual.blocks.4']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,535 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.4 set forward prefetch: ['model.visual.blocks.5']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,535 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.5 set forward prefetch: ['model.visual.blocks.6']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,535 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.6 set forward prefetch: ['model.visual.blocks.7']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,535 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.7 set forward prefetch: ['model.visual.blocks.8']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,536 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.8 set forward prefetch: ['model.visual.blocks.9']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,536 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.9 set forward prefetch: ['model.visual.blocks.10']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,536 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.10 set forward prefetch: ['model.visual.blocks.11']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,536 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.11 set forward prefetch: ['model.language_model.embed_tokens']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,537 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.embed_tokens set forward prefetch: ['model.language_model']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,537 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model set forward prefetch: ['model.language_model.layers.0']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,537 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.0 set forward prefetch: ['model.language_model.layers.1']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,538 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.1 set forward prefetch: ['model.language_model.layers.2']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,538 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.2 set forward prefetch: ['model.language_model.layers.3']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,538 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.3 set forward prefetch: ['model.language_model.layers.4']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,539 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.4 set forward prefetch: ['model.language_model.layers.5']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,539 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.5 set forward prefetch: ['model.language_model.layers.6']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,539 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.6 set forward prefetch: ['model.language_model.layers.7']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,540 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.7 set forward prefetch: ['model.language_model.layers.8']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,540 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.8 set forward prefetch: ['model.language_model.layers.9']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,541 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.9 set forward prefetch: ['model.language_model.layers.10']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,541 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.10 set forward prefetch: ['model.language_model.layers.11']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,542 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.11 set forward prefetch: ['model.language_model.layers.12']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,542 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.12 set forward prefetch: ['model.language_model.layers.13']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,543 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.13 set forward prefetch: ['model.language_model.layers.14']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,544 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.14 set forward prefetch: ['model.language_model.layers.15']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,544 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.15 set forward prefetch: ['model.language_model.layers.16']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,545 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.16 set forward prefetch: ['model.language_model.layers.17']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,546 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.17 set forward prefetch: ['model.language_model.layers.18']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,546 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.18 set forward prefetch: ['model.language_model.layers.19']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,547 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.19 set forward prefetch: ['model.language_model.layers.20']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,548 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.20 set forward prefetch: ['model.language_model.layers.21']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,549 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.21 set forward prefetch: ['model.language_model.layers.22']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,549 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.22 set forward prefetch: ['model.language_model.layers.23']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,550 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.23 set forward prefetch: ['lm_head']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,563 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => lm_head set backward prefetch: ['model.language_model']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,563 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model set backward prefetch: ['model.language_model.layers.23']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,564 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.23 set backward prefetch: ['model.language_model.layers.22']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,565 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.22 set backward prefetch: ['model.language_model.layers.21']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,566 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.21 set backward prefetch: ['model.language_model.layers.20']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,567 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.20 set backward prefetch: ['model.language_model.layers.19']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,567 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.19 set backward prefetch: ['model.language_model.layers.18']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,568 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.18 set backward prefetch: ['model.language_model.layers.17']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,569 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.17 set backward prefetch: ['model.language_model.layers.16']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,569 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.16 set backward prefetch: ['model.language_model.layers.15']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,570 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.15 set backward prefetch: ['model.language_model.layers.14']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,571 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.14 set backward prefetch: ['model.language_model.layers.13']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,571 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.13 set backward prefetch: ['model.language_model.layers.12']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,572 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.12 set backward prefetch: ['model.language_model.layers.11']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,572 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.11 set backward prefetch: ['model.language_model.layers.10']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,573 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.10 set backward prefetch: ['model.language_model.layers.9']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,573 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.9 set backward prefetch: ['model.language_model.layers.8']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,574 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.8 set backward prefetch: ['model.language_model.layers.7']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,574 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.7 set backward prefetch: ['model.language_model.layers.6']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,574 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.6 set backward prefetch: ['model.language_model.layers.5']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,575 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.5 set backward prefetch: ['model.language_model.layers.4']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,575 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.4 set backward prefetch: ['model.language_model.layers.3']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,576 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.3 set backward prefetch: ['model.language_model.layers.2']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,576 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.2 set backward prefetch: ['model.language_model.layers.1']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,576 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.1 set backward prefetch: ['model.language_model.layers.0']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,576 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.layers.0 set backward prefetch: ['model.language_model.embed_tokens']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,577 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.language_model.embed_tokens set backward prefetch: ['model.visual']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,577 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual set backward prefetch: ['model.visual.blocks.11']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,577 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.11 set backward prefetch: ['model.visual.blocks.10']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,577 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.10 set backward prefetch: ['model.visual.blocks.9']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,577 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.9 set backward prefetch: ['model.visual.blocks.8']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,578 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.8 set backward prefetch: ['model.visual.blocks.7']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,578 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.7 set backward prefetch: ['model.visual.blocks.6']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,578 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.6 set backward prefetch: ['model.visual.blocks.5']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,578 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.5 set backward prefetch: ['model.visual.blocks.4']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,578 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.4 set backward prefetch: ['model.visual.blocks.3']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,578 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.3 set backward prefetch: ['model.visual.blocks.2']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,578 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.2 set backward prefetch: ['model.visual.blocks.1']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,578 INFO [mindspeed_mm.fsdp.distributed.fully_shard_parallel:48] => model.visual.blocks.1 set backward prefetch: ['model.visual.blocks.0']
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:14,777 INFO [__main__:48] => Prepare data
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+[transformers] The `use_fast` parameter is deprecated and will be removed in a future version. Use `backend="torchvision"` instead of `use_fast=True`, or `backend="pil"` instead of `use_fast=False`.
+2026-09-16 10:49:15,622 - template - 730 - INFO - Replace eos token: <|im_end|>
+[Rank 1 | Local Rank 1] 2026-09-16 10:49:15,622 INFO [mindspeed_mm.fsdp.data.data_utils.func_utils.template:730] => Replace eos token: <|im_end|>
+2026-09-16 10:49:15,855 - template - 730 - INFO - Replace eos token: <|im_end|>
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:15,855 INFO [mindspeed_mm.fsdp.data.data_utils.func_utils.template:730] => Replace eos token: <|im_end|>
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:16,607 INFO [httpx:1025] => HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/json/json.py "HTTP/1.1 200 OK"
+training example:
+input_ids:
+[248045, 846, 198, 248053, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248056, 248054, 198, 3710, 513, 279, 7736, 314, 279, 5647, 303, 279, 2099, 30, 248046, 198, 248045, 74455, 198, 760, 5647, 303, 279, 2099, 369, 4022, 321, 2438, 13, 248046, 198, 248045, 846, 198, 3710, 4416, 628, 381, 3753, 383, 279, 1142, 314, 279, 5647, 30, 248046, 198, 248045, 74455, 198, 760, 1142, 314, 279, 5647, 4275, 449, 31604, 13, 248046, 198, 248045, 846, 198, 3742, 279, 5647, 9550, 1441, 279, 8329, 466, 12854, 974, 310, 279, 3008, 30, 248046, 198, 248045, 74455, 198, 760, 5647, 369, 9550, 1441, 279, 8329, 11, 864, 369, 36947, 440, 1208, 321, 975, 11145, 13, 248046, 198]
+inputs:
+<|im_start|>user
+<|vision_start|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|image_pad|><|vision_end|>
+What are the colors of the bus in the image?<|im_end|>
+<|im_start|>assistant
+The bus in the image is white and red.<|im_end|>
+<|im_start|>user
+What feature can be seen on the back of the bus?<|im_end|>
+<|im_start|>assistant
+The back of the bus features an advertisement.<|im_end|>
+<|im_start|>user
+Is the bus driving down the street or pulled off to the side?<|im_end|>
+<|im_start|>assistant
+The bus is driving down the street, which is crowded with people and other vehicles.<|im_end|>
+
+label_ids:
+[-100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, 760, 5647, 303, 279, 2099, 369, 4022, 321, 2438, 13, 248046, 198, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, 760, 1142, 314, 279, 5647, 4275, 449, 31604, 13, 248046, 198, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, -100, 760, 5647, 369, 9550, 1441, 279, 8329, 11, 864, 369, 36947, 440, 1208, 321, 975, 11145, 13, 248046, 198]
+labels:
+The bus in the image is white and red.<|im_end|>
+The back of the bus features an advertisement.<|im_end|>
+The bus is driving down the street, which is crowded with people and other vehicles.<|im_end|>
+
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:20,970 WARNING [mindspeed_mm.fsdp.data.dataloader.data_collator:177] => model_name is deprecated and will be removed in a future version. Please use collator_id instead. Available collator_ids: llm_pretrain, qwen3asr, qwen3omni, qwen3vl, step3_vl.
+2026-09-16 10:49:22,207 - template - 730 - INFO - Replace eos token: <|im_end|>
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:22,207 INFO [mindspeed_mm.fsdp.data.data_utils.func_utils.template:730] => Replace eos token: <|im_end|>
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:22,208 INFO [mindspeed_mm.fsdp.checkpoint.hf_load_utils:48] => Loading HF safetensors -> FSDP DTensors via every-rank-read (online): dir=/workspace/qwen3_5_0.8B_ascend/models/Qwen3.5-0.8B arch=Qwen3_5ForConditionalGeneration layers=24 tie_emb=True
+[Rank 1 | Local Rank 1] 2026-09-16 10:49:22,610 INFO [httpx:1025] => HTTP Request: HEAD https://s3.amazonaws.com/datasets.huggingface.co/datasets/datasets/json/json.py "HTTP/1.1 200 OK"
+[Rank 0 | Local Rank 0] 2026-09-16 10:49:23,267 INFO [mindspeed_mm.fsdp.checkpoint.hf_load_utils:48] => HF checkpoint had 15 key(s) not present in the model. Examples (showing 5 of 15): ['mtp.fc.weight', 'mtp.layers.0.input_layernorm.weight', 'mtp.layers.0.mlp.down_proj.weight', 'mtp.layers.0.mlp.gate_proj.weight', 'mtp.layers.0.mlp.up_proj.weight']
+[Rank 1 | Local Rank 1] 2026-09-16 10:49:26,576 WARNING [mindspeed_mm.fsdp.data.dataloader.data_collator:177] => model_name is deprecated and will be removed in a future version. Please use collator_id instead. Available collator_ids: llm_pretrain, qwen3asr, qwen3omni, qwen3vl, step3_vl.
+2026-09-16 10:49:28,124 - template - 730 - INFO - Replace eos token: <|im_end|>
+[Rank 1 | Local Rank 1] 2026-09-16 10:49:28,124 INFO [mindspeed_mm.fsdp.data.data_utils.func_utils.template:730] => Replace eos token: <|im_end|>
+[2026-09-16 10:49:29] [WARNING] [47283] profiler.py: Profiler won't be using warmup, this can skew profiler results
+/usr/local/python3.12.13/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=47284) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+/usr/local/python3.12.13/lib/python3.12/multiprocessing/popen_fork.py:66: DeprecationWarning: This process (pid=47283) is multi-threaded, use of fork() may lead to deadlocks in the child.
+  self.pid = os.fork()
+/usr/local/python3.12.13/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:191: DeprecationWarning: The argument 'device' of Tensor.pin_memory() is deprecated. Please do not pass this argument. (Triggered internally at /pytorch/aten/src/ATen/native/Memory.cpp:46.)
+  return fn(*args, **kwargs)
+/workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/features/memory/async_offload.py:25: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  if tensor.storage().size() <= 0:
+/workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/features/memory/async_offload.py:25: UserWarning: TypedStorage is deprecated. It will be removed in the future and UntypedStorage will be the only storage class. This should only matter to you if you are using storages directly.  To access UntypedStorage directly, use tensor.untyped_storage() instead of tensor.storage()
+  if tensor.storage().size() <= 0:
+[rank1]:[W916 10:49:32.676278150 TensorFactories.cpp:423] Warning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (function operator())
+[rank0]:[W916 10:49:32.766718050 TensorFactories.cpp:423] Warning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (function operator())
+[Rank 0 | Local Rank 0] 2026-09-16 10:52:21,140 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:52:21] iteration        1/     100 | consumed samples:            8 | elapsed time per iteration (ms): 171537.1 | learning rate: 0.000000E+00 | global batch size:     8 | loss: 1.925482E+00 | grad norm: 137.031 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:52:24,696 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:52:24] iteration        2/     100 | consumed samples:           16 | elapsed time per iteration (ms): 3554.0 | learning rate: 1.000000E-06 | global batch size:     8 | loss: 1.790331E+00 | grad norm: 112.277 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:52:39,147 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:52:39] iteration        3/     100 | consumed samples:           24 | elapsed time per iteration (ms): 14447.4 | learning rate: 2.000000E-06 | global batch size:     8 | loss: 1.785585E+00 | grad norm: 88.291 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:52:54,053 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:52:54] iteration        4/     100 | consumed samples:           32 | elapsed time per iteration (ms): 14903.9 | learning rate: 3.000000E-06 | global batch size:     8 | loss: 1.505805E+00 | grad norm: 61.665 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:52:57,387 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:52:57] iteration        5/     100 | consumed samples:           40 | elapsed time per iteration (ms): 3332.3 | learning rate: 4.000000E-06 | global batch size:     8 | loss: 1.409822E+00 | grad norm: 27.269 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:53:10,464 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:53:10] iteration        6/     100 | consumed samples:           48 | elapsed time per iteration (ms): 13075.1 | learning rate: 5.000000E-06 | global batch size:     8 | loss: 1.497976E+00 | grad norm: 17.857 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:53:14,638 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:53:14] iteration        7/     100 | consumed samples:           56 | elapsed time per iteration (ms): 4170.9 | learning rate: 6.000000E-06 | global batch size:     8 | loss: 1.394929E+00 | grad norm: 20.513 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:53:28,079 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:53:28] iteration        8/     100 | consumed samples:           64 | elapsed time per iteration (ms): 13439.9 | learning rate: 7.000000E-06 | global batch size:     8 | loss: 1.463790E+00 | grad norm: 14.276 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:53:34,158 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:53:34] iteration        9/     100 | consumed samples:           72 | elapsed time per iteration (ms): 6077.3 | learning rate: 8.000000E-06 | global batch size:     8 | loss: 1.268578E+00 | grad norm: 13.935 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:53:49,439 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:53:49] iteration       10/     100 | consumed samples:           80 | elapsed time per iteration (ms): 15272.9 | learning rate: 9.000000E-06 | global batch size:     8 | loss: 1.408661E+00 | grad norm: 12.465 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:53:53,501 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:53:53] iteration       11/     100 | consumed samples:           88 | elapsed time per iteration (ms): 4041.8 | learning rate: 1.000000E-05 | global batch size:     8 | loss: 1.431673E+00 | grad norm: 13.798 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:08,482 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:08] iteration       12/     100 | consumed samples:           96 | elapsed time per iteration (ms): 14979.6 | learning rate: 9.996954E-06 | global batch size:     8 | loss: 1.400222E+00 | grad norm: 12.811 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:09,684 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:09] iteration       13/     100 | consumed samples:          104 | elapsed time per iteration (ms): 1200.8 | learning rate: 9.987820E-06 | global batch size:     8 | loss: 1.467623E+00 | grad norm: 12.476 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:10,934 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:10] iteration       14/     100 | consumed samples:          112 | elapsed time per iteration (ms): 1246.8 | learning rate: 9.972609E-06 | global batch size:     8 | loss: 1.472684E+00 | grad norm: 12.628 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:24,273 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:24] iteration       15/     100 | consumed samples:          120 | elapsed time per iteration (ms): 13337.4 | learning rate: 9.951340E-06 | global batch size:     8 | loss: 1.424963E+00 | grad norm: 11.724 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:25,364 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:25] iteration       16/     100 | consumed samples:          128 | elapsed time per iteration (ms): 1090.5 | learning rate: 9.924039E-06 | global batch size:     8 | loss: 1.429765E+00 | grad norm: 13.992 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:26,522 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:26] iteration       17/     100 | consumed samples:          136 | elapsed time per iteration (ms): 1156.5 | learning rate: 9.890738E-06 | global batch size:     8 | loss: 1.421904E+00 | grad norm: 12.599 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:27,681 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:27] iteration       18/     100 | consumed samples:          144 | elapsed time per iteration (ms): 1157.5 | learning rate: 9.851479E-06 | global batch size:     8 | loss: 1.380966E+00 | grad norm: 17.398 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:28,852 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:28] iteration       19/     100 | consumed samples:          152 | elapsed time per iteration (ms): 1170.5 | learning rate: 9.806308E-06 | global batch size:     8 | loss: 1.469980E+00 | grad norm: 14.653 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:30,700 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:30] iteration       20/     100 | consumed samples:          160 | elapsed time per iteration (ms): 1844.7 | learning rate: 9.755283E-06 | global batch size:     8 | loss: 1.354716E+00 | grad norm: 14.763 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:31,831 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:31] iteration       21/     100 | consumed samples:          168 | elapsed time per iteration (ms): 1129.5 | learning rate: 9.698463E-06 | global batch size:     8 | loss: 1.254723E+00 | grad norm: 14.007 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:33,072 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:33] iteration       22/     100 | consumed samples:          176 | elapsed time per iteration (ms): 1239.5 | learning rate: 9.635919E-06 | global batch size:     8 | loss: 1.429236E+00 | grad norm: 11.653 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:35,521 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:35] iteration       23/     100 | consumed samples:          184 | elapsed time per iteration (ms): 2447.1 | learning rate: 9.567727E-06 | global batch size:     8 | loss: 1.486390E+00 | grad norm: 18.610 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:36,719 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:36] iteration       24/     100 | consumed samples:          192 | elapsed time per iteration (ms): 1197.4 | learning rate: 9.493970E-06 | global batch size:     8 | loss: 1.481339E+00 | grad norm: 10.779 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:37,854 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:37] iteration       25/     100 | consumed samples:          200 | elapsed time per iteration (ms): 1133.5 | learning rate: 9.414738E-06 | global batch size:     8 | loss: 1.422153E+00 | grad norm: 12.741 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:38,913 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:38] iteration       26/     100 | consumed samples:          208 | elapsed time per iteration (ms): 1057.0 | learning rate: 9.330127E-06 | global batch size:     8 | loss: 1.316222E+00 | grad norm: 15.500 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:40,144 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:40] iteration       27/     100 | consumed samples:          216 | elapsed time per iteration (ms): 1230.4 | learning rate: 9.240240E-06 | global batch size:     8 | loss: 1.481761E+00 | grad norm: 13.221 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:41,357 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:41] iteration       28/     100 | consumed samples:          224 | elapsed time per iteration (ms): 1211.0 | learning rate: 9.145188E-06 | global batch size:     8 | loss: 1.360145E+00 | grad norm: 12.544 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:42,626 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:42] iteration       29/     100 | consumed samples:          232 | elapsed time per iteration (ms): 1268.6 | learning rate: 9.045085E-06 | global batch size:     8 | loss: 1.451659E+00 | grad norm: 11.801 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:43,820 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:43] iteration       30/     100 | consumed samples:          240 | elapsed time per iteration (ms): 1192.1 | learning rate: 8.940054E-06 | global batch size:     8 | loss: 1.291471E+00 | grad norm: 10.885 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:50,110 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:50] iteration       31/     100 | consumed samples:          248 | elapsed time per iteration (ms): 6288.7 | learning rate: 8.830222E-06 | global batch size:     8 | loss: 1.321875E+00 | grad norm: 11.087 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:51,349 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:51] iteration       32/     100 | consumed samples:          256 | elapsed time per iteration (ms): 1237.4 | learning rate: 8.715724E-06 | global batch size:     8 | loss: 1.438111E+00 | grad norm: 10.876 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:52,638 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:52] iteration       33/     100 | consumed samples:          264 | elapsed time per iteration (ms): 1287.5 | learning rate: 8.596699E-06 | global batch size:     8 | loss: 1.280134E+00 | grad norm: 10.943 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:54:53,883 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:54:53] iteration       34/     100 | consumed samples:          272 | elapsed time per iteration (ms): 1243.7 | learning rate: 8.473292E-06 | global batch size:     8 | loss: 1.297711E+00 | grad norm: 12.118 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:00,162 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:00] iteration       35/     100 | consumed samples:          280 | elapsed time per iteration (ms): 6277.2 | learning rate: 8.345653E-06 | global batch size:     8 | loss: 1.404340E+00 | grad norm: 10.724 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:01,404 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:01] iteration       36/     100 | consumed samples:          288 | elapsed time per iteration (ms): 1240.2 | learning rate: 8.213938E-06 | global batch size:     8 | loss: 1.407659E+00 | grad norm: 12.075 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:02,634 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:02] iteration       37/     100 | consumed samples:          296 | elapsed time per iteration (ms): 1228.7 | learning rate: 8.078307E-06 | global batch size:     8 | loss: 1.285035E+00 | grad norm: 15.091 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:03,882 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:03] iteration       38/     100 | consumed samples:          304 | elapsed time per iteration (ms): 1247.4 | learning rate: 7.938926E-06 | global batch size:     8 | loss: 1.471075E+00 | grad norm: 11.712 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:05,110 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:05] iteration       39/     100 | consumed samples:          312 | elapsed time per iteration (ms): 1226.4 | learning rate: 7.795965E-06 | global batch size:     8 | loss: 1.359751E+00 | grad norm: 12.196 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:06,347 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:06] iteration       40/     100 | consumed samples:          320 | elapsed time per iteration (ms): 1235.7 | learning rate: 7.649596E-06 | global batch size:     8 | loss: 1.509948E+00 | grad norm: 11.777 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:07,548 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:07] iteration       41/     100 | consumed samples:          328 | elapsed time per iteration (ms): 1199.9 | learning rate: 7.500000E-06 | global batch size:     8 | loss: 1.408165E+00 | grad norm: 13.519 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:09,086 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:09] iteration       42/     100 | consumed samples:          336 | elapsed time per iteration (ms): 1537.2 | learning rate: 7.347358E-06 | global batch size:     8 | loss: 1.291311E+00 | grad norm: 10.443 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:10,161 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:10] iteration       43/     100 | consumed samples:          344 | elapsed time per iteration (ms): 1072.9 | learning rate: 7.191856E-06 | global batch size:     8 | loss: 1.320557E+00 | grad norm: 11.360 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:11,410 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:11] iteration       44/     100 | consumed samples:          352 | elapsed time per iteration (ms): 1247.5 | learning rate: 7.033683E-06 | global batch size:     8 | loss: 1.357719E+00 | grad norm: 13.841 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:12,570 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:12] iteration       45/     100 | consumed samples:          360 | elapsed time per iteration (ms): 1159.2 | learning rate: 6.873033E-06 | global batch size:     8 | loss: 1.295023E+00 | grad norm: 11.924 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:13,663 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:13] iteration       46/     100 | consumed samples:          368 | elapsed time per iteration (ms): 1091.7 | learning rate: 6.710101E-06 | global batch size:     8 | loss: 1.333825E+00 | grad norm: 13.402 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:16,968 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:16] iteration       47/     100 | consumed samples:          376 | elapsed time per iteration (ms): 3303.4 | learning rate: 6.545085E-06 | global batch size:     8 | loss: 1.390524E+00 | grad norm: 13.179 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:18,148 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:18] iteration       48/     100 | consumed samples:          384 | elapsed time per iteration (ms): 1178.8 | learning rate: 6.378187E-06 | global batch size:     8 | loss: 1.473864E+00 | grad norm: 10.625 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:19,738 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:19] iteration       49/     100 | consumed samples:          392 | elapsed time per iteration (ms): 1589.0 | learning rate: 6.209609E-06 | global batch size:     8 | loss: 1.276529E+00 | grad norm: 11.590 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:33,025 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:33] iteration       50/     100 | consumed samples:          400 | elapsed time per iteration (ms): 13285.8 | learning rate: 6.039558E-06 | global batch size:     8 | loss: 1.288486E+00 | grad norm: 12.919 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:34,247 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:34] iteration       51/     100 | consumed samples:          408 | elapsed time per iteration (ms): 1221.8 | learning rate: 5.868241E-06 | global batch size:     8 | loss: 1.360981E+00 | grad norm: 10.280 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:35,491 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:35] iteration       52/     100 | consumed samples:          416 | elapsed time per iteration (ms): 1242.6 | learning rate: 5.695866E-06 | global batch size:     8 | loss: 1.555440E+00 | grad norm: 9.958 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:36,663 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:36] iteration       53/     100 | consumed samples:          424 | elapsed time per iteration (ms): 1170.6 | learning rate: 5.522642E-06 | global batch size:     8 | loss: 1.312720E+00 | grad norm: 11.763 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:37,860 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:37] iteration       54/     100 | consumed samples:          432 | elapsed time per iteration (ms): 1196.2 | learning rate: 5.348782E-06 | global batch size:     8 | loss: 1.284947E+00 | grad norm: 10.778 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:39,014 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:39] iteration       55/     100 | consumed samples:          440 | elapsed time per iteration (ms): 1152.7 | learning rate: 5.174497E-06 | global batch size:     8 | loss: 1.299532E+00 | grad norm: 13.570 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:40,265 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:40] iteration       56/     100 | consumed samples:          448 | elapsed time per iteration (ms): 1249.8 | learning rate: 5.000000E-06 | global batch size:     8 | loss: 1.405979E+00 | grad norm: 11.360 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:41,531 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:41] iteration       57/     100 | consumed samples:          456 | elapsed time per iteration (ms): 1265.1 | learning rate: 4.825503E-06 | global batch size:     8 | loss: 1.394766E+00 | grad norm: 15.148 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:42,700 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:42] iteration       58/     100 | consumed samples:          464 | elapsed time per iteration (ms): 1168.3 | learning rate: 4.651218E-06 | global batch size:     8 | loss: 1.378004E+00 | grad norm: 10.373 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:43,852 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:43] iteration       59/     100 | consumed samples:          472 | elapsed time per iteration (ms): 1151.2 | learning rate: 4.477358E-06 | global batch size:     8 | loss: 1.213625E+00 | grad norm: 12.358 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:44,968 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:44] iteration       60/     100 | consumed samples:          480 | elapsed time per iteration (ms): 1113.9 | learning rate: 4.304134E-06 | global batch size:     8 | loss: 1.272522E+00 | grad norm: 12.728 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:46,116 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:46] iteration       61/     100 | consumed samples:          488 | elapsed time per iteration (ms): 1146.0 | learning rate: 4.131759E-06 | global batch size:     8 | loss: 1.297385E+00 | grad norm: 11.905 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:47,323 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:47] iteration       62/     100 | consumed samples:          496 | elapsed time per iteration (ms): 1205.5 | learning rate: 3.960442E-06 | global batch size:     8 | loss: 1.173775E+00 | grad norm: 13.192 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:48,479 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:48] iteration       63/     100 | consumed samples:          504 | elapsed time per iteration (ms): 1155.1 | learning rate: 3.790391E-06 | global batch size:     8 | loss: 1.409250E+00 | grad norm: 10.480 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:49,693 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:49] iteration       64/     100 | consumed samples:          512 | elapsed time per iteration (ms): 1213.3 | learning rate: 3.621813E-06 | global batch size:     8 | loss: 1.331087E+00 | grad norm: 12.470 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:50,807 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:50] iteration       65/     100 | consumed samples:          520 | elapsed time per iteration (ms): 1113.6 | learning rate: 3.454915E-06 | global batch size:     8 | loss: 1.298681E+00 | grad norm: 11.320 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:52,001 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:52] iteration       66/     100 | consumed samples:          528 | elapsed time per iteration (ms): 1192.2 | learning rate: 3.289899E-06 | global batch size:     8 | loss: 1.412843E+00 | grad norm: 10.680 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:53,229 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:53] iteration       67/     100 | consumed samples:          536 | elapsed time per iteration (ms): 1228.1 | learning rate: 3.126967E-06 | global batch size:     8 | loss: 1.287997E+00 | grad norm: 12.570 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:54,457 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:54] iteration       68/     100 | consumed samples:          544 | elapsed time per iteration (ms): 1226.1 | learning rate: 2.966317E-06 | global batch size:     8 | loss: 1.501378E+00 | grad norm: 11.298 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:55,740 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:55] iteration       69/     100 | consumed samples:          552 | elapsed time per iteration (ms): 1282.2 | learning rate: 2.808144E-06 | global batch size:     8 | loss: 1.433811E+00 | grad norm: 11.232 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:57,172 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:57] iteration       70/     100 | consumed samples:          560 | elapsed time per iteration (ms): 1431.2 | learning rate: 2.652642E-06 | global batch size:     8 | loss: 1.336086E+00 | grad norm: 11.513 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:58,400 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:58] iteration       71/     100 | consumed samples:          568 | elapsed time per iteration (ms): 1227.3 | learning rate: 2.500000E-06 | global batch size:     8 | loss: 1.278669E+00 | grad norm: 12.430 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:55:59,941 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:55:59] iteration       72/     100 | consumed samples:          576 | elapsed time per iteration (ms): 1539.6 | learning rate: 2.350404E-06 | global batch size:     8 | loss: 1.410809E+00 | grad norm: 10.704 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:01,140 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:01] iteration       73/     100 | consumed samples:          584 | elapsed time per iteration (ms): 1197.6 | learning rate: 2.204035E-06 | global batch size:     8 | loss: 1.383790E+00 | grad norm: 11.542 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:02,381 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:02] iteration       74/     100 | consumed samples:          592 | elapsed time per iteration (ms): 1240.2 | learning rate: 2.061074E-06 | global batch size:     8 | loss: 1.325212E+00 | grad norm: 11.662 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:03,483 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:03] iteration       75/     100 | consumed samples:          600 | elapsed time per iteration (ms): 1101.0 | learning rate: 1.921693E-06 | global batch size:     8 | loss: 1.371438E+00 | grad norm: 10.509 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:04,717 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:04] iteration       76/     100 | consumed samples:          608 | elapsed time per iteration (ms): 1233.6 | learning rate: 1.786062E-06 | global batch size:     8 | loss: 1.345105E+00 | grad norm: 11.227 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:05,884 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:05] iteration       77/     100 | consumed samples:          616 | elapsed time per iteration (ms): 1165.5 | learning rate: 1.654347E-06 | global batch size:     8 | loss: 1.406034E+00 | grad norm: 13.716 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:07,002 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:07] iteration       78/     100 | consumed samples:          624 | elapsed time per iteration (ms): 1116.6 | learning rate: 1.526708E-06 | global batch size:     8 | loss: 1.417771E+00 | grad norm: 11.113 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:08,251 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:08] iteration       79/     100 | consumed samples:          632 | elapsed time per iteration (ms): 1248.4 | learning rate: 1.403301E-06 | global batch size:     8 | loss: 1.448295E+00 | grad norm: 11.127 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:09,455 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:09] iteration       80/     100 | consumed samples:          640 | elapsed time per iteration (ms): 1203.3 | learning rate: 1.284276E-06 | global batch size:     8 | loss: 1.281942E+00 | grad norm: 10.532 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:10,569 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:10] iteration       81/     100 | consumed samples:          648 | elapsed time per iteration (ms): 1112.3 | learning rate: 1.169778E-06 | global batch size:     8 | loss: 1.290368E+00 | grad norm: 12.247 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:11,814 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:11] iteration       82/     100 | consumed samples:          656 | elapsed time per iteration (ms): 1244.8 | learning rate: 1.059946E-06 | global batch size:     8 | loss: 1.272118E+00 | grad norm: 12.138 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:12,968 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:12] iteration       83/     100 | consumed samples:          664 | elapsed time per iteration (ms): 1152.7 | learning rate: 9.549150E-07 | global batch size:     8 | loss: 1.261839E+00 | grad norm: 10.364 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:14,185 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:14] iteration       84/     100 | consumed samples:          672 | elapsed time per iteration (ms): 1216.0 | learning rate: 8.548121E-07 | global batch size:     8 | loss: 1.239482E+00 | grad norm: 10.903 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:15,422 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:15] iteration       85/     100 | consumed samples:          680 | elapsed time per iteration (ms): 1235.5 | learning rate: 7.597595E-07 | global batch size:     8 | loss: 1.316554E+00 | grad norm: 14.320 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:16,523 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:16] iteration       86/     100 | consumed samples:          688 | elapsed time per iteration (ms): 1100.5 | learning rate: 6.698730E-07 | global batch size:     8 | loss: 1.375947E+00 | grad norm: 13.375 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:17,765 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:17] iteration       87/     100 | consumed samples:          696 | elapsed time per iteration (ms): 1240.3 | learning rate: 5.852620E-07 | global batch size:     8 | loss: 1.366291E+00 | grad norm: 11.404 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:18,996 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:18] iteration       88/     100 | consumed samples:          704 | elapsed time per iteration (ms): 1230.3 | learning rate: 5.060298E-07 | global batch size:     8 | loss: 1.278734E+00 | grad norm: 10.981 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:20,182 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:20] iteration       89/     100 | consumed samples:          712 | elapsed time per iteration (ms): 1185.2 | learning rate: 4.322727E-07 | global batch size:     8 | loss: 1.112473E+00 | grad norm: 10.756 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:21,380 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:21] iteration       90/     100 | consumed samples:          720 | elapsed time per iteration (ms): 1196.9 | learning rate: 3.640807E-07 | global batch size:     8 | loss: 1.310091E+00 | grad norm: 10.964 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:22,718 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:22] iteration       91/     100 | consumed samples:          728 | elapsed time per iteration (ms): 1336.9 | learning rate: 3.015369E-07 | global batch size:     8 | loss: 1.352866E+00 | grad norm: 9.234 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:23,756 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:23] iteration       92/     100 | consumed samples:          736 | elapsed time per iteration (ms): 1037.1 | learning rate: 2.447174E-07 | global batch size:     8 | loss: 1.290961E+00 | grad norm: 11.767 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:24,937 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:24] iteration       93/     100 | consumed samples:          744 | elapsed time per iteration (ms): 1180.4 | learning rate: 1.936915E-07 | global batch size:     8 | loss: 1.203622E+00 | grad norm: 11.576 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:26,203 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:26] iteration       94/     100 | consumed samples:          752 | elapsed time per iteration (ms): 1264.1 | learning rate: 1.485214E-07 | global batch size:     8 | loss: 1.439343E+00 | grad norm: 10.785 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:27,367 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:27] iteration       95/     100 | consumed samples:          760 | elapsed time per iteration (ms): 1163.1 | learning rate: 1.092620E-07 | global batch size:     8 | loss: 1.313514E+00 | grad norm: 10.438 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:33,462 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:33] iteration       96/     100 | consumed samples:          768 | elapsed time per iteration (ms): 6094.3 | learning rate: 7.596123E-08 | global batch size:     8 | loss: 1.322826E+00 | grad norm: 9.543 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:34,656 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:34] iteration       97/     100 | consumed samples:          776 | elapsed time per iteration (ms): 1192.6 | learning rate: 4.865966E-08 | global batch size:     8 | loss: 1.330431E+00 | grad norm: 55.556 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:35,991 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:35] iteration       98/     100 | consumed samples:          784 | elapsed time per iteration (ms): 1334.3 | learning rate: 2.739052E-08 | global batch size:     8 | loss: 1.306411E+00 | grad norm: 14.535 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:37,229 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:37] iteration       99/     100 | consumed samples:          792 | elapsed time per iteration (ms): 1236.6 | learning rate: 1.217975E-08 | global batch size:     8 | loss: 1.365780E+00 | grad norm: 11.432 |
+[Rank 0 | Local Rank 0] 2026-09-16 10:56:38,768 INFO [mindspeed_mm.fsdp.train.train_engine:48] =>  [2026-09-16 10:56:38] iteration      100/     100 | consumed samples:          800 | elapsed time per iteration (ms): 1538.4 | learning rate: 3.045865E-09 | global batch size:     8 | loss: 1.452454E+00 | grad norm: 12.847 |
+------------------------------------------------------------
+Total iterations: 100, consumed samples: 800
+loss iter1 1.9255 -> iter100 1.4525, mean 1.3772 (前20均值 1.4853, 后20均值 1.3101)
+grad norm iter1 137.03 -> iter100 12.85, max 137.03 (收敛正常，无 NaN/Inf)
+step time: mean(all, 含iter1预热) 4290.1 ms | steady(去前10 iter) mean 1880.0 ms, median 1226.2 ms, min 1037.1 ms
+
+Elapsed Time Per iteration (ms): 4290.1
+Average Samples per Second: 1.865

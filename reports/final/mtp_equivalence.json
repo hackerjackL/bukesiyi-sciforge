@@ -1,0 +1,14 @@
+{
+  "device": "npu:0",
+  "dtype": "bfloat16",
+  "prompt_tokens": 36,
+  "generated_tokens": 64,
+  "tokens_identical": true,
+  "fallback_identical": true,
+  "mtp_stats": {
+    "steps": 41,
+    "drafts": 41,
+    "accepted": 22
+  },
+  "passed": true
+}

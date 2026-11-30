@@ -1,0 +1,42 @@
+__pycache__/
+*.pyc
+.env
+.venv
+/outputs
+/logs
+cann_kernels/build/
+cache_dir/
+save_path/
+*.egg-info/
+docs/proposal/*.aux
+docs/proposal/*.log
+tests/triton/__pycache__/
+/profiling/
+reports/*.aux
+reports/*.log
+!reports/triton_precision_100iter.log
+# final training exports and caches (keep weights out of git; use release/attic)
+save_path_*/
+cache_dir*/
+logs/*.log
+deploy/vllm_mtp/*.so
+data/COCO/annotations/*.zip
+data/COCO/annotations/
+reports/final/*.aux
+reports/final/*.out
+reports/repro/
+
+# local demo/UI caches
+node_modules/
+demo/raw/
+
+# generated app-idea training mix and A/B run workspaces
+data/agentic/train_mix_app.json
+reports/ab_idea_runs/
+reports/ab_idea_runs_triton/
+
+# Root-level preview/demo artifacts (kept on disk, never committed)
+/PPT_PAGE_*.html
+/PPT_PAGE_*.png
+/FIG_*.html
+/FIG_*.png

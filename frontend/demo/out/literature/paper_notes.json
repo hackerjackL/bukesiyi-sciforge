@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-25T14:02:47+00:00",
+  "mode": "dry-run",
+  "papers": [
+    {
+      "problem": "This simple change poses a technical challenge for the computation of the model; in fact, all prior SSMs models must be time- and input-invariant in order to be computationally efficient.",
+      "method": "Second, even though this change prevents the use of efficient convolutions, we design a hardware-aware parallel algorithm in recurrent mode.",
+      "finding": "We identify that a key weakness of such models is their inability to perform content-based reasoning, and make several improvements.",
+      "limitation": "First, we identify a key limitation of prior models: the ability to efficiently select data in an input-dependent manner (i.e. focus on or ignore particular inputs).",
+      "field_sources": {
+        "problem": "extractive",
+        "method": "extractive",
+        "finding": "extractive",
+        "limitation": "extractive"
+      },
+      "notes_origin": "extractive",
+      "id": "P1",
+      "citation": "[P1]",
+      "evidence_ids": [
+        "P1"
+      ],
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "year": 2023,
+      "venue": "Local knowledge base"
+    },
+    {
+      "problem": "The natural question is: can we improve the real-world speed and memory-use of language models without comprising on quality?",
+      "method": "In this work, we explore whether we can improve language model efficiency (e.g. by reducing memory consumption) without compromising on recall.",
+      "finding": "Recent work has shown that attention-based language models excel at recall, the ability to ground generations in tokens previously seen in context.",
+      "limitation": "However, the efficiency of attention-based models is bottle-necked during inference by the KV-cache’s aggressive memory consumption.",
+      "field_sources": {
+        "problem": "extractive",
+        "method": "extractive",
+        "finding": "extractive",
+        "limitation": "extractive"
+      },
+      "notes_origin": "extractive",
+      "id": "P2",
+      "citation": "[P2]",
+      "evidence_ids": [
+        "P2"
+      ],
+      "title": "Simple linear attention language models balance the recall-throughput tradeoff",
+      "year": 2024,
+      "venue": "Local knowledge base"
+    },
+    {
+      "problem": "Transformers with linear attention (i.e., linear transformers) and state-space models have recently been suggested as a viable linear-time alternative to transformers with softmax attention.",
+      "method": "This work describes a hardware-efficient algorithm for training linear transformers with the delta rule, which exploits a memory-efficient representation for computing products of Householder matrices [11].",
+      "finding": "3B model for 100B tokens and find that it outperforms recent linear-time baselines such as Mamba [31] and GLA [124] in terms of perplexity and zero-shot performance on downstream tasks.",
+      "limitation": "However, these models still underperform transformers especially on tasks that require in-context retrieval.",
+      "field_sources": {
+        "problem": "extractive",
+        "method": "extractive",
+        "finding": "extractive",
+        "limitation": "extractive"
+      },
+      "notes_origin": "extractive",
+      "id": "P3",
+      "citation": "[P3]",
+      "evidence_ids": [
+        "P3"
+      ],
+      "title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+      "year": 2024,
+      "venue": "Local knowledge base"
+    },
+    {
+      "problem": "However, the self-attention component scales quadratically with sequence length, leading to substantial computational demands that pose challenges for both training and inference.",
+      "method": "Building on this insight, we introduce the gated delta rule and develop a parallel training algorithm optimized for modern hardware.",
+      "finding": "We observe that these mechanisms are complementary—gating enables rapid memory erasure while the delta rule facilitates targeted updates.",
+      "limitation": "Linear Transformers have gained attention as efficient alternatives to standard Transformers, but their performance in retrieval and long-context tasks has been limited.",
+      "field_sources": {
+        "problem": "extractive",
+        "method": "extractive",
+        "finding": "extractive",
+        "limitation": "extractive"
+      },
+      "notes_origin": "extractive",
+      "id": "P4",
+      "citation": "[P4]",
+      "evidence_ids": [
+        "P4"
+      ],
+      "title": "GATED DELTA NETWORKS: IMPROVING MAMBA2 WITH DELTA RULE",
+      "year": 2024,
+      "venue": "Local knowledge base"
+    }
+  ]
+}

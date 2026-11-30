@@ -1,0 +1,331 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-25T14:02:47+00:00",
+  "problem_anchor": "What shared retrieval bottleneck appears across these four local papers, and which minimal ablation separates memory limits from attention limits?",
+  "language": "en",
+  "extraction_policy": "Every span below is copied from the supplied abstract. No model and no external retrieval were used. Empty lists mean the abstract did not expose that span type.",
+  "papers": [
+    {
+      "paper_id": "P1",
+      "doi": null,
+      "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "method_name": "Mamba",
+      "categories": [
+        "local"
+      ],
+      "limitations": [
+        {
+          "text": "First, we identify a key limitation of prior models: the ability to efficiently select data in an input-dependent manner (i.e. focus on or ignore particular inputs).",
+          "sentence_index": 27
+        },
+        {
+          "text": "We overcome this with a hardware-aware algorithm that computes the model recurrently with a scan instead of convolution, but does not materialize the expanded state in order to avoid IO access between different levels of the GPU memory hierarchy.",
+          "sentence_index": 32
+        },
+        {
+          "text": "(ii) Fast training and inference: computation and memory scales linearly in sequence length during training, and unrolling the model autoregressively during inference requires only constant time per step since it does not require a cache of previous elements.",
+          "sentence_index": 38
+        }
+      ],
+      "mechanisms": [
+        {
+          "text": "Second, even though this change prevents the use of efficient convolutions, we design a hardware-aware parallel algorithm in recurrent mode.",
+          "sentence_index": 4
+        },
+        {
+          "text": "We integrate these selective SSMs into a simplified end-to-end neural network architecture without attention or even MLP blocks (Mamba).",
+          "sentence_index": 5
+        },
+        {
+          "text": "We propose a new class of selective state space models, that improves on prior work on several axes to achieve the modeling power of Transformers while scaling linearly in sequence length.",
+          "sentence_index": 25
+        },
+        {
+          "text": "Building on intuition based on important synthetic tasks such as selective copy and induction heads, we design a simple selection mechanism by parameterizing the SSM parameters based on the input.",
+          "sentence_index": 28
+        }
+      ],
+      "results": [
+        {
+          "text": "Mamba enjoys fast inference (5× higher throughput than Transformers) and linear scaling in sequence length, and its performance improves on real data up to million-length sequences.",
+          "sentence_index": 6
+        },
+        {
+          "text": "With scaling laws up to 1B parameters, we show that Mamba exceeds the performance of a large range of baselines, including very strong modern Transformer training recipes based on LLaMa (Touvron et.al. 2023).",
+          "sentence_index": 45
+        }
+      ],
+      "settings": [],
+      "metrics": [
+        "perplexity",
+        "throughput",
+        "memory"
+      ],
+      "terms": [
+        "sequence",
+        "mamba",
+        "modeling",
+        "language",
+        "length",
+        "state",
+        "ssms",
+        "transformers",
+        "selective",
+        "architecture",
+        "attention",
+        "sequences"
+      ]
+    },
+    {
+      "paper_id": "P2",
+      "doi": null,
+      "title": "Simple linear attention language models balance the recall-throughput tradeoff",
+      "method_name": "BASED",
+      "categories": [
+        "local"
+      ],
+      "limitations": [
+        {
+          "text": "However, the efficiency of attention-based models is bottle-necked during inference by the KV-cache’s aggressive memory consumption.",
+          "sentence_index": 1
+        },
+        {
+          "text": "Overall, BASED expands the Pareto frontier of the throughput-recall tradeoff space beyond prior architectures. *Equal contribution 1Stanford University 2University of Buffalo.",
+          "sentence_index": 12
+        },
+        {
+          "text": "On the other hand, the throughput of attention-based models is bottle-necked during training by quadratic compute complexity and during inference by aggressive memory consumption.",
+          "sentence_index": 20
+        },
+        {
+          "text": "1 Motivated by these observations, we explore the Pareto frontier of the tradeoff between high-recall and high-throughput models.",
+          "sentence_index": 27
+        },
+        {
+          "text": "Since generation throughput is bottle-necked by memory consumption, we vary hyperparameters (e.g. model dimension) that affect the size of the recurrent state during generation and demonstrate a fundamental recall-memory tradeoff that holds across architecture classes (Figure 2).",
+          "sentence_index": 29
+        }
+      ],
+      "mechanisms": [
+        {
+          "text": "We propose BASED a simple architecture combining linear and sliding window attention.",
+          "sentence_index": 5
+        },
+        {
+          "text": "We combine these two techniques into a single architecture, which we call BASED (Figure 1, right).",
+          "sentence_index": 52
+        },
+        {
+          "text": "To make BASED competitive with SoTA attention (Dao, 2023) and recurrent (Gu and Dao, 2023) models under wall-clock and throughput metrics, we introduce several IO-aware optimizations.",
+          "sentence_index": 55
+        }
+      ],
+      "results": [
+        {
+          "text": "3b parameters and show that BASED matches the strongest sub-quadratic models (e.g. Mamba) in perplexity and outperforms them on real-world recall-intensive tasks by 10.",
+          "sentence_index": 8
+        },
+        {
+          "text": "36 accuracy points.",
+          "sentence_index": 9
+        },
+        {
+          "text": "We further develop IO-aware algorithms that enable BASED to provide 24× higher throughput on language generation than FlashAttention-2, when generating 1024 tokens using 1.",
+          "sentence_index": 10
+        },
+        {
+          "text": "Prior work shows that attention excels at recall, the ability to ground generations in previously seen tokens (Olsson et.al., 2022; Arora et.al., 2023a).",
+          "sentence_index": 19
+        },
+        {
+          "text": "Recently, a number of architectures have been proposed that enable substantially higher throughput while competing with attention in perplexity (Wang et.al., 2022; Gu and Dao, 2023; Yang et.al., 2023; Poli et.al., 2023; Peng et.al., 2023).",
+          "sentence_index": 22
+        }
+      ],
+      "settings": [],
+      "metrics": [
+        "perplexity",
+        "recall",
+        "accuracy",
+        "throughput",
+        "memory"
+      ],
+      "terms": [
+        "attention",
+        "recall",
+        "linear",
+        "window",
+        "memory",
+        "size",
+        "language",
+        "sliding",
+        "tradeoff",
+        "state",
+        "figure",
+        "recurrent"
+      ]
+    },
+    {
+      "paper_id": "P3",
+      "doi": null,
+      "title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+      "method_name": "Ld2",
+      "categories": [
+        "local"
+      ],
+      "limitations": [
+        {
+          "text": "However, these models still underperform transformers especially on tasks that require in-context retrieval.",
+          "sentence_index": 1
+        },
+        {
+          "text": "While more expressive variants of linear transformers which replace the additive update in linear transformers with the delta rule [DeltaNet; 101] have been found to be more effective at associative recall, existing algorithms for training such models do not parallelize over sequence length and are thus inefficient to train on modern hardware.",
+          "sentence_index": 2
+        },
+        {
+          "text": "However, the complexity of attention is quadratic in sequence length, and hence it is a fundamentally expensive primitive.",
+          "sentence_index": 10
+        },
+        {
+          "text": "However, despite The parallel DeltaNet layer is made available as part of the FLASHLINEARATTENTION library [124, 123]: https://github.com/fla-org/flash-linear-attention 38th Conference on Neural Information Processing Systems (NeurIPS 2024). the competitive language modeling performance, these models have been shown to underperform transformers on recall-intensive tasks [6, 7], which is important for many practical downstream tasks of interest (e.g., in retrieval-augmented generation [53]).",
+          "sentence_index": 16
+        },
+        {
+          "text": "The recurrent form requires fewer 2 FLOPs but cannot be parallelized across sequence length1 and the elementwise operations involved in recurrence moreover cannot make use of specialized matmul accelerators (e.g., tensor cores).",
+          "sentence_index": 43
+        }
+      ],
+      "mechanisms": [
+        {
+          "text": "This work describes a hardware-efficient algorithm for training linear transformers with the delta rule, which exploits a memory-efficient representation for computing products of Householder matrices [11].",
+          "sentence_index": 3
+        },
+        {
+          "text": "This work describes a hardware-efficient training algorithm for DeltaNets which parallelizes the forward/backward passes across sequence length.",
+          "sentence_index": 20
+        },
+        {
+          "text": "Finally, we experiment with a hybrid approach where we combine DeltaNet layers with sliding attention layers or global attention layers, and find that these hybrid models can improve upon ordinary transformers, as well as the pure DeltaNet transformer.",
+          "sentence_index": 27
+        }
+      ],
+      "results": [
+        {
+          "text": "While more expressive variants of linear transformers which replace the additive update in linear transformers with the delta rule [DeltaNet; 101] have been found to be more effective at associative recall, existing algorithms for training such models do not parallelize over sequence length and are thus inefficient to train on modern hardware.",
+          "sentence_index": 2
+        },
+        {
+          "text": "3B model for 100B tokens and find that it outperforms recent linear-time baselines such as Mamba [31] and GLA [124] in terms of perplexity and zero-shot performance on downstream tasks.",
+          "sentence_index": 6
+        },
+        {
+          "text": "We also experiment with two hybrid models which combine DeltaNet layers with (1) sliding-window attention layers every other layer or (2) two global attention layers, and find that these hybrids outperform strong transformer baselines.",
+          "sentence_index": 7
+        },
+        {
+          "text": "1 Introduction The attention mechanism [8, 116] has been shown to be an important primitive for accurate sequence modeling.",
+          "sentence_index": 8
+        },
+        {
+          "text": "While initial variants of linear attention generally underperformed softmax attention on language modeling, gated variants of linear attention which incorporate a data-dependent gating factor have recently been shown to be competitive against strong transformer baselines [124, 92, 9, 79].",
+          "sentence_index": 14
+        }
+      ],
+      "settings": [],
+      "metrics": [
+        "perplexity",
+        "retrieval",
+        "recall",
+        "memory"
+      ],
+      "terms": [
+        "linear",
+        "attention",
+        "transformers",
+        "deltanet",
+        "parallel",
+        "sequence",
+        "modeling",
+        "transformer",
+        "thus",
+        "language",
+        "layers",
+        "recurrent"
+      ]
+    },
+    {
+      "paper_id": "P4",
+      "doi": null,
+      "title": "GATED DELTA NETWORKS: IMPROVING MAMBA2 WITH DELTA RULE",
+      "method_name": "GATED DELTA NETWORKS",
+      "categories": [
+        "local"
+      ],
+      "limitations": [
+        {
+          "text": "Linear Transformers have gained attention as efficient alternatives to standard Transformers, but their performance in retrieval and long-context tasks has been limited.",
+          "sentence_index": 0
+        },
+        {
+          "text": "Mamba2 addresses this limitation by introducing a simple gated update rule, St = αtSt−1 + vtk⊺ t , which uniformly decays all key-value associations at each time step by a dynamic ratio, αt ∈(0, 1). ∗Equation contribution.",
+          "sentence_index": 15
+        },
+        {
+          "text": "1 Published as a conference paper at ICLR 2025 However, this approach does not account for the varying importance of different key-value associations, potentially leading to inefficient memory utilization.",
+          "sentence_index": 17
+        }
+      ],
+      "mechanisms": [
+        {
+          "text": "We observe that these mechanisms are complementary—gating enables rapid memory erasure while the delta rule facilitates targeted updates.",
+          "sentence_index": 2
+        },
+        {
+          "text": "Building on this insight, we introduce the gated delta rule and develop a parallel training algorithm optimized for modern hardware.",
+          "sentence_index": 3
+        },
+        {
+          "text": "Our proposed architecture, Gated DeltaNet, consistently surpasses existing models like Mamba2 and DeltaNet across multiple benchmarks, including language modeling, commonsense reasoning, in-context retrieval, length extrapolation, and long-context understanding.",
+          "sentence_index": 4
+        },
+        {
+          "text": "We further enhance performance by developing hybrid architectures that combine Gated DeltaNet layers with sliding window attention or Mamba2 layers, achieving both improved training efficiency and superior task performance.",
+          "sentence_index": 5
+        },
+        {
+          "text": "Recognizing the complementary advantages of the gated update rule and the delta rule in memory management, we propose the gated delta rule, a simple and intuitive mechanism that combines both approaches.",
+          "sentence_index": 23
+        }
+      ],
+      "results": [
+        {
+          "text": "Code: https://github.com/NVlabs/GatedDeltaNet 1 INTRODUCTION The Transformer architecture has significantly advanced the capabilities of Large Language Models (LLMs), showcasing exceptional performance across a wide range of tasks due to its effective attention mechanism.",
+          "sentence_index": 6
+        },
+        {
+          "text": "This unified rule enables flexible memory control: it can promptly clear memory by setting αt →0, while selectively updating specific content without affecting other information by setting αt →1 (effectively switching to the pure delta rule).",
+          "sentence_index": 24
+        }
+      ],
+      "settings": [],
+      "metrics": [
+        "retrieval",
+        "memory"
+      ],
+      "terms": [
+        "rule",
+        "gated",
+        "linear",
+        "delta",
+        "memory",
+        "mamba2",
+        "transformers",
+        "attention",
+        "deltanet",
+        "key-value",
+        "retrieval",
+        "tasks"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "sciforge-oss",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Deterministic-first SciForge idea-stage console for Qwen3.5-0.8B on Ascend NPU",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "scripts": {
+    "dev": "SCIFORGE_DEV=1 node server/index.mjs",
+    "build": "vite build",
+    "start": "node server/index.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "lucide-react": "^0.546.0",
+    "react": "^19.0.1",
+    "react-dom": "^19.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.1.1",
+    "vite": "^8.3.0"
+  }
+}

@@ -1,0 +1,184 @@
+INFO:     Started server process [276956]
+INFO:     Waiting for application startup.
+========================================
+  Qwen3.5-0.8B NPU 推理服务
+  模型: /workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export
+  设备: npu:0
+  地址: http://127.0.0.1:18120
+  API:  http://127.0.0.1:18120/v1/chat/completions
+  指标: http://127.0.0.1:18120/metrics
+========================================
+[server] 加载模型: /workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export
+[server] AutoProcessor 加载成功，支持多模态
+/opt/Megatron-LM/megatron/core/transformer/multi_token_prediction.py:60: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn('Apex is not installed. Falling back to Torch Norm')
+/opt/Megatron-LM/megatron/core/models/gpt/gpt_layer_specs.py:65: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn('Apex is not installed. Falling back to Torch Norm')
+/opt/Megatron-LM/megatron/core/models/retro/encoder_spec.py:47: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn(f'Apex is not installed. Falling back to Torch Norm')
+/opt/Megatron-LM/megatron/core/models/retro/decoder_spec.py:39: UserWarning: Apex is not installed. Falling back to Torch Norm
+  warnings.warn(f'Apex is not installed. Falling back to Torch Norm')
+/opt/Megatron-LM/megatron/training/utils.py:20: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_l2norm
+  warnings.warn(
+/usr/local/python3.12.13/lib/python3.12/site-packages/modelopt/torch/utils/import_utils.py:40: UserWarning: Failed to import modelopt megatron plugin (from /usr/local/python3.12.13/lib/python3.12/site-packages/modelopt/torch/quantization/plugins/__init__.py:52) due to: ImportError("cannot import name 'get_tensor_model_parallel_group_if_none' from 'megatron.core.utils' (/opt/Megatron-LM/megatron/core/utils.py)"). You may ignore this warning if you do not need this plugin.
+  warn_rank_0(
+/usr/local/python3.12.13/lib/python3.12/site-packages/modelopt/torch/utils/import_utils.py:40: UserWarning: Failed to import modelopt megatron plugin (from /usr/local/python3.12.13/lib/python3.12/site-packages/modelopt/torch/peft/lora/plugins/__init__.py:20) due to: ImportError("cannot import name 'get_tensor_model_parallel_group_if_none' from 'megatron.core.utils' (/opt/Megatron-LM/megatron/core/utils.py)"). You may ignore this warning if you do not need this plugin.
+  warn_rank_0(
+/opt/Megatron-LM/megatron/core/optimizer/__init__.py:18: UserWarning: Transformer Engine and Apex are not installed. Falling back to Torch optimizers.
+  warnings.warn(
+/opt/Megatron-LM/megatron/core/optimizer/optimizer.py:28: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier and multi_tensor_scale
+  warnings.warn(
+/opt/Megatron-LM/megatron/core/optimizer/clip_grads.py:29: UserWarning: Transformer Engine and Apex are not installed. Falling back to local implementations of multi_tensor_applier, multi_tensor_l2norm, and multi_tensor_scale
+  warnings.warn(
+/usr/local/python3.12.13/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:390: ImportWarning: 
+    *************************************************************************************************************
+    The torch.Tensor.cuda and torch.nn.Module.cuda are replaced with torch.Tensor.npu and torch.nn.Module.npu now..
+    The torch.cuda.DoubleTensor is replaced with torch.npu.FloatTensor cause the double type is not supported now..
+    The backend in torch.distributed.init_process_group set to hccl now..
+    The torch.cuda.* and torch.cuda.amp.* are replaced with torch.npu.* and torch.npu.amp.* now..
+    The device parameters have been replaced with npu in the function below:
+    torch.logspace, torch.randint, torch.hann_window, torch.rand, torch.full_like, torch.ones_like, torch.rand_like, torch.randperm, torch.arange, torch.frombuffer, torch.normal, torch._empty_per_channel_affine_quantized, torch.empty_strided, torch.empty_like, torch.scalar_tensor, torch.tril_indices, torch.bartlett_window, torch.ones, torch.sparse_coo_tensor, torch.randn, torch.kaiser_window, torch.tensor, torch.triu_indices, torch.as_tensor, torch.zeros, torch.randint_like, torch.full, torch.eye, torch._sparse_csr_tensor_unsafe, torch.empty, torch._sparse_coo_tensor_unsafe, torch.blackman_window, torch.zeros_like, torch.range, torch.sparse_csr_tensor, torch.randn_like, torch.from_file, torch._cudnn_init_dropout_state, torch._empty_affine_quantized, torch.linspace, torch.hamming_window, torch.empty_quantized, torch._pin_memory, torch.load, torch.set_default_device, torch.get_device_module, torch.sparse_compressed_tensor, torch.Tensor.new_empty, torch.Tensor.new_empty_strided, torch.Tensor.new_full, torch.Tensor.new_ones, torch.Tensor.new_tensor, torch.Tensor.new_zeros, torch.Tensor.to, torch.Tensor.pin_memory, torch.nn.Module.to, torch.nn.Module.to_empty
+    *************************************************************************************************************
+    
+  warnings.warn(msg, ImportWarning)
+/usr/local/python3.12.13/lib/python3.12/site-packages/torch_npu/contrib/transfer_to_npu.py:311: RuntimeWarning: torch.jit.script and torch.jit.script_method will be disabled by transfer_to_npu, which currently does not support them, if you need to enable them, please do not use transfer_to_npu.
+  warnings.warn(msg, RuntimeWarning)
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:43,080 INFO [mindspeed.megatron_adaptor:33] => start to patch features in megatron adaptor.
+Using /root/.cache/torch_extensions/py312_cpu as PyTorch extensions root...
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:43,719 INFO [mindspeed.features_manager.ckpt_acceleration.ckpt_acceleration:15] => ckpt acceleration is_need_apply patches enterckpt_acceleration: False
+/usr/local/python3.12.13/lib/python3.12/site-packages/wandb/analytics/sentry.py:90: SentryHubDeprecationWarning: `sentry_sdk.Hub` is deprecated and will be removed in a future major release. Please consult our 1.x to 2.x migration guide for details on how to migrate `Hub` usage to the new API: https://docs.sentry.io/platforms/python/migration/1.x-to-2.x
+  self.hub = sentry_sdk.Hub(client)
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:44,592 INFO [torch_npu.env:15] => get env LD_LIBRARY_PATH = /usr/local/Ascend/cann-9.1.0-beta.3/lib64:/usr/local/Ascend/cann-9.1.0-beta.3/lib64/plugin/opskernel:/usr/local/Ascend/cann-9.1.0-beta.3/lib64/plugin/nnengine:/usr/local/Ascend/cann-9.1.0-beta.3/opp/built-in/op_impl/ai_core/tbe/op_tiling/lib/linux/aarch64:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/common:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/lib:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/examples:/usr/local/Ascend/nnal/atb/latest/atb/cxx_abi_1/tests/atbopstest:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64:/usr/local/Ascend/ascend-toolkit/latest/tools/aml/lib64/plugin:/usr/local/Ascend/ascend-toolkit/latest/lib64:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/opskernel:/usr/local/Ascend/ascend-toolkit/latest/lib64/plugin/nnengine:/usr/local/Ascend/ascend-toolkit/latest/opp/built-in/op_impl/ai_core/tbe/op_tiling:/usr/local/Ascend/driver/lib64:/usr/local/Ascend/driver/lib64/driver:/usr/local/Ascend/driver/lib64/common:/usr/local/dcmi:/usr/local/Ascend/add-ons:/usr/lib64
+/opt/MindSpeed-26.1/mindspeed/patch_utils.py:129: UserWarning: Torchaudio's I/O functions now support par-call bakcend dispatch. Importing backend implementation directly is no longer guaranteed to work. Please use `backend` keyword with load/save/info function, instead of calling the udnerlying implementation directly.
+  if self.orig_func_name is not None and hasattr(value, self.orig_func_name) \
+/opt/MindSpeed-26.1/mindspeed/patch_utils.py:129: DeprecationWarning: version is deprecated and will be removed in Python 3.14
+  if self.orig_func_name is not None and hasattr(value, self.orig_func_name) \
+/opt/MindSpeed-26.1/mindspeed/core/tensor_parallel/tp_2d/layernorm_2d.py:88: FutureWarning: `torch_npu.npu.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='npu')` instead.
+  @custom_fwd
+/opt/MindSpeed-26.1/mindspeed/core/tensor_parallel/tp_2d/layernorm_2d.py:147: FutureWarning: `torch_npu.npu.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='npu')` instead.
+  @custom_bwd
+/opt/MindSpeed-26.1/mindspeed/core/tensor_parallel/tp_2d/rms_norm_2d.py:66: FutureWarning: `torch_npu.npu.amp.custom_fwd(args...)` is deprecated. Please use `torch.amp.custom_fwd(args..., device_type='npu')` instead.
+  @custom_fwd
+/opt/MindSpeed-26.1/mindspeed/core/tensor_parallel/tp_2d/rms_norm_2d.py:87: FutureWarning: `torch_npu.npu.amp.custom_bwd(args...)` is deprecated. Please use `torch.amp.custom_bwd(args..., device_type='npu')` instead.
+  @custom_bwd
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:45,032 INFO [mindspeed.features_manager.ckpt_acceleration.ckpt_acceleration:15] => ckpt acceleration is_need_apply patches enterckpt_acceleration: False
+[ERROR] `cache_position` is part of Qwen3_5TextModel.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py.
+[ERROR] `cache_position` is part of Qwen3_5Model.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py.
+[ERROR] `cache_position` is part of Qwen3_5ForCausalLM.forward's signature, but not documented. Make sure to add it to the docstring of the function in /workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py.
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:45,437 INFO [torch_npu.env:15] => get env RANK = 0
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:45,437 INFO [torch_npu.env:15] => get env WORLD_SIZE = 1
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:45,437 INFO [torch_npu.env:15] => get env MASTER_ADDR = 127.0.0.1
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:45,437 INFO [torch_npu.env:15] => get env MASTER_PORT = 46693
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,121 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,180 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,180 WARNING [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:340] => The fast path is not available because one of the required library is not installed. Falling back to torch implementation.
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,276 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,277 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,369 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,369 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,548 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,549 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,641 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,641 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,740 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,740 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,911 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:48,911 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,005 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,006 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,100 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,100 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,277 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,277 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,369 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,369 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,461 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,462 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,637 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,638 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,731 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,732 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,824 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:49,824 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:50,001 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:50,001 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:50,095 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:50,095 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:50,189 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5 causal_conv1d use NPU triton ops
+[Rank 0 | Local Rank 0] 2026-11-06 19:14:50,189 INFO [mindspeed_mm.fsdp.models.qwen3_5.modeling_qwen3_5:48] => Qwen3_5GatedDeltaNet use NPU triton fused ops
+[server] 权重: loaded 321, dropped(vision/mtp) 153, missing 0, unexpected 0
+[rank0]:[W1106 19:15:04.318880600 NPUCachingAllocator.cpp:198] Warning: The current CANN and Soc Version require processing for 32 padding size, with memory allocation. (function operator())
+[server] 模型 dtype: torch.bfloat16
+[server] 模型加载完成: 28.6s
+[Rank 0 | Local Rank 0] 2026-11-06 19:15:04,869 WARNING [mindspeed_mm.fsdp.distributed.parallel_state:340] => Parallel state has not been initialized. returning default Single-process state.
+[Rank 0 | Local Rank 0] 2026-11-06 19:15:04,875 INFO [mindspeed_mm.fsdp.distributed.parallel_state:87] => Parallel state initialized:
+ [dp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('dp',)) 
+[cp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('cp',)) 
+[ulysses] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('ulysses',)) 
+[ring] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('ring',)) 
+[tp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('tp',)) 
+[edp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('edp',)) 
+[efsdp] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('efsdp',)) 
+[ep] = False | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('ep',)) 
+[fsdp] = True | Group size: 1 | device mesh:DeviceMesh('npu', [0], mesh_dim_names=('dp_shard_cp',)) 
+
+[rank0]:[W1106 19:15:04.647294200 TensorFactories.cpp:423] Warning: Cannot create tensor with interal format while allow_internel_format=False, tensor will be created with base format. (function operator())
+/workspace/qwen3_5_0.8B_ascend/mindspeed_mm/fsdp/ops/gdn/chunk_gated_delta_rule.py:396: UserWarning: Input tensor shape suggests potential format mismatch: seq_len (14) < num_heads (16). This may indicate the inputs were passed in head-first format [B, H, T, ...] when head_first=False was specified. Please verify your input tensor format matches the expected shape [B, T, H, ...].
+  warnings.warn(
+[server] Triton kernel warmup done (batch 1 and 8)
+[server] prefill batch=1 lens=[27] 68.2ms
+[server] done rid=warmup-b1-0 tokens=32 ttft=83.3ms tpot=29.0ms prefill=68.2ms reason=length
+[server] prefill batch=2 lens=[27, 27] 74.0ms
+[server] done rid=warmup-b2-0 tokens=32 ttft=89.3ms tpot=30.2ms prefill=74.0ms reason=length
+[server] done rid=warmup-b2-1 tokens=32 ttft=89.3ms tpot=30.2ms prefill=74.0ms reason=length
+[server] prefill batch=3 lens=[27, 27, 27] 72.0ms
+[server] done rid=warmup-b3-0 tokens=32 ttft=87.4ms tpot=30.6ms prefill=72.0ms reason=length
+[server] done rid=warmup-b3-1 tokens=32 ttft=87.4ms tpot=30.6ms prefill=72.0ms reason=length
+[server] done rid=warmup-b3-2 tokens=32 ttft=87.4ms tpot=30.6ms prefill=72.0ms reason=length
+[server] prefill batch=4 lens=[27, 27, 27, 27] 72.8ms
+[server] done rid=warmup-b4-0 tokens=32 ttft=88.2ms tpot=32.1ms prefill=72.8ms reason=length
+[server] done rid=warmup-b4-1 tokens=32 ttft=88.2ms tpot=32.1ms prefill=72.8ms reason=length
+[server] done rid=warmup-b4-2 tokens=32 ttft=88.2ms tpot=32.1ms prefill=72.8ms reason=length
+[server] done rid=warmup-b4-3 tokens=32 ttft=88.2ms tpot=32.1ms prefill=72.8ms reason=length
+[server] prefill batch=5 lens=[27, 27, 27, 27, 27] 74.7ms
+[server] done rid=warmup-b5-0 tokens=32 ttft=90.1ms tpot=32.4ms prefill=74.7ms reason=length
+[server] done rid=warmup-b5-1 tokens=32 ttft=90.1ms tpot=32.4ms prefill=74.7ms reason=length
+[server] done rid=warmup-b5-2 tokens=32 ttft=90.1ms tpot=32.4ms prefill=74.7ms reason=length
+[server] done rid=warmup-b5-3 tokens=32 ttft=90.1ms tpot=32.4ms prefill=74.7ms reason=length
+[server] done rid=warmup-b5-4 tokens=32 ttft=90.1ms tpot=32.4ms prefill=74.7ms reason=length
+[server] prefill batch=6 lens=[27, 27, 27, 27, 27, 27] 74.8ms
+[server] done rid=warmup-b6-0 tokens=32 ttft=90.4ms tpot=32.8ms prefill=74.8ms reason=length
+[server] done rid=warmup-b6-1 tokens=32 ttft=90.4ms tpot=32.8ms prefill=74.8ms reason=length
+[server] done rid=warmup-b6-2 tokens=32 ttft=90.4ms tpot=32.8ms prefill=74.8ms reason=length
+[server] done rid=warmup-b6-3 tokens=32 ttft=90.4ms tpot=32.8ms prefill=74.8ms reason=length
+[server] done rid=warmup-b6-4 tokens=32 ttft=90.4ms tpot=32.8ms prefill=74.8ms reason=length
+[server] done rid=warmup-b6-5 tokens=32 ttft=90.4ms tpot=32.8ms prefill=74.8ms reason=length
+[server] prefill batch=7 lens=[27, 27, 27, 27, 27, 27, 27] 75.4ms
+[server] done rid=warmup-b7-0 tokens=32 ttft=91.0ms tpot=33.0ms prefill=75.4ms reason=length
+[server] done rid=warmup-b7-1 tokens=32 ttft=90.9ms tpot=33.0ms prefill=75.4ms reason=length
+[server] done rid=warmup-b7-2 tokens=32 ttft=90.9ms tpot=33.0ms prefill=75.4ms reason=length
+[server] done rid=warmup-b7-3 tokens=32 ttft=90.9ms tpot=33.0ms prefill=75.4ms reason=length
+[server] done rid=warmup-b7-4 tokens=32 ttft=90.9ms tpot=33.0ms prefill=75.4ms reason=length
+[server] done rid=warmup-b7-5 tokens=32 ttft=90.9ms tpot=33.0ms prefill=75.4ms reason=length
+[server] done rid=warmup-b7-6 tokens=32 ttft=90.9ms tpot=33.0ms prefill=75.4ms reason=length
+[server] prefill batch=8 lens=[27, 27, 27, 27, 27, 27, 27, 27] 70.7ms
+[server] done rid=warmup-b8-0 tokens=32 ttft=71.3ms tpot=33.3ms prefill=70.7ms reason=length
+[server] done rid=warmup-b8-1 tokens=32 ttft=71.3ms tpot=33.3ms prefill=70.7ms reason=length
+[server] done rid=warmup-b8-2 tokens=32 ttft=71.3ms tpot=33.3ms prefill=70.7ms reason=length
+[server] done rid=warmup-b8-3 tokens=32 ttft=71.3ms tpot=33.3ms prefill=70.7ms reason=length
+[server] done rid=warmup-b8-4 tokens=32 ttft=71.2ms tpot=33.3ms prefill=70.7ms reason=length
+[server] done rid=warmup-b8-5 tokens=32 ttft=71.2ms tpot=33.3ms prefill=70.7ms reason=length
+[server] done rid=warmup-b8-6 tokens=32 ttft=71.2ms tpot=33.3ms prefill=70.7ms reason=length
+[server] done rid=warmup-b8-7 tokens=32 ttft=71.2ms tpot=33.3ms prefill=70.7ms reason=length
+[server] scheduler warmup done (batch 1..8, 36 requests)
+[server] 推理服务启动 model=/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export device=npu:0 max_model_len=8192 max_batch_size=8 cache=on mtp=off gdn=triton conv=triton dtype=bfloat16
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:18120 (Press CTRL+C to quit)
+INFO:     127.0.0.1:34216 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34228 - "GET /health HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+[server] 模型已卸载，显存已释放
+[server] 推理服务已关闭
+INFO:     Application shutdown complete.
+INFO:     Finished server process [276956]

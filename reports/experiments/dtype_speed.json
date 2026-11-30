@@ -1,0 +1,55 @@
+{
+ "environment": {
+  "device": "npu:0",
+  "repeats": 5,
+  "inner_iters": 50,
+  "warmup_iters": 10,
+  "shape": "B=1,T=1024,H=16,dk=128,dv=128"
+ },
+ "prefill_chunk": {
+  "float32": {
+   "eager_ms_median": 15.7206,
+   "eager_ms_min": 15.5134,
+   "eager_ms_max": 16.3758,
+   "triton_ms_median": 1.3368,
+   "triton_ms_min": 1.3189,
+   "triton_ms_max": 1.3391,
+   "speedup_median": 11.76
+  },
+  "float16": {
+   "eager_ms_median": 17.7914,
+   "eager_ms_min": 16.3015,
+   "eager_ms_max": 18.588,
+   "triton_ms_median": 1.3369,
+   "triton_ms_min": 1.3336,
+   "triton_ms_max": 1.3436,
+   "speedup_median": 13.31
+  },
+  "bfloat16": {
+   "eager_ms_median": 16.741,
+   "eager_ms_min": 15.8927,
+   "eager_ms_max": 18.0376,
+   "triton_ms_median": 1.2913,
+   "triton_ms_min": 1.2814,
+   "triton_ms_max": 1.2943,
+   "speedup_median": 12.96
+  }
+ },
+ "decode_recurrent": {
+  "float32": {
+   "eager_ms_median": 0.5764,
+   "triton_ms_median": 0.0859,
+   "speedup_median": 6.71
+  },
+  "float16": {
+   "eager_ms_median": 0.6482,
+   "triton_ms_median": 0.0858,
+   "speedup_median": 7.55
+  },
+  "bfloat16": {
+   "eager_ms_median": 0.6364,
+   "triton_ms_median": 0.0852,
+   "speedup_median": 7.47
+  }
+ }
+}

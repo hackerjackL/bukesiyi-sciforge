@@ -1,0 +1,103 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-25T14:03:02+00:00",
+  "verdict": "PASS",
+  "claim_boundary": "Mechanical audit only. It checks artifact presence, ids, citations, DAG shape, scope, and overclaim phrases. It does NOT judge truth, novelty, feasibility, scientific validity, or whether an idea is worth pursuing.",
+  "audited_input_hashes": {
+    "literature/verified_papers.json": "sha256:715e58b4c1c5ca0069bfe72b7ac57ba19d7fe358df815cdccf1fd5ee06288943",
+    "literature/landscape_report.md": "sha256:96591f2d495346df474eec9f06766546f2105a81f59247889551dfcb6c355eb2",
+    "literature/GAP_REPORT.md": "sha256:1fb99fd3d3a34f646c8b3f8d10f9c3fa548ab94b18c95d9e905c84e2d322c003",
+    "literature/GAP_ANCHORS.json": "sha256:89702fa472f110f82ce94be5620f20ed956923f32d74d410cd5e75339b876836",
+    "literature/EVIDENCE_TABLE.json": "sha256:03c246b19dcfadecc78622b52e649c4789f981f6e4cba353ed246afeca34e215",
+    "literature/MATCHES.json": "sha256:340a6a448d8d12ee8b38d7c180100464fc793421c34744f58c5d913d4afe6785",
+    "refine-logs/IDEA_DAG.json": "sha256:88892b63ce1553311154e74650fec48bd9bdfafdd46cf4cff7762064a4b056a4",
+    "refine-logs/SEARCH_LOG.md": "sha256:3cfa743cfe075c296e36e0cb54e06cd0f22317d3048687c99bdec0c875ac6e77",
+    "refine-logs/FINAL_PROPOSAL.md": "sha256:be61a1d0282c08f883ef1174e802d5fa8002e73d1ff8f95c705b15855dad2f1d",
+    "refine-logs/GAP_ANCHOR_LOG.md": "sha256:194d811ea43f47537074afb6751431f65fde3cd7db6b0c7120b22ebf180c341e"
+  },
+  "checks": {
+    "artifact_presence": {
+      "ok": true,
+      "missing": []
+    },
+    "dag_structure": {
+      "ok": true,
+      "nodes": 3,
+      "edges": 0,
+      "duplicate_ids": [],
+      "dangling_edges": [],
+      "acyclic": true
+    },
+    "evidence_verbatim": {
+      "ok": true,
+      "errors": []
+    },
+    "match_links": {
+      "ok": true,
+      "errors": []
+    },
+    "template_audit": {
+      "ok": true,
+      "duplicate_titles": [],
+      "template_cues": [],
+      "shared_prefix_groups": {}
+    },
+    "number_audit": {
+      "ok": true,
+      "errors": []
+    },
+    "language_audit": {
+      "ok": true,
+      "language": "en",
+      "direction_language": "en",
+      "corpus_language": "en",
+      "policy": "direction-language",
+      "errors": []
+    },
+    "required_fields": {
+      "ok": true,
+      "errors": []
+    },
+    "gap_anchors": {
+      "ok": true,
+      "errors": [],
+      "exploratory_count": 0,
+      "cap": 2
+    },
+    "idea_citations": {
+      "ok": true,
+      "errors": []
+    },
+    "novelty_claim_audit": {
+      "ok": true,
+      "policy": "novelty axis may not PASS; no novelty verification was run",
+      "violations": []
+    },
+    "citation_audit": {
+      "ok": true,
+      "unresolved": []
+    },
+    "gap_evidence": {
+      "ok": true,
+      "errors": []
+    },
+    "overclaim_scan": {
+      "ok": true,
+      "hits": []
+    },
+    "scope_audit": {
+      "ok": true,
+      "forbidden_artifacts": []
+    },
+    "final_count": {
+      "ok": true,
+      "count": 3
+    }
+  },
+  "issues": [],
+  "counts": {
+    "errors": 0,
+    "warnings": 0,
+    "ideas": 3
+  }
+}

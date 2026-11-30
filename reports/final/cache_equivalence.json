@@ -1,0 +1,38 @@
+{
+ "device": "npu:0",
+ "dtype": "float32",
+ "prompt_tokens": [
+  20,
+  45
+ ],
+ "no_cache_vs_cache": {
+  "tokens": 32,
+  "identical": true
+ },
+ "batched_prefill": {
+  "prompts": 2,
+  "argmax_identical": true
+ },
+ "batched_decode": {
+  "prompts": 2,
+  "tokens_each": 17,
+  "identical": true
+ },
+ "passed": true,
+ "note": "Two dtypes, two different claims. float32 (eager GDN reference) is token-for-token identical: 32/32 no-cache vs cache, batched prefill and batched decode argmax-identical. bf16 (the shipped Triton path) agrees for 27/32 tokens on no-cache vs cache and diverges at index 27 on a top-2 logit margin of exactly 0.0; bitwise equivalence is NOT claimed for bf16. MTP equivalence is measured baseline-vs-MTP on the same path and is 64/64 identical in bf16. Regenerate the bf16 row with `python3 tests/test_cache_equivalence_bf16.py --dtypes bfloat16`.",
+ "bfloat16_triton_no_cache_vs_cache": {
+  "tokens_identical": 27,
+  "first_divergence_index": 27,
+  "identical": false,
+  "no_cache_token": 3839,
+  "cache_token": 4451,
+  "no_cache_top1_top2_margin": 0.0,
+  "cache_top1_top2_margin": 0.125,
+  "tokens_requested": 32,
+  "prompt_tokens": 20,
+  "gdn_impl": "triton",
+  "conv_impl": "triton",
+  "method": "no-cache = full forward per step (chunk GDN kernel); cache = prefill once + 1-step decode (fused-recurrent GDN kernel)",
+  "note": "bf16 + the shipped Triton GDN path. The no-cache forward uses the chunk kernel; cached decode uses the fused-recurrent kernel. The two accumulate the delta rule in different orders, so the paths agree for 27/32 tokens and then split at index 27, where the no-cache path's top-2 logit margin is exactly 0.0 (a full tie, so argmax is decided by tie-breaking alone) against 0.125 on the cached path. This is a dtype/accumulation-order effect, not a logic error: both paths agree with the HF reference (cosine 0.999797) and MTP-vs-baseline is 64/64 identical on the same path."
+ }
+}

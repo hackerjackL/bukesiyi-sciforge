@@ -1,0 +1,33 @@
+{
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "torch_npu": "2.7.1.post10",
+    "transformers": "5.13.1",
+    "triton_ascend": "3.2.1",
+    "cann": "9.1.0-beta.3",
+    "device": "Ascend910 x2"
+  },
+  "command": "torchrun --nproc_per_node 2 --master_port 6011 mindspeed_mm/fsdp/train/trainer.py examples/qwen3_5/qwen3_5_0.8B_precision_100iter.yaml",
+  "config": "examples/qwen3_5/qwen3_5_0.8B_precision_100iter.yaml",
+  "iters": 100,
+  "loss_first": 1.925482,
+  "loss_last": 1.448867,
+  "loss_mean": 1.3772,
+  "grad_norm_first": 137.034,
+  "grad_norm_last": 12.294,
+  "nan_or_inf": false,
+  "step_ms": {
+    "first": 8342.4,
+    "all_mean": 981.2,
+    "steady_mean": 884.4,
+    "steady_median": 735.5,
+    "steady_min": 637.8,
+    "steady_max": 3499.9
+  },
+  "official_reference": {
+    "loss_first": 1.924621,
+    "loss_last": 1.448866,
+    "source": "triton\u7cbe\u5ea6\u65e5\u5fd7.txt"
+  },
+  "note": "Fresh run on the final environment (transformers 5.13.1). The earlier 2026-09-16 log used transformers 5.17.0."
+}

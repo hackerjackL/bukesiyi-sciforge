@@ -1,0 +1,54 @@
+{
+ "bf16_triton": [
+  {
+   "label": "bf16",
+   "requested": 32768,
+   "actual_prompt_tokens": 37842,
+   "secs": 8.96,
+   "tok_s": 4222.1,
+   "hbm_mb_after": 8760
+  },
+  {
+   "label": "bf16",
+   "requested": 131072,
+   "actual_prompt_tokens": 151272,
+   "secs": 15.11,
+   "tok_s": 10013.6,
+   "hbm_mb_after": 22403
+  },
+  {
+   "label": "bf16",
+   "requested": 262144,
+   "actual_prompt_tokens": 234127,
+   "secs": 22.27,
+   "tok_s": 10512.1,
+   "hbm_mb_after": 30454
+  }
+ ],
+ "fp32_triton": [
+  {
+   "label": "fp32",
+   "requested": 32768,
+   "actual_prompt_tokens": 37842,
+   "secs": 6.74,
+   "tok_s": 5617.1,
+   "hbm_mb_after": 14169
+  },
+  {
+   "label": "fp32",
+   "requested": 131072,
+   "actual_prompt_tokens": 151272,
+   "secs": 18.86,
+   "tok_s": 8019.6,
+   "hbm_mb_after": 37817
+  },
+  {
+   "label": "fp32",
+   "requested": 262144,
+   "actual_prompt_tokens": 234127,
+   "secs": 34.39,
+   "tok_s": 6808.2,
+   "hbm_mb_after": 56177
+  }
+ ]
+}

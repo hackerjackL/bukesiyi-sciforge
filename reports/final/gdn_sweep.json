@@ -1,0 +1,61 @@
+{
+  "shape": "B=1,T=1024,H=16,dk=128,dv=128, fp16",
+  "metric": "triton_ms (50 iterations after 10 warmup)",
+  "configs": [
+    {
+      "BV": "128",
+      "MB": "1",
+      "chunk": 16,
+      "triton_ms": 1.43
+    },
+    {
+      "BV": "128",
+      "MB": "1",
+      "chunk": 32,
+      "triton_ms": 1.538
+    },
+    {
+      "BV": "128",
+      "MB": "1",
+      "chunk": 64,
+      "triton_ms": 1.72
+    },
+    {
+      "BV": "32",
+      "MB": "1",
+      "chunk": 32,
+      "triton_ms": 1.73
+    },
+    {
+      "BV": "64",
+      "MB": "1",
+      "chunk": 32,
+      "triton_ms": 1.549
+    },
+    {
+      "BV": "128",
+      "MB": "1",
+      "chunk": 32,
+      "triton_ms": 1.632
+    },
+    {
+      "BV": "256",
+      "MB": "1",
+      "chunk": 32,
+      "triton_ms": 1.443
+    },
+    {
+      "BV": "128",
+      "MB": "0",
+      "chunk": 32,
+      "triton_ms": 1.487
+    }
+  ],
+  "best": {
+    "BV": "128",
+    "MB": "1",
+    "chunk": 16,
+    "triton_ms": 1.43
+  },
+  "note": "chunk=16/32 are ~10% faster than the default 64 on this host; chunk=128 is not included because it failed on this CANN build. The final model was trained with the default chunk=64; this is a forward-looking tuning result, not a claim about the shipped weights."
+}

@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.2cm]{geometry}
+\usepackage[UTF8,heading=true]{ctex}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+\title{Qwen3.5-0.8B Ascend 910 最终技术报告\\\large 训练 / 部署 / Agent Skill（2026-10-24 实测）}
+\author{GewisLab / C4-AI 2026 Ascend赛道}
+\date{2026-10-22}
+
+\begin{document}
+\maketitle
+
+\section*{一句话结论}
+在单张 Ascend 910（64GB）上，Qwen3.5-0.8B 已完成：KV Cache + 批量调度、250k token 长上下文、COCO 多模态 SFT、10,727 条公开+合成数据的科学 Agent 后训练、可用的 MTP 投机解码策略，以及自动迁移/部署调优 Skill，和 Qwen3.5-0.8B 基于逐字证据写提案的 SciForge-OSS 控制台。所有数字均可在仓库中复现；旧报告中的 11.69x/1.85x/48.6 tok/s/ROUGE 0.964 不再作为结论。
+
+\section{环境}
+CANN 9.1.0-beta.3，torch 2.7.1+cpu，torch\_npu 2.7.1.post10，transformers 5.13.1，triton-ascend 3.2.1，MindSpeed 26.1.0 / Megatron core 0.12.1。训练 2 chip；推理/长上下文/MTP 均单卡测试。
+
+\section{训练结果}
+\begin{longtable}{p{3.2cm}p{3.6cm}p{2.2cm}p{2.2cm}}
+\toprule
+模型 & 数据 & 训练量 & 最终 loss \\
+\midrule
+agentic-995 & 995 条单任务 & 372 iter & 0.316 \\
+agentic-1544 & 1544 条单任务 & 579 iter & 0.244 \\
+\textbf{app-idea SFT（最终）} & \textbf{10,727 条应用格式 mix} & \textbf{2,640 iter / 2 ep} & \textbf{0.901} \\
+COCO 多模态 SFT & 1800 train / 200 val & 900 iter & 1.860$\rightarrow$0.286 \\
+COCO caption SFT & 9000 captions / 1799 images & 1125 iter & 1.716 \\
+\bottomrule
+\end{longtable}
+
+SFT 数据：6,257 条结构化 agentic/公开数据 + 3×1,490 条应用格式样本（597 论文组生成）；10,727 train；lr 6e-6，cutoff 2048。
+
+\section{Agentic 评测（25 组 held-out）}
+\begin{longtable}{p{4.2cm}p{2.4cm}p{2.4cm}}
+\toprule
+指标（n=25 组） & base & \textbf{SFT} \\
+\midrule
+survey JSON/schema & 1.00 & 1.00 \\
+survey citation valid & 0.96 & \textbf{1.00} \\
+survey evidence quote 逐字 & 0.979 & \textbf{0.99} \\
+survey 参考 token-F1 & 0.269 & \textbf{0.491} \\
+gaps/ideas JSON/schema/citation & 1.00 & 1.00 \\
+critic verdict 一致 & 0.792 & \textbf{0.833} \\
+\bottomrule
+\end{longtable}
+
+\section{公开 benchmark（held-out）}
+\begin{longtable}{p{4.0cm}p{2.6cm}p{2.2cm}p{2.2cm}}
+\toprule
+数据集（n） & 指标 & base & \textbf{SFT} \\
+\midrule
+SciTLDR (618) & ROUGE-L / F1 & .194/.\textbf{293} & \textbf{.209}/.278 \\
+QASPER (661) & ROUGE-L / F1 & .040/.050 & \textbf{.128/.148} \\
+arXiv proposals (190) & ROUGE-L / F1 & .130/.326 & \textbf{.143/.350} \\
+OpenReview (95) & ROUGE-L / F1 & .122/.202 & \textbf{.158/.246} \\
+COCO official caption (200) & BLEU-4 / CIDEr & .128/.409 & \textbf{.204/.572} \\
+\bottomrule
+\end{longtable}
+
+\section{精度对齐（2026-10-23 复测）}
+\begin{longtable}{p{4.6cm}p{4.6cm}p{4.6cm}}
+\toprule
+检查 & 结果 & 证据 \\
+\midrule
+端到端训练 A/B & Triton 912 ms vs eager 4788 ms，\textbf{5.25x} & \texttt{ab\_gdn.json} \\
+GDN Triton vs eager & rel\_l2 4.99e-4，5 次中位 10.56x & \texttt{gdn\_precision.json} \\
+GDN chunk=16 vs 64 & 1.43 vs 1.60 ms（-10.6\%） & \texttt{gdn\_sweep.json} \\
+RMSNorm / RoPE / SiLU 融合 & 2.67x / 3.98x / 1.11x，max\_abs 0 & \texttt{op\_tuning.json} \\
+FlashAttention causal & cos 1.0（旧 sparse\_mode=3 为 0.518） & 同上 \\
+100-iter loss & 1.925482 $\rightarrow$ 1.448867（官方 1.924621 $\rightarrow$ 1.448866） & \texttt{precision\_100iter\_final.log} \\
+Final-model HF logits & cosine 0.999797，rel\_l2 1.32\%，top-1 93.5\% & \texttt{migration/run-003/hf\_alignment.json} \\
+HF logits & cosine 0.999749，rel\_l2 1.31\%，top-1 96.8\% & \texttt{hf\_alignment.json} \\
+cache / batch / MTP & 32/32、2$\times$17、64/64 token 等价 & \texttt{cache\_equivalence.json}, \texttt{mtp\_equivalence.json} \\
+learned verifier（decision） & pairwise 0.852 vs 0.669；top-3 0.92 vs 0.72 & \texttt{reports/experiments/VERIFIER.md} \\
+
+HTTP c1/c4/c8 & 33.89/124.29/241.32 tok/s & \texttt{migration/run-003/MIGRATION\_REPORT.json} \\
+\bottomrule
+\end{longtable}
+
+\section{KV Cache / 批量 / 长上下文}
+\begin{longtable}{p{4.2cm}p{3.2cm}p{3.2cm}}
+\toprule
+配置 & 吞吐/延迟 & 说明 \\
+\midrule
+no-cache batch1 & 4.13 tok/s & 旧路径 \\
+cache batch1 & 26.14 tok/s（进程内）/22.4（HTTP bf16） & 6.3x \\
+cache batch4 HTTP & 60.5 tok/s（历史 fp32） & 批量 \\
+cache batch8 HTTP & 166.2 tok/s（bf16） & 批量 \\
+32k prefill & 0.80 s / 39131 tok/s & bf16 batch1 \\
+128k prefill & 4.89 s / 25566 tok/s & bf16 batch1 \\
+\textbf{250k prefill} & \textbf{14.84 s / 16860 tok/s} & \textbf{47.3GB after, bf16} \\
+128k decode TPOT & 127.8 ms (7.8 tok/s) & batch1, 8 tokens (fp32 historical) \\
+250k decode TPOT & 206.7 ms (4.8 tok/s) & batch1, 8 tokens (fp32 historical) \\
+100k batch2 / batch4 & 45.85 s / 90.33 s & 4 prompts, ~39.8GB (fp32 historical) \\
+262k NIAH & 4/4 hit & 8k/32k/131k/262k, depth 0.5 \\
+\bottomrule
+\end{longtable}
+
+\section{MTP 投机解码}
+\subsection{server.py --mtp（最终，默认关闭）}
+batch1、greedy，862-token 输入 / 128 输出：base 31.30 tok/s、TPOT 28.5 ms；
+MTP 44.48 tok/s、TPOT \textbf{19.1 ms}，吞吐 1.42x；接受率 89.6\%；
+64/64 greedy token 与基线一致；batch$>$1/采样自动回退，异常回滚并降级。
+
+\section{自动迁移 Skill（赛题核心）}
+\texttt{.agents/skills/qwen35-ascend-migrate} 是可直接运行的迁移 Skill：
+\texttt{check\_env.py} 检查 npu-smi/CANN/torch\_npu/权重，\texttt{migrate.py}
+在 NPU 上启动本仓 \texttt{server.py}，做真实 HTTP 推理 smoke、5 项严格算子测试、
+并发 1/4/8 吞吐，并写 \texttt{MIGRATION\_REPORT.json/.md}。
+本机实测（app-idea SFT）：NPU 加载 228.1 s（冷编译缓存；热缓存 34.0 s）、smoke 0.11 s、HF cosine 0.999797 / rel\_l2 1.32\% / top-1 93.5\%、5 passed、c1/c4/c8 = 33.89/124.29/241.32 tok/s（bf16）。
+缺少 NPU/CANN/权重时直接失败，不回退 CPU，不伪造数字。
+
+\section{arXiv 检索与 DOI}
+\texttt{scripts/retrieval/fetch\_arxiv.py} 实时调用 arXiv API，返回标题、作者、
+年份、摘要、arXiv id 与 DOI（\texttt{10.48550/arXiv.<id>}）。SciForge-OSS 的
+“联网检索 8 篇”必须先执行此调用；每次 run 在 \texttt{.runs/retrieval/} 记录
+query、resolved query、时间戳和论文，不使用预制 DOI，也没有离线纸面默认值。
+
+\section{Agent Skill}
+链路：实时 arXiv 检索 $\rightarrow$ 文献抽取 $\rightarrow$ 逐句证据表 $\rightarrow$ 缺口分析
+$\rightarrow$ 限制$\times$机制匹配 $\rightarrow$ Qwen3.5-0.8B 写 1--3 条提案
+$\rightarrow$ 机械 critic $\rightarrow$ learned verifier $\rightarrow$ 人工选择 + 研究简报。每条候选必须引用两段逐字原文；跨学科查询同样可用，
+已用蛋白质结构不确定性查询做非 CS 冒烟测试（critic PASS）。中文输出中文框架，
+英文原文引文逐字保留。0.8B 仍是“有依据的格式化器”，不是自主 idea 生成器。
+
+SciForge-OSS 控制台：\texttt{frontend/sciforge-oss/start.sh} 启动 Qwen3.5-0.8B
+(:18120) 与 UI (:18121)；Qwen 从逐字限制/机制片段写 1--3 条提案，critic
+校验引用/数字/重复，verifier 排序，人工选择；不跑实验/绘图。
+
+SciForge-OSS（决赛演示主路径）：\texttt{frontend/sciforge-oss/start.sh}，
+模型 :18120、UI :18121；Qwen3.5-0.8B 基于逐字证据写 1--3 条提案，
+critic 校验引用/数字/原文/重复，verifier 排序；必须先实时检索，UI 的
+8 个阶段显示后端真实耗时（包括 NPU verifier 阶段），人工可点选一条提案并
+生成 \texttt{RESEARCH\_BRIEF.md}；模型不可用时直接失败，不伪造提案。
+
+\section{可复现命令}
+\begin{verbatim}
+bash scripts/train_agentic.sh scenario/agentic/finetune_app_idea.yaml 2 6002
+bash scripts/train_coco.sh examples/qwen3_5/qwen3_5_0.8B_coco_caption_sft.yaml
+python3 server.py --port 18130 --device npu:1 --max-batch-size 8 \
+  --max-model-len 32768 --model-path save_path_app_idea/hf_export
+python3 evaluation/final/eval_public.py --dataset qasper \
+  --slice data/eval/qasper_val661.json --limit 661 --tag repro
+python3 evaluation/final/bench_long_context.py --tokens 32768 131072 262144
+python3 scripts/retrieval/fetch_arxiv.py \
+  --query "efficient long-context linear attention" --limit 8 --out /tmp/papers.json --metadata
+python3 scripts/model_ideas.py --workspace /tmp/sci --api-base http://127.0.0.1:18120/v1
+\end{verbatim}
+
+\section{产物与限制}
+最终模型：\texttt{save\_path\_app\_idea/hf\_export}（SHA256 6f77d663...e70d7）；COCO caption：\texttt{save\_path\_coco\_caption/hf\_export}（SHA256 2ab22199...b59ac7fd）。权重不进 git，校验和见 \texttt{reports/final/ARTIFACTS.md}。
+
+限制：\texttt{server.py --mtp} 仅 batch1/greedy；批量/采样请求自动回退；
+250k 为 batch1；无 paged KV cache/chunked prefill；COCO caption 是通用图像描述，非科学推理；
+公开评测 n=618/661/190/95，参考标签非人工 gold；262k NIAH 是单 needle 合成测试；
+HF logits 是 bf16 下 0.999749 cosine，不是 bitwise 一致；
+
+
+\end{document}

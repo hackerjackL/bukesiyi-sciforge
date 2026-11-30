@@ -1,0 +1,4 @@
+[
+  {"requested_tokens": 131072, "actual_tokens": 125098, "ttft_s": 33.592, "output_tokens": 8, "tpot_ms": 127.8, "total_s": 34.49},
+  {"requested_tokens": 262144, "actual_tokens": 250216, "ttft_s": 84.306, "output_tokens": 8, "tpot_ms": 206.7, "total_s": 85.75}
+]

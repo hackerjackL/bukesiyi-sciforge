@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-25T14:03:49.074411+00:00",
+  "encoder": "models/Qwen3.5-0.8B (frozen base encoder)",
+  "head": "data/verifier/verifier.pt",
+  "fields": [
+    "grounded",
+    "novelty",
+    "feasibility",
+    "testability",
+    "overall"
+  ],
+  "candidates": [
+    {
+      "id": "IDEA-003",
+      "title": "Householder Matrix Efficiency in Linear Transformers",
+      "scores": {
+        "grounded": 3.2,
+        "novelty": 1.76,
+        "feasibility": 3.42,
+        "testability": 2.54,
+        "overall": 3.34
+      },
+      "overall": 3.338,
+      "rank": 1,
+      "prior_art": {
+        "paper_id": "P1",
+        "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+        "similarity": 0.184,
+        "novelty_gap": 0.816
+      },
+      "mechanical_rank": 3,
+      "mechanical_score": 0.77
+    },
+    {
+      "id": "IDEA-002",
+      "title": "Lightweight SSMs for inference speed",
+      "scores": {
+        "grounded": 3.08,
+        "novelty": 1.79,
+        "feasibility": 3.41,
+        "testability": 2.44,
+        "overall": 3.11
+      },
+      "overall": 3.11,
+      "rank": 2,
+      "prior_art": {
+        "paper_id": "P1",
+        "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+        "similarity": 0.154,
+        "novelty_gap": 0.846
+      },
+      "mechanical_rank": 2,
+      "mechanical_score": 0.77
+    },
+    {
+      "id": "IDEA-001",
+      "title": "In-context retrieval performance comparison",
+      "scores": {
+        "grounded": 3.08,
+        "novelty": 1.81,
+        "feasibility": 3.38,
+        "testability": 2.45,
+        "overall": 2.99
+      },
+      "overall": 2.99,
+      "rank": 3,
+      "prior_art": {
+        "paper_id": "P3",
+        "title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+        "similarity": 0.245,
+        "novelty_gap": 0.755
+      },
+      "mechanical_rank": 1,
+      "mechanical_score": 0.77
+    }
+  ],
+  "selected": [
+    "IDEA-003",
+    "IDEA-002",
+    "IDEA-001"
+  ],
+  "mechanical_selected": [
+    "IDEA-001",
+    "IDEA-002",
+    "IDEA-003"
+  ],
+  "heldout_metrics": {
+    "pairwise_acc": 0.852,
+    "pairwise_n": 357,
+    "top1_acc": 0.32,
+    "top1_tie_acc": 0.6,
+    "top3_recall": 0.92,
+    "test_groups": 25,
+    "mechanical_baseline": {
+      "pairwise_acc": 0.669,
+      "pairwise_n": 357,
+      "top1_acc": 0.28,
+      "top1_tie_acc": 0.4,
+      "top3_recall": 0.72,
+      "test_groups": 25
+    },
+    "spearman": 0.653,
+    "n_train": 3988,
+    "n_test": 170,
+    "best_epoch": 1,
+    "head": "/workspace/qwen3_5_0.8B_ascend/data/verifier/verifier.pt"
+  },
+  "note": "Verifier scores are produced by a learned head on frozen base-encoder hidden states. The mechanical baseline is the deterministic 6-axis + fidelity score. Both are shown; neither is human gold.",
+  "recommendation": "refine-logs/RECOMMENDATION.md"
+}

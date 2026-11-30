@@ -1,0 +1,77 @@
+# Verified environment for Qwen3.5-0.8B on Ascend 910
+# OS: openEuler 24.03 (aarch64) / CANN 9.1.0-beta.3 / Python 3.12.13
+# Hardware used for the verified numbers: Ascend910 x2 (64 GB HBM each)
+#
+# torch_npu wheels must match the installed CANN/driver.  If the machine
+# already has a working torch_npu, keep it; otherwise install from Huawei's
+# Ascend PyPI mirror (see docs/ENVIRONMENT.md).
+torch==2.7.1
+torchvision==0.22.1
+torchaudio==2.7.1
+torch-npu==2.7.1.post10
+
+transformers==5.13.1
+tokenizers==0.22.2
+sentencepiece==0.2.2
+safetensors==0.8.0
+huggingface-hub==1.31.0
+accelerate==1.15.0
+peft==0.21.0
+
+numpy==2.2.6
+pillow==12.3.0
+opencv-python-headless==4.11.0.86   # headless: no libGL in the container
+pyyaml==6.0.1
+einops==0.8.2
+timm==1.0.29
+
+datasets==5.0.1
+modelscope==1.40.2
+
+tensorboard==2.21.0
+wandb==0.30.0
+
+# triton itself is provided by triton-ascend (runtime triton 3.2.0);
+# pinning a separate triton version overwrites the Ascend backend.
+triton-ascend==3.2.1
+
+# Serving
+fastapi==0.141.1
+uvicorn==0.53.0
+pydantic==2.13.5
+
+# Local knowledge base (PDF/DOCX text extraction; no cloud)
+pymupdf==2.0
+pypdf==6.18.1
+requests==2.34.2
+
+# Tests / data generation
+pytest==8.3.2
+pytest-xdist==3.6.1
+scikit-learn==1.9.1
+
+# ---------------------------------------------------------------------------
+# Optional, and deliberately NOT installed on the verified host.
+# docs/pip-freeze.txt is the authoritative record of what actually ran.
+# ---------------------------------------------------------------------------
+# fla / fla_npu / causal_conv1d are guarded optional dependencies:
+#   - mindspeed_mm/fsdp/models/qwen3_5/modeling_qwen3_5.py gates them behind
+#     is_flash_linear_attention_available() / is_causal_conv1d_available().
+#   - The SHIPPED serving path is gdn_implementation='triton'
+#     (mindspeed_mm/fsdp/ops/gdn/chunk_gated_delta_rule.py) and needs neither.
+#   - gdn_implementation='ascendc' additionally imports
+#     mindspeed_mm/fsdp/ops/gdn/flash_gated_delta_rule.py, which now guards its
+#     fla_npu import the same way its sibling does.
+# Install them only if you want those alternative paths:
+#   pip install fla fla-npu causal-conv1d
+
+# Deliberately NOT listed:
+#   mindspeed-mm  -> not on PyPI; this repo contains the adapted mindspeed_mm
+#   megatron-lm   -> installed from source (/opt/Megatron-LM, megatron-core 0.12.1)
+#   mindspeed     -> installed from source (/opt/MindSpeed-26.1, 0.12.1)
+#   ascend_toolkit_profiler -> not on PyPI; use CANN's msprof
+#   deepspeed     -> optional, not used by the FSDP2 path
+#   opencv-python -> use opencv-python-headless in this container
+# Install this repo itself with: pip install -e .
+#   (this installs BOTH mindspeed_mm* and cann_ops* — cann_ops used to be
+#    importable only when the cwd happened to be the repository root)

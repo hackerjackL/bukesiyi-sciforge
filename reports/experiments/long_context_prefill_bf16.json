@@ -1,0 +1,142 @@
+{
+ "schema": 1,
+ "path": "server.py with gdn_implementation=triton, causal_conv1d_implementation=triton",
+ "device": "npu:0",
+ "dtype": "bfloat16",
+ "max_batch_size": 1,
+ "note": "Two sweeps against the same server. cold_shapes is the first request at each length on a freshly started server: the Triton/aclnn JIT is keyed on sequence shape, so each new length pays a one-time compile inside the request. steady_state is a later sweep on the same process and is the number to quote. The startup warmup only covers short prompts, so a long-context request on a fresh deployment pays the cold cost once.",
+ "cold_shapes": [
+  {
+   "requested_tokens": 32768,
+   "actual_tokens": 31270,
+   "ok": true,
+   "secs": 3.662,
+   "prefill_tok_per_s": 8539.0,
+   "usage": {
+    "prompt_tokens": 31281,
+    "completion_tokens": 2,
+    "total_tokens": 31283
+   },
+   "text": "The study"
+  },
+  {
+   "requested_tokens": 65536,
+   "actual_tokens": 62539,
+   "ok": true,
+   "secs": 4.654,
+   "prefill_tok_per_s": 13436.5,
+   "usage": {
+    "prompt_tokens": 62550,
+    "completion_tokens": 2,
+    "total_tokens": 62552
+   },
+   "text": "The study"
+  },
+  {
+   "requested_tokens": 98304,
+   "actual_tokens": 93829,
+   "ok": true,
+   "secs": 6.04,
+   "prefill_tok_per_s": 15535.3,
+   "usage": {
+    "prompt_tokens": 93840,
+    "completion_tokens": 2,
+    "total_tokens": 93842
+   },
+   "text": "The study"
+  },
+  {
+   "requested_tokens": 131072,
+   "actual_tokens": 125098,
+   "ok": true,
+   "secs": 7.816,
+   "prefill_tok_per_s": 16006.3,
+   "usage": {
+    "prompt_tokens": 125109,
+    "completion_tokens": 2,
+    "total_tokens": 125111
+   },
+   "text": "The study"
+  },
+  {
+   "requested_tokens": 262144,
+   "actual_tokens": 250216,
+   "ok": true,
+   "secs": 17.996,
+   "prefill_tok_per_s": 13904.3,
+   "usage": {
+    "prompt_tokens": 250227,
+    "completion_tokens": 2,
+    "total_tokens": 250229
+   },
+   "text": "The study"
+  }
+ ],
+ "steady_state": [
+  {
+   "requested_tokens": 32768,
+   "actual_tokens": 31270,
+   "ok": true,
+   "secs": 0.799,
+   "prefill_tok_per_s": 39131.4,
+   "usage": {
+    "prompt_tokens": 31281,
+    "completion_tokens": 2,
+    "total_tokens": 31283
+   },
+   "text": "The study"
+  },
+  {
+   "requested_tokens": 65536,
+   "actual_tokens": 62539,
+   "ok": true,
+   "secs": 1.845,
+   "prefill_tok_per_s": 33899.1,
+   "usage": {
+    "prompt_tokens": 62550,
+    "completion_tokens": 2,
+    "total_tokens": 62552
+   },
+   "text": "The study"
+  },
+  {
+   "requested_tokens": 98304,
+   "actual_tokens": 93829,
+   "ok": true,
+   "secs": 3.258,
+   "prefill_tok_per_s": 28796.3,
+   "usage": {
+    "prompt_tokens": 93840,
+    "completion_tokens": 2,
+    "total_tokens": 93842
+   },
+   "text": "The study"
+  },
+  {
+   "requested_tokens": 131072,
+   "actual_tokens": 125098,
+   "ok": true,
+   "secs": 4.893,
+   "prefill_tok_per_s": 25565.8,
+   "usage": {
+    "prompt_tokens": 125109,
+    "completion_tokens": 2,
+    "total_tokens": 125111
+   },
+   "text": "The study"
+  },
+  {
+   "requested_tokens": 262144,
+   "actual_tokens": 250216,
+   "ok": true,
+   "secs": 14.84,
+   "prefill_tok_per_s": 16860.5,
+   "usage": {
+    "prompt_tokens": 250227,
+    "completion_tokens": 2,
+    "total_tokens": 250229
+   },
+   "text": "The study"
+  }
+ ]
+}

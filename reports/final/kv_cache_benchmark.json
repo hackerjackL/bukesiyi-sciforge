@@ -1,0 +1,200 @@
+{
+  "environment": {
+    "torch": "2.7.1+cpu",
+    "torch_npu": "2.7.1.post10",
+    "transformers": "5.13.1",
+    "device": "npu:1",
+    "model": "Qwen3.5-0.8B",
+    "attn_impl": "sdpa",
+    "gdn_impl": "eager",
+    "causal_conv1d_impl": "eager"
+  },
+  "short_prompt_tokens": 22,
+  "max_new_tokens": 64,
+  "results": {
+    "no_cache_b1": {
+      "prefill_s": 0.23915457725524902,
+      "ttft_ms": 239.15457725524902,
+      "decode_s": 15.26152491569519,
+      "decode_tok_per_s": 4.128027857505236,
+      "e2e_tok_per_s": 4.1287580944077655,
+      "peak_hbm_gb": 2.8330111503601074,
+      "first_tokens": [
+        19,
+        248046,
+        198,
+        248044,
+        248045,
+        74455,
+        248068,
+        271
+      ]
+    },
+    "cache_b1": {
+      "prefill_s": 0.23437857627868652,
+      "ttft_ms": 234.37857627868652,
+      "decode_s": 2.409857988357544,
+      "decode_tok_per_s": 26.142619317969896,
+      "e2e_tok_per_s": 23.78075972503718,
+      "peak_hbm_gb": 2.9373626708984375,
+      "matches_no_cache": true,
+      "match_count": 64,
+      "first_tokens": [
+        19,
+        248046,
+        198,
+        248044,
+        248045,
+        74455,
+        248068,
+        271
+      ]
+    },
+    "cache_b4": {
+      "batch_size": 4,
+      "prefill_s": 0.27794456481933594,
+      "ttft_ms": 277.94456481933594,
+      "decode_s_per_step": 0.042493733148726204,
+      "decode_tok_per_s_aggregate": 94.13152725368174,
+      "decode_tok_per_s_per_request": 23.532881813420435,
+      "e2e_tok_per_s_aggregate": 85.24090425986277,
+      "decode_speedup_vs_b1_aggregate": 3.6006922683901714,
+      "peak_hbm_gb": 3.082036018371582,
+      "match_b1": true
+    },
+    "cache_b8": {
+      "batch_size": 8,
+      "prefill_s": 0.327908992767334,
+      "ttft_ms": 327.908992767334,
+      "decode_s_per_step": 0.040379406913878424,
+      "decode_tok_per_s_aggregate": 198.1207900616885,
+      "decode_tok_per_s_per_request": 24.765098757711062,
+      "e2e_tok_per_s_aggregate": 175.3047160388914,
+      "decode_speedup_vs_b1_aggregate": 7.578459818886793,
+      "peak_hbm_gb": 3.3603787422180176,
+      "match_b1": true
+    },
+    "cache_b4_mixed_lengths": {
+      "batch_size": 4,
+      "prompt_lens": [
+        22,
+        16,
+        30,
+        10
+      ],
+      "prefill_s": 0.24592137336730957,
+      "ttft_ms": 245.92137336730957,
+      "decode_s_per_step": 0.03789034343901135,
+      "decode_tok_per_s_aggregate": 105.56779477173221,
+      "peak_hbm_gb": 3.091642379760742,
+      "matches_per_request_path": true
+    }
+  },
+  "long_context": [
+    {
+      "prompt_tokens": 2048,
+      "prefill_s": 0.4994659423828125,
+      "prefill_tok_per_s": 4100.379678000794,
+      "decode_s_per_step": 0.03922092914581299,
+      "peak_hbm_gb": 3.2775731086730957,
+      "next_token": 198
+    },
+    {
+      "prompt_tokens": 8192,
+      "prefill_s": 2.435499429702759,
+      "prefill_tok_per_s": 3363.5811612568496,
+      "decode_s_per_step": 0.04238605499267578,
+      "peak_hbm_gb": 4.2207489013671875,
+      "next_token": 198
+    },
+    {
+      "prompt_tokens": 32768,
+      "prefill_s": 9.180513143539429,
+      "prefill_tok_per_s": 3569.299394016958,
+      "decode_s_per_step": 0.051148056983947754,
+      "peak_hbm_gb": 8.131179809570312,
+      "next_token": 220
+    }
+  ],
+  "http_server_scheduler": {
+    "description": "Through FastAPI /v1/chat/completions, greedy (temperature=0), 29-token prompt, 64 new tokens, identical prompt per batch, npu:1",
+    "results": {
+      "b1": {
+        "batch": 1,
+        "wall_s": 3.96,
+        "tokens": 64,
+        "aggregate_tok_s": 16.2,
+        "per_request_tok_s": 16.2,
+        "request_walls_s": [
+          3.96
+        ],
+        "metrics_delta": {
+          "decode_steps": 63,
+          "decode_tokens": 63,
+          "prefill_batches": 1,
+          "prefill_tokens": 29
+        },
+        "avg_decode_batch": 1.0,
+        "ttft_avg_ms": 524.2,
+        "tpot_avg_ms": 61.6
+      },
+      "b4": {
+        "batch": 4,
+        "wall_s": 4.23,
+        "tokens": 256,
+        "aggregate_tok_s": 60.5,
+        "per_request_tok_s": 15.1,
+        "request_walls_s": [
+          4.23,
+          4.23,
+          4.23,
+          4.23
+        ],
+        "metrics_delta": {
+          "decode_steps": 63,
+          "decode_tokens": 252,
+          "prefill_batches": 1,
+          "prefill_tokens": 116
+        },
+        "avg_decode_batch": 4.0,
+        "ttft_avg_ms": 491.9,
+        "tpot_avg_ms": 61.4
+      },
+      "b8": {
+        "batch": 8,
+        "wall_s": 4.4,
+        "tokens": 512,
+        "aggregate_tok_s": 116.4,
+        "per_request_tok_s": 14.6,
+        "request_walls_s": [
+          4.39,
+          4.4,
+          4.4,
+          4.4,
+          4.4,
+          4.39,
+          4.39,
+          4.39
+        ],
+        "metrics_delta": {
+          "decode_steps": 63,
+          "decode_tokens": 504,
+          "prefill_batches": 1,
+          "prefill_tokens": 232
+        },
+        "avg_decode_batch": 8.0,
+        "ttft_avg_ms": 453.2,
+        "tpot_avg_ms": 62.5
+      }
+    }
+  },
+  "notes": [
+    "In-process numbers use the same engine code as server.py (imported), warmed up before timing.",
+    "no_cache_b1 = original use_cache=False full-sequence decoding baseline.",
+    "cache_b1/b4/b8 generate the same 64 greedy token ids; batch outputs match the batch-1 output exactly.",
+    "cache_b4_mixed_lengths validates the left-padded batched prefill/decode path against per-request prefill+decode (exact match).",
+    "peak_hbm_gb is process-level torch.npu.max_memory_allocated() on npu:1.",
+    "Long context measured as prefill + 2 decode steps only (not full generation).",
+    "Machine was shared with another server process on npu:0 and background CPU jobs; timings may vary a few percent."
+  ]
+}

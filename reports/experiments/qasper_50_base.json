@@ -1,0 +1,419 @@
+{
+  "aggregate": {
+    "dataset": "qasper",
+    "tag": "base50",
+    "n": 50,
+    "n_ok": 50,
+    "rouge_l": 0.0257,
+    "token_f1": 0.0347,
+    "elapsed_sec": 21.9,
+    "model": "qwen3.5-0.8b",
+    "api_base": "http://127.0.0.1:18120/v1",
+    "git_commit": "a2c6b6606a3e52462eb6713542d335e9b9833f6e",
+    "timestamp": "2026-10-27T05:46:46+00:00",
+    "slice": "data/eval/qasper_val661.json",
+    "slice_name": "qasper_val661.json"
+  },
+  "rows": [
+    {
+      "id": "1912.01214-0",
+      "ref": "pivoting pivoting$_{\\rm m}$",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.86
+    },
+    {
+      "id": "1912.01214-1",
+      "ref": "Europarl MultiUN",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.86
+    },
+    {
+      "id": "1912.01214-2",
+      "ref": "De-En, En-Fr, Fr-En, En-Es, Ro-En, En-De, Ar-En, En-Ru",
+      "gen": "The abstract does not explicitly list the specific language pairs explored in the experiments. It mentions \"two public datasets\" but does not name them (e.g., \"English-Italian\" or \"Spanish-French\"). Therefore, based on the provided text, the specific language pairs are not mentioned.\n\n**not answerable**",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 16.26
+    },
+    {
+      "id": "1810.08699-3",
+      "ref": "Stanford NER spaCy 2.0  recurrent model with a CRF top layer",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.85
+    },
+    {
+      "id": "1609.00425-4",
+      "ref": "politics, business, science, and AskReddit, and 1000 additional posts from the Reddit frontpage.",
+      "gen": "The abstract states that the corpus of Reddit posts was collected \"across a diverse set of conversational topics.\" It does not list specific topics, only that they are diverse. Therefore, based on the provided text, the specific topics are not mentioned.\n\nnot answerable",
+      "rouge_l": 0.0714,
+      "token_f1": 0.1071,
+      "secs": 14.33
+    },
+    {
+      "id": "1609.00425-5",
+      "ref": "logistic regression models",
+      "gen": "The abstract states that their model is \"based on a corpus of Reddit posts\" and is \"operationalized\" to identify dogmatic comments, but it does not explicitly name the specific name of the predictive model used. Therefore, based on the provided text, the answer is not answerable.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 15.34
+    },
+    {
+      "id": "1801.05147-6",
+      "ref": "F1 scores of 85.99 on the DL-PS data,  75.15 on the EC-MT data and 71.53 on the EC-UQ data",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.85
+    },
+    {
+      "id": "1909.09067-7",
+      "ref": "paragraphs lines Information on physical page segmentation (for PDFs only), paragraph segmentation, and line segmentation",
+      "gen": "The abstract states that the corpus contains information on text structure, typography, and images. Therefore, the information about text structure included in the corpus is text structure.",
+      "rouge_l": 0.1429,
+      "token_f1": 0.1429,
+      "secs": 7.96
+    },
+    {
+      "id": "1909.09067-8",
+      "ref": "font type font style Information on the font type and font style (e.g., italics, bold print) of a token and its position on the physical page",
+      "gen": "The abstract states that the corpus contains information on text structure, typography, and images. Therefore, typography is included in the corpus.",
+      "rouge_l": 0.1667,
+      "token_f1": 0.2083,
+      "secs": 6.63
+    },
+    {
+      "id": "1704.06194-9",
+      "ref": "SimpleQuestions WebQSP",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.87
+    },
+    {
+      "id": "1704.06194-10",
+      "ref": "break the relation names into word sequences  relation-level and word-level relation representations bidirectional LSTMs (BiLSTMs)  residual learning method",
+      "gen": "They use deep residual bidirectional LSTMs to compare questions and relation names via different hierarchies of abstraction.",
+      "rouge_l": 0.1081,
+      "token_f1": 0.3243,
+      "secs": 5.43
+    },
+    {
+      "id": "1704.06194-11",
+      "ref": "Knowledge Base Question Answering",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.87
+    },
+    {
+      "id": "1704.06194-12",
+      "ref": "answer questions by obtaining information from KB tuples",
+      "gen": "Relation detection",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.77
+    },
+    {
+      "id": "1909.00512-13",
+      "ref": "They measure self-similarity, intra-sentence similarity and maximum explainable variance of the embeddings in the upper layers.",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.86
+    },
+    {
+      "id": "1909.00512-14",
+      "ref": "They use the first principal component of a word's contextualized representation in a given layer as its static embedding.",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.98
+    },
+    {
+      "id": "2003.03106-15",
+      "ref": "F1 scores are:\nHUBES-PHI: Detection(0.965), Classification relaxed (0.95), Classification strict (0.937)\nMedoccan: Detection(0.972), Classification (0.967)",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.98
+    },
+    {
+      "id": "2003.03106-16",
+      "ref": "NER model CRF classifier trained with sklearn-crfsuite classifier has been developed that consists of regular-expressions and dictionary look-up",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.96
+    },
+    {
+      "id": "2003.03106-17",
+      "ref": "MEDDOCAN NUBes-PHI",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.96
+    },
+    {
+      "id": "1708.01464-18",
+      "ref": "Using file size on disk",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.83
+    },
+    {
+      "id": "1708.01464-19",
+      "ref": "system presented by deri2016grapheme",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.83
+    },
+    {
+      "id": "1708.01464-20",
+      "ref": "Phoneme Error Rate (PER) Word Error Rate (WER) Word Error Rate 100 (WER 100)",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.92
+    },
+    {
+      "id": "2002.03407-21",
+      "ref": "20 evaluators were recruited from our institution and asked to each perform 20 annotations",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.93
+    },
+    {
+      "id": "2002.03407-22",
+      "ref": "pointer networks with coverage mechanism (PG-net)",
+      "gen": "The recent abstractive summarization method in this paper is **domain transfer and data synthesis**.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 5.79
+    },
+    {
+      "id": "1909.11687-23",
+      "ref": "baseline without knowledge distillation (termed NoKD) Patient Knowledge Distillation (PKD)",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.29
+    },
+    {
+      "id": "1605.06083-24",
+      "ref": "spot patterns by just looking at a collection of images tag all descriptions with part-of-speech information I applied Louvain clustering",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.29
+    },
+    {
+      "id": "1605.06083-25",
+      "ref": "Ethnic bias",
+      "gen": "The abstract explicitly states that the paper \"provides a list of biases and unwarranted inferences that can be found in the Flickr30K dataset.\" While the specific list of biases is not detailed in the provided text, the title and abstract confirm that such biases are a central topic of the paper. Therefore, the answer is not answerable based solely on the provided text.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 13.28
+    },
+    {
+      "id": "1804.05918-26",
+      "ref": "explicit discourse relations",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.38
+    },
+    {
+      "id": "1809.04267-27",
+      "ref": "The question generation model provides each candidate answer with a score by measuring semantic relevance between the question and the generated question based on the semantics of the candidate answer.",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.38
+    },
+    {
+      "id": "1612.06685-28",
+      "ref": "occupation industry profile information language use gender",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.08
+    },
+    {
+      "id": "1612.06685-29",
+      "ref": "using the Meaning Extraction Method",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.15
+    },
+    {
+      "id": "1912.04961-30",
+      "ref": "QA PGNet Multi-decoder QA PGNet with lookup table embedding",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.15
+    },
+    {
+      "id": "1910.10781-31",
+      "ref": "CSAT dataset 20 newsgroups Fisher Phase 1 corpus",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.15
+    },
+    {
+      "id": "1910.10781-32",
+      "ref": "Transformer over BERT (ToBERT)",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.11
+    },
+    {
+      "id": "1603.09631-33",
+      "ref": "CrowdFlower",
+      "gen": "The data was collected from natural dialogs.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 2.3
+    },
+    {
+      "id": "1603.09631-34",
+      "ref": "4.49 turns",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.1
+    },
+    {
+      "id": "1911.06964-35",
+      "ref": "by training an autocomplete system on 500K randomly sampled sentences from Yelp reviews",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.85
+    },
+    {
+      "id": "1911.06964-36",
+      "ref": "completion times and accuracies",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.1
+    },
+    {
+      "id": "1911.06964-37",
+      "ref": "Unif and Stopword",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.37
+    },
+    {
+      "id": "2001.02284-38",
+      "ref": "It defined a sequence labeling task to extract custom entities from user input and label the next action (out of 13  custom actions defined).",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.37
+    },
+    {
+      "id": "2002.01664-39",
+      "ref": "Through the All India Radio new channel where actors read news.",
+      "gen": "The abstract does not explicitly state the specific method or source used to gather the audio data (e.g., a specific dataset name or acquisition technique). However, it mentions that the method was conducted on \"635Hrs of audio data for 7 Indian languages.\" While this implies a large volume of data, it does not specify the source (e.g., a specific dataset like the HRI",
+      "rouge_l": 0.0263,
+      "token_f1": 0.0263,
+      "secs": 9.26
+    },
+    {
+      "id": "2002.01664-40",
+      "ref": "extension of the NetVLAD adds Ghost clusters along with the NetVLAD clusters",
+      "gen": "The GhostVLAD approach is a pooling strategy for language identification that uses ghost-vlad pooling to generate an utterance level feature vector for any variable length input audio by aggregating local frame level features across time.",
+      "rouge_l": 0.0833,
+      "token_f1": 0.0833,
+      "secs": 7.06
+    },
+    {
+      "id": "2002.01664-41",
+      "ref": "Hindi, English, Kannada, Telugu, Assamese, Bengali and Malayalam",
+      "gen": "The 7 Indian languages do they experiment with are Hindi, Marathi, Telugu, Kannada, Tamil, Malayalam, and Odia.",
+      "rouge_l": 0.24,
+      "token_f1": 0.4,
+      "secs": 5.13
+    },
+    {
+      "id": "1808.09111-42",
+      "ref": "Wall Street Journal (WSJ) portion of the Penn Treebank",
+      "gen": "Penn Treebank",
+      "rouge_l": 0.3636,
+      "token_f1": 0.3636,
+      "secs": 0.98
+    },
+    {
+      "id": "1808.09111-43",
+      "ref": "The neural projector must be invertible.",
+      "gen": "The abstract states that \"the invertibility condition allows for efficient exact inference and marginal likelihood computation in our model so long as the prior is well-behaved.\" It does not explicitly define what this condition entails (e.g., whether it requires the prior to be a Gaussian, a Markov chain, or a specific distribution), but it confirms that the condition is necessary for the model to be invertible",
+      "rouge_l": 0.0811,
+      "token_f1": 0.0811,
+      "secs": 7.56
+    },
+    {
+      "id": "1906.08593-44",
+      "ref": "GRU-based encoder, interaction block, and classifier consisting of stacked fully-connected layers.",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.92
+    },
+    {
+      "id": "1906.08593-45",
+      "ref": "Task 1: Quora Duplicate Question Pair Detection Task 2: Ranking questions",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.83
+    },
+    {
+      "id": "1809.00540-46",
+      "ref": "rupnik2016news",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 0.83
+    },
+    {
+      "id": "1809.00540-47",
+      "ref": "F1, precision, recall, accuracy",
+      "gen": "not answerable",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.11
+    },
+    {
+      "id": "2004.03354-48",
+      "ref": "BC5CDR-disease, NCBI-disease, BC5CDR-chem, BC4CHEMD, BC2GM, JNLPBA, LINNAEUS, Species-800",
+      "gen": "The eight biomedical Named Entity Recognition (NER) tasks did not explicitly list their names in the provided abstract. The text mentions \"eight biomedical Named Entity Recognition (NER) tasks\" but does not name them.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 4.36
+    },
+    {
+      "id": "2004.03354-49",
+      "ref": "PubMed+PMC",
+      "gen": "The abstract states that the proposed method \"train Word2Vec on in-domain text,\" but it does not specify the exact content or examples of the in-domain text used for training. Therefore, the answer is not answerable.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 4.67
+    }
+  ]
+}

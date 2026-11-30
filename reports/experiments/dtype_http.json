@@ -1,0 +1,101 @@
+{
+ "bf16_triton": {
+  "label": "bf16_triton",
+  "gdn_impl_reported": "triton",
+  "rows": [
+   {
+    "concurrency": 1,
+    "tok_s_runs": [
+     33.48,
+     34.73,
+     34.8
+    ],
+    "aggregate_tok_s_median": 34.73
+   },
+   {
+    "concurrency": 4,
+    "tok_s_runs": [
+     126.18,
+     123.42,
+     124.38
+    ],
+    "aggregate_tok_s_median": 124.38
+   },
+   {
+    "concurrency": 8,
+    "tok_s_runs": [
+     237.12,
+     242.57,
+     243.08
+    ],
+    "aggregate_tok_s_median": 242.57
+   }
+  ]
+ },
+ "fp32_eager": {
+  "label": "fp32_eager",
+  "gdn_impl_reported": "eager",
+  "rows": [
+   {
+    "concurrency": 1,
+    "tok_s_runs": [
+     32.81,
+     33.3,
+     33.13
+    ],
+    "aggregate_tok_s_median": 33.13
+   },
+   {
+    "concurrency": 4,
+    "tok_s_runs": [
+     122.65,
+     120.92,
+     120.54
+    ],
+    "aggregate_tok_s_median": 120.92
+   },
+   {
+    "concurrency": 8,
+    "tok_s_runs": [
+     226.04,
+     214.69,
+     228.49
+    ],
+    "aggregate_tok_s_median": 226.04
+   }
+  ]
+ },
+ "fp32_triton": {
+  "label": "fp32_triton",
+  "gdn_impl_reported": "triton",
+  "rows": [
+   {
+    "concurrency": 1,
+    "tok_s_runs": [
+     37.13,
+     37.73,
+     37.36
+    ],
+    "aggregate_tok_s_median": 37.36
+   },
+   {
+    "concurrency": 4,
+    "tok_s_runs": [
+     139.34,
+     139.55,
+     139.56
+    ],
+    "aggregate_tok_s_median": 139.55
+   },
+   {
+    "concurrency": 8,
+    "tok_s_runs": [
+     243.83,
+     245.29,
+     245.01
+    ],
+    "aggregate_tok_s_median": 245.01
+   }
+  ]
+ }
+}

@@ -1,0 +1,2420 @@
+{
+  "aggregate": {
+    "model": "models/Qwen3.5-0.8B",
+    "tag": "base",
+    "n": 200,
+    "scores": {
+      "BLEU-4": 0.1277,
+      "ROUGE-L": 0.4066,
+      "CIDEr": 0.409
+    },
+    "elapsed_sec": 1153.4,
+    "scores_clean": {
+      "BLEU-4": 0.1277,
+      "ROUGE-L": 0.4066,
+      "CIDEr": 0.409
+    }
+  },
+  "rows": [
+    {
+      "image_id": 577563,
+      "gen": "<think>\n\n</think>\n\n Airtransat plane is flying low with landing gear down against a blue sky.",
+      "refs": [
+        "A plane set against a gray blue sky",
+        "Plane that is in the sky inflight taking off.",
+        "A large air transat jet approaching for a landing",
+        "A passenger jet in flight with landing gear and flaps down.",
+        "The airplane is flying at an appropriate altitude."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Airtransat plane is flying low with landing gear down against a blue sky."
+    },
+    {
+      "image_id": 522143,
+      "gen": "<think>\n\n</think>\n\n Two elephants walk on a sandy ground near a body of water.",
+      "refs": [
+        "Two elephants at a zoo eating some vegetation.",
+        "two elephants trying to eat some sparsely there leaves",
+        "Two elephants stand on a dirt area eating leaves and twigs.",
+        "Two elephants eating leaves in front of a pool.",
+        "Two elephants eating trees inside of their habitat."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two elephants walk on a sandy ground near a body of water."
+    },
+    {
+      "image_id": 356190,
+      "gen": "<think>\n\n</think>\n\n A small bathroom with a toilet and a sink, featuring a tiled floor and walls.",
+      "refs": [
+        "A bathroom has an orange pitcher by a faucet.",
+        "A shower stall has been stripped of its former usage.",
+        "The small tiled room has two jars on the floor.",
+        "View of a handicapped bathroom urinal on the floor.",
+        "A floor toilet in a stall surrounded by tiled walls."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A small bathroom with a toilet and a sink, featuring a tiled floor and walls."
+    },
+    {
+      "image_id": 103932,
+      "gen": "<think>\n\n</think>\n\n A woman in a purple shirt and brown pants is playing a video game while a man in a blue shirt stands nearby in",
+      "refs": [
+        "A woman standing next to a man holding a Nintendo Wii controller.",
+        "an old couple playing with wi remotes in a living room",
+        "Two older adults are playing a WII video game.",
+        "Two older people are playing a Wii video game.",
+        "middle age woman and man standing throwing cards."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A woman in a purple shirt and brown pants is playing a video game while a man in a blue shirt stands nearby in"
+    },
+    {
+      "image_id": 495988,
+      "gen": "<think>\n\n</think>\n\n A man in a pixelated tie and beanie stands against a plain wall.",
+      "refs": [
+        "A man wearing a blue paper neck tie with tattoos on his arms.",
+        "A man in a tie and a hat is standing by a wall.",
+        "Man looking down wearing hat and pixel tie.",
+        "A young man poses for the camera wearing a digitized tie.",
+        "A man standing against a white wall with a fake blue tie."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A man in a pixelated tie and beanie stands against a plain wall."
+    },
+    {
+      "image_id": 87509,
+      "gen": "<think>\n\n</think>\n\n A man in a sailor's uniform sits on a vintage motorcycle, posing with a confident expression.",
+      "refs": [
+        "A black and white shot a sailor on his bike.",
+        "A man sitting on the back of a motorcycle.",
+        "An old photo of a sailor on a motorcycle",
+        "A man in a sailor's suit sitting on a motorcycle.",
+        "A man sitting on an old timy bike."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A man in a sailor's uniform sits on a vintage motorcycle, posing with a confident expression."
+    },
+    {
+      "image_id": 323093,
+      "gen": "<think>\n\n</think>\n\n Three birds fly in silhouette against a twilight sky.",
+      "refs": [
+        "A multiple exposure of a bird flying over the treetops.",
+        "some birds are flying near a couple of trees",
+        "Several birds flying in the air near trees.",
+        "Birds are flying in the air amongst the tree tops.",
+        "Birds are in silhouette flying against a pale blue sky."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Three birds fly in silhouette against a twilight sky."
+    },
+    {
+      "image_id": 409227,
+      "gen": "<think>\n\n</think>\n\n Two zebras graze on hay in an enclosure.",
+      "refs": [
+        "Three zebra are eating hay in an enclosed area.",
+        "Several zebra standing together with their heads down, inside an enclosed and gated area.",
+        "These three zebras graze quietly at the zoo",
+        "Three zebras eating from a bale in an outdoor pen",
+        "A couple of zebras that are eating some hay."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two zebras graze on hay in an enclosure."
+    },
+    {
+      "image_id": 53232,
+      "gen": "<think>\n\n</think>\n\n Two beds with brown and white linens are arranged in a hotel room with a window and lamp.",
+      "refs": [
+        "Two beds sitting side by side in a bedroom with wooden head boards.",
+        "The two full sized beds have been made neatly.",
+        "The pair of queen sized beds on the hardwood floors sit adjacent.",
+        "THERE ARE TWO BEDS IN THE ROOM WITH A NICE LINEN SET",
+        "a hotel room with two big beds sitting close to each other"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two beds with brown and white linens are arranged in a hotel room with a window and lamp."
+    },
+    {
+      "image_id": 204979,
+      "gen": "<think>\n\n</think>\n\n A laptop sits on a wooden table while a complex optical device is mounted on a separate wooden platform, both set against a",
+      "refs": [
+        "A laptop on a wooden chair of some sort.",
+        "an outdoors table with a laptop on it",
+        "A open laptop computer sitting on top of a wooden table.",
+        "Someone has set up a make-shift photography workshop in the field.",
+        "A computer and camera set up on chairs and a wooden mount to take pictures of the sky"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A laptop sits on a wooden table while a complex optical device is mounted on a separate wooden platform, both set against a"
+    },
+    {
+      "image_id": 152632,
+      "gen": "<think>\n\n</think>\n\n A display case filled with various sandwiches and pastries.",
+      "refs": [
+        "A large display case filled with different types of sandwiches.",
+        "Three shelf deli display case with bottle beverages on top.",
+        "Variety of different deli products sitting in a glass case next to each other.",
+        "A bakery display case filled with assorted foods.",
+        "many sandwiches on top of a shelf with pop and pies above it"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A display case filled with various sandwiches and pastries."
+    },
+    {
+      "image_id": 450952,
+      "gen": "<think>\n\n</think>\n\n golden retriever dog sleeping on carpet with stuffed toy in mouth.",
+      "refs": [
+        "A brown dog laying on a floor with a stuffed animal.",
+        "A golden furred dog chewing on a stuffed animal.",
+        "a close up of a dog laying on the ground",
+        "A light colored dog chewing up a child's toy on the carpet.",
+        "A golden retriever dog chewing on a toy."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n golden retriever dog sleeping on carpet with stuffed toy in mouth."
+    },
+    {
+      "image_id": 36841,
+      "gen": "<think>\n\n</think>\n\n A bedroom with a desk, chair, and window.",
+      "refs": [
+        "A desk sits in the corner of a small room.",
+        "a bed room with a bed a desk and a laptop",
+        "A picture of a dorm room with a bed.",
+        "A girl's dorm room with posters, desk, chair and shelves.",
+        "bedroom with computer workstation and view of bridge"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A bedroom with a desk, chair, and window."
+    },
+    {
+      "image_id": 572608,
+      "gen": "<think>\n\n</think>\n\n woman in black shorts and sandals crouching on the floor next to two white toilets in a tiled bathroom.",
+      "refs": [
+        "A woman kneeling down next to a toilet in a bathroom.",
+        "a lady that is sitting in a bathroom with some toilets",
+        "A woman crouching down in a bathroom that has two toilets next to one another and nothing separating them.",
+        "a couple of toilets are next to a woman",
+        "A woman posing in a bathroom with two toilets."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n woman in black shorts and sandals crouching on the floor next to two white toilets in a tiled bathroom."
+    },
+    {
+      "image_id": 47451,
+      "gen": "<think>\n\n</think>\n\n A blue parking sign instructs drivers to park in a back-in angle, with two blue parking meters below it.",
+      "refs": [
+        "Two blue parking meters sitting on a sidewalk.",
+        "A blue parking sign stands between two parking meters.",
+        "Two parking meters next to a sign on the side of the road.",
+        "Blue parking meters with back-in angle parking instructions",
+        "Back-in angle parking is much harder than parking front first."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A blue parking sign instructs drivers to park in a back-in angle, with two blue parking meters below it."
+    },
+    {
+      "image_id": 137890,
+      "gen": "<think>\n\n</think>\n\n A gray and white cat lies on its back on a colorful bedspread, with a remote control resting beside it.",
+      "refs": [
+        "a cat that is laying down on a bed",
+        "A cat that is laying on a bed.",
+        "A cat relaxes with it's paw next to a television remote.",
+        "A cat is lying on the bed by the remote",
+        "A gray and white cat laying on top of a bed."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A gray and white cat lies on its back on a colorful bedspread, with a remote control resting beside it."
+    },
+    {
+      "image_id": 269228,
+      "gen": "<think>\n\n</think>\n\n A dog and a person are playing in the water near a beach.",
+      "refs": [
+        "A dog on a surfboard by the beach",
+        "A dog stands on top of a board on the water.",
+        "A dog standind on a floater while the owner guides them through the water.",
+        "A dog on a surfboard in a tropical locale.",
+        "A dog riding a surfboard in a blue lagoon near a sandy beach."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A dog and a person are playing in the water near a beach."
+    },
+    {
+      "image_id": 392631,
+      "gen": "<think>\n\n</think>\n\n banana bunch hanging from a plant.",
+      "refs": [
+        "A bushel of bananas hanging from a tree in a forest.",
+        "close up of a group of bananas growing on a vine",
+        "A small bunch of unripe bananas still attached to the tree.",
+        "Bunches of bananas are growing on a tree.",
+        "a close up of a plant of bananas"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n banana bunch hanging from a plant."
+    },
+    {
+      "image_id": 344720,
+      "gen": "<think>\n\n</think>\n\n A street scene in a city with a red Coca-Cola truck, a tan car, and a green car, surrounded by",
+      "refs": [
+        "A few cars are sitting at a top light on a busy street.",
+        "Cars and trucks in a busy city with tall buildings in the background.",
+        "Several cars at an intersection on a city street.",
+        "There are many cars on the road by the tall buildings.",
+        "a number of cars on a city street near buildings"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A street scene in a city with a red Coca-Cola truck, a tan car, and a green car, surrounded by"
+    },
+    {
+      "image_id": 102706,
+      "gen": "<think>\n\n</think>\n\n tennis player in yellow shirt hits ball with racket on green court.",
+      "refs": [
+        "A tennis player wears black shorts and a yellow shirt and holds his racket near a tennis ball.",
+        "A tennis player is gripping his racquet with both hands to hit the ball.",
+        "A man standing on a tennis court holding a racquet.",
+        "A MAN IS HITTING A TENNIS BALL ON THE TENNIS COURT",
+        "A man swinging a tennis racket at a ball."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n tennis player in yellow shirt hits ball with racket on green court."
+    },
+    {
+      "image_id": 80011,
+      "gen": "<think>\n\n</think>\n\n A stainless steel kitchen with a chef in the background and a large metal table in the foreground.",
+      "refs": [
+        "A kitchen filled with metallic appliances and counters.",
+        "There are no people in the large, industrial kitchen.",
+        "A kitchen worker is standing in a commercial kitchen.",
+        "A shot of a kitchen with a chef standing in the background.",
+        "A large industrial kitchen with a number of silver colored appliances"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A stainless steel kitchen with a chef in the background and a large metal table in the foreground."
+    },
+    {
+      "image_id": 26784,
+      "gen": "<think>\n\n</think>\n\n A person with a backpack rides a wheelchair down a sidewalk.",
+      "refs": [
+        "A man standing next to another man in a wheel chair.",
+        "There are people looking at a booth and a woman and man in a wheelchair on the sidewalk.",
+        "A man in a wheelchair has another man on a skateboard right behind him on a street.",
+        "A person in an electric wheelchair pulling another person on a skateboard",
+        "A man is in a wheelchair pulling someone on a skateboard."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A person with a backpack rides a wheelchair down a sidewalk."
+    },
+    {
+      "image_id": 48789,
+      "gen": "<think>\n\n</think>\n\n catcher and batter in baseball game",
+      "refs": [
+        "A baseball player swinging his bat on the baseball field.",
+        "A man playing baseball is swinging the bat.",
+        "the batter is ready to hit the ball and the catcher is ready to catch it",
+        "A baseball player swinging a bat at a ball.",
+        "A baseball player hitting a ball in a game."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n catcher and batter in baseball game"
+    },
+    {
+      "image_id": 279418,
+      "gen": "<think>\n\n</think>\n\n A woman stands on a beach with a kite, arms raised, as waves crash against the shore.",
+      "refs": [
+        "A woman with arms in the air on the beach",
+        "A woman in a blue shirt holding a kite on a beach.",
+        "A woman is holding a kite on the beach shore.",
+        "A woman holding a kite string in front of the jetty.",
+        "A woman on the beach area with a kite in front of her and people on the rock jetty behind her in the far distance."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A woman stands on a beach with a kite, arms raised, as waves crash against the shore."
+    },
+    {
+      "image_id": 517521,
+      "gen": "<think>\n\n</think>\n\n A living room with blue walls, a sofa, a coffee table, and a dog lying on the floor.",
+      "refs": [
+        "A black dog sits in the corner of a blue room.",
+        "A large black dog lies waiting beside a doorway.",
+        "A small living room with a large black dog laying on the floor.",
+        "A room with blue walls and hardwood flooring.",
+        "A living room with a sofa, coffee table, bookcase, recliner and a dog in it."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A living room with blue walls, a sofa, a coffee table, and a dog lying on the floor."
+    },
+    {
+      "image_id": 196974,
+      "gen": "<think>\n\n</think>\n\n A close-up of a crumble dessert with almond toppings, served on a plate with a spoon, surrounded by fresh apples",
+      "refs": [
+        "A table topped with plates of food and covered in fruit.",
+        "A plate full of dessert with almonds in the background.",
+        "Dessert items on plates with other foods displayed nearby.",
+        "A blueberry crumb cake on a plate laying next to some almonds.",
+        "A piece of melted cheesecake with graham crackers."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A close-up of a crumble dessert with almond toppings, served on a plate with a spoon, surrounded by fresh apples"
+    },
+    {
+      "image_id": 282812,
+      "gen": "<think>\n\n</think>\n\n big ben and parliament building are in the foreground of the image.",
+      "refs": [
+        "A scenic view of water and Big Ben in London, England.",
+        "a large building that has a clock tower next to it",
+        "A view from the water of a castle with a clock.",
+        "A clock that is on the side of a building.",
+        "a castle type building sitting right next to the river"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n big ben and parliament building are in the foreground of the image."
+    },
+    {
+      "image_id": 523795,
+      "gen": "<think>\n\n</think>\n\n two giraffes standing in a grassy field with a tree in the background.",
+      "refs": [
+        "Two giraffes on a grassy field during the day.",
+        "two giraffes standing in an open field in the wild",
+        "Two giraffe standing next to each other on a field.",
+        "A couple of giraffe walking away from a tree covered with fencing.",
+        "Two giraffes stand in the grass near a tall tree."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n two giraffes standing in a grassy field with a tree in the background."
+    },
+    {
+      "image_id": 327059,
+      "gen": "<think>\n\n</think>\n\n red truck parked on dock with two white boats on trailers nearby.",
+      "refs": [
+        "A lot near the water with some small boats parked in it.",
+        "A red truck is parked near a dock and next to a trailer with two small white boats on it.",
+        "Boats and a truck sit parked near a body of water.",
+        "Two kayaks are next to a parked truck.",
+        "a red and black truck water boats in the water and out"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n red truck parked on dock with two white boats on trailers nearby."
+    },
+    {
+      "image_id": 292145,
+      "gen": "<think>\n\n</think>\n\n girl skiing in snow with ski poles",
+      "refs": [
+        "A young kid with skis on snow and smiling",
+        "a little girl on skis stand on some snow",
+        "A little girl standing on skis in a snowy area.",
+        "a happy little girl standing on snow skis",
+        "A young girl standing on skis in the snow."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n girl skiing in snow with ski poles"
+    },
+    {
+      "image_id": 479245,
+      "gen": "<think>\n\n</think>\n\n hot dog topped with coleslaw and sauce on a metal table.",
+      "refs": [
+        "A hot dog on a bun covered in slaw.",
+        "a hot dog in a bun with condiments",
+        "a hot dog with salad in it placed on a table",
+        "a close up of a hot dog on a paper plate",
+        "Hot dog on a bun with slaw and chili."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n hot dog topped with coleslaw and sauce on a metal table."
+    },
+    {
+      "image_id": 63571,
+      "gen": "<think>\n\n</think>\n\n A cluttered desk with various electronic devices and tools.",
+      "refs": [
+        "A desk area with speakers, laptop and computer monitor.",
+        "Various electronics are on the desk and on the shelves.",
+        "A long table hosts a computer and other electronic devices.",
+        "This desk is filled with an assortment of office supplies.",
+        "A computer desk topped with a monitor and a mouse."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A cluttered desk with various electronic devices and tools."
+    },
+    {
+      "image_id": 564386,
+      "gen": "<think>\n\n</think>\n\n A green and red train sits on tracks surrounded by trees, with a man walking nearby.",
+      "refs": [
+        "A very colorful old style train engine on the tracks.",
+        "An old locomotive is on a gravelly track.",
+        "A train going down a train track by a person.",
+        "A colorful train engine sits on the tracks.",
+        "An engine of a train sitting on a track near a man."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A green and red train sits on tracks surrounded by trees, with a man walking nearby."
+    },
+    {
+      "image_id": 148839,
+      "gen": "<think>\n\n</think>\n\n A black and white cat looks at a glass of red wine in the snow.",
+      "refs": [
+        "A cat that is sniffing a glass of wine.",
+        "A black and white cat in the snow, sniffing a glass of red wine.",
+        "A cat sniffs a glass of red wine.",
+        "White and black cat smelling a glass of wine.",
+        "A gray and white cat sitting next to a wine glass."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A black and white cat looks at a glass of red wine in the snow."
+    },
+    {
+      "image_id": 334911,
+      "gen": "<think>\n\n</think>\n\n A white goose and a black cat are playing in a grassy field.",
+      "refs": [
+        "a white duck and a black cat in the grass",
+        "A white duck standing behind a black cat.",
+        "A black cat standing on straw and leaves is being viewed from behind by a  goose.",
+        "A goose interacts with a small black cat.",
+        "A white duck standing behind a black cat."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A white goose and a black cat are playing in a grassy field."
+    },
+    {
+      "image_id": 453313,
+      "gen": "<think>\n\n</think>\n\n A rusty metal object lies on a red brick sidewalk, with a city street and buildings in the background.",
+      "refs": [
+        "A street scene focused on a parking meter that has been knocked over.",
+        "A traffic light ripped out of the ground and laying on its side.",
+        "a parking meter knocked down along the street",
+        "A street sign lays turned on its side.",
+        "a parking meter laying on the ground off a street"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A rusty metal object lies on a red brick sidewalk, with a city street and buildings in the background."
+    },
+    {
+      "image_id": 546708,
+      "gen": "<think>\n\n</think>\n\n A red hat sits on the dashboard of a car driving on a highway, with a large Target truck ahead.",
+      "refs": [
+        "The cap is on a dashboard as two trucks show through a windshield.",
+        "A red hat on the dashboard of a driving car",
+        "a hat on top of a car dashboard",
+        "A cap on the dashboard of a car on the street driving behind tractor trailers.",
+        "A dash board with a red hat sitting on top of it."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A red hat sits on the dashboard of a car driving on a highway, with a large Target truck ahead."
+    },
+    {
+      "image_id": 64417,
+      "gen": "<think>\n\n</think>\n\n A child sits on a colorful striped towel under a red tent on a beach.",
+      "refs": [
+        "A young child sits on a blanket under the umbrella.",
+        "s small child sitting on a blanket and a red umbrella",
+        "Altered photograph of a child on a striped blanket under a large sun umbrella at the beach",
+        "A child is sitting in the shade of an umbrella on the beach.",
+        "A child sitting on a beach towel with an umbrella over his head."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A child sits on a colorful striped towel under a red tent on a beach."
+    },
+    {
+      "image_id": 172148,
+      "gen": "<think>\n\n</think>\n\n train on tracks",
+      "refs": [
+        "An express train makes its way across the tracks",
+        "A high speed train on track in a railway station.",
+        "This is a train and several railroad tracks",
+        "a long white passenger train going down a track",
+        "a train pulls into a station behind some tracks"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n train on tracks"
+    },
+    {
+      "image_id": 101243,
+      "gen": "<think>\n\n</think>\n\n A baseball player in a red and white uniform is mid-pitch on a field.",
+      "refs": [
+        "A picture of a person throwing a ball in a baseball game.",
+        "A man with a mitt goes to throw a ball.",
+        "A baseball player is in full extension to unleash the ball.",
+        "Baseball player in uniform about to throw the ball",
+        "A baseball player about to throw the baseball."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A baseball player in a red and white uniform is mid-pitch on a field."
+    },
+    {
+      "image_id": 283548,
+      "gen": "<think>\n\n</think>\n\n A man and a boy are holding a black suitcase together.",
+      "refs": [
+        "A man holding a young boy in a suitcase.",
+        "A man holding a piece of luggage with a kid inside of it.",
+        "A man carrying a suit case with a child inside.",
+        "A man that is holding a suitcase with a child in it.",
+        "A man is holding a suitcase with a boy in it."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A man and a boy are holding a black suitcase together."
+    },
+    {
+      "image_id": 201757,
+      "gen": "<think>\n\n</think>\n\n A vase of red flowers sits on a wooden table, casting a soft shadow of a plant against a frosted wall.",
+      "refs": [
+        "a vase of roses sits alone on a table",
+        "Clear vase full of water with red roses in it.",
+        "Flowers sitting in a glass vase on a desk.",
+        "A shadow reflection of a vase with flowers in it on a wall.",
+        "A vase filled with red flowers with long green stems."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A vase of red flowers sits on a wooden table, casting a soft shadow of a plant against a frosted wall."
+    },
+    {
+      "image_id": 110681,
+      "gen": "<think>\n\n</think>\n\n A yellow and stone-tiled bathtub with a stone wall and window is in a bathroom.",
+      "refs": [
+        "A nice looking rest room with a very big tub.",
+        "A bathtub in the corner of a bathroom",
+        "A triangular shaped bath tub with interesting decor",
+        "A bathroom with a garden style tub that is next to a window and light fixtures above the tub.",
+        "A corner tub with light fixtures on the wall behind it."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A yellow and stone-tiled bathtub with a stone wall and window is in a bathroom."
+    },
+    {
+      "image_id": 385805,
+      "gen": "<think>\n\n</think>\n\n A bus stop with a red light and a bus lane marked on the road.",
+      "refs": [
+        "Stop lights are shown on the edges of lanes.",
+        "A street with two traffic lights and fence next to trees.",
+        "A photo of traffic lights on a busy city street.",
+        "Some stoplights are next to a fenced median.",
+        "Red traffic lights sitting in the middle of a road."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A bus stop with a red light and a bus lane marked on the road."
+    },
+    {
+      "image_id": 319492,
+      "gen": "<think>\n\n</think>\n\n A group of people are sitting on a wooden deck overlooking a city street.",
+      "refs": [
+        "A group of people that are sitting on benches.",
+        "A group of people sitting on top of a balcony.",
+        "A young man reads a book on a wooden bench as others sit on the wooden steps outside an urban building.",
+        "people sitting up on a scaffold like platform",
+        "There are people on the wooden deck over looking the street."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A group of people are sitting on a wooden deck overlooking a city street."
+    },
+    {
+      "image_id": 191417,
+      "gen": "<think>\n\n</think>\n\n A beach scene with people and kites in the sky.",
+      "refs": [
+        "many people on the beach flying kites together",
+        "A beach with many people flying kites in the sky.",
+        "a number of people on a beach with many kites flying",
+        "A lot of people flying kites on the beach side.",
+        "A bunch of people are on the beach and flying kites."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A beach scene with people and kites in the sky."
+    },
+    {
+      "image_id": 571996,
+      "gen": "<think>\n\n</think>\n\n A black steam locomotive stands on a snowy track, its large cylindrical boiler and wheels clearly visible.",
+      "refs": [
+        "A black train engine parked on snowy tracks.",
+        "A train traveling on train tracks next to yellow buildings.",
+        "The front on a black train and another train behind it.",
+        "Old dark painted locomotive near yellow painted boxcar on next track.",
+        "The train has stopped on the railroad tracks."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A black steam locomotive stands on a snowy track, its large cylindrical boiler and wheels clearly visible."
+    },
+    {
+      "image_id": 165969,
+      "gen": "<think>\n\n</think>\n\n A sheep grazes on the grassy bank of a river.",
+      "refs": [
+        "a animal that is on a hill side next to some water",
+        "A sheep on a grassy hill near a body of water",
+        "an animal on a hill with water in the background",
+        "A sheep eating grass on a cliff near the water",
+        "A sheep standing on top of a lush green hillside."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A sheep grazes on the grassy bank of a river."
+    },
+    {
+      "image_id": 360002,
+      "gen": "<think>\n\n</think>\n\n man playing frisbee with dogs in a suburban yard.",
+      "refs": [
+        "Dog's running in a yard chasing after frisbee",
+        "A dog is running to catch a frisbee in a grassy yard.",
+        "Two dogs play with a Frisbee on a suburban lawn with a man",
+        "A man tossing a frisbee to two black dogs.",
+        "There is a man playing frisbee with two dogs."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man playing frisbee with dogs in a suburban yard."
+    },
+    {
+      "image_id": 256230,
+      "gen": "<think>\n\n</think>\n\n A baby in a blue shirt is holding a bowl of food while a cat looks on.",
+      "refs": [
+        "A baby reaches into a bowl with a cat nearby.",
+        "A blurry photo of a child and a cat.",
+        "There is a baby playing with a cat's food",
+        "an image of a cat that has hands in a bowl",
+        "a very pixelated photo of a toddler sitting on the floor with a cat near by"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A baby in a blue shirt is holding a bowl of food while a cat looks on."
+    },
+    {
+      "image_id": 488747,
+      "gen": "<think>\n\n</think>\n\n A cow stands next to a cart in a busy street scene.",
+      "refs": [
+        "A bull grazing with its face in a feed bucket.",
+        "A large animal eating from a barrel attached to a fence.",
+        "an o stands at a feeding hole to eat",
+        "A cow is eating from a basket in a city street.",
+        "An animal is eating some food out of a bucket."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A cow stands next to a cart in a busy street scene."
+    },
+    {
+      "image_id": 544291,
+      "gen": "<think>\n\n</think>\n\n A skier in a red suit stands on a snowy slope, with other skiers and buildings in the background under a bright",
+      "refs": [
+        "A person is skiing on snow covered ground.",
+        "A person on skis during the day time.",
+        "A skier skies on a hill in front of large buildings.",
+        "an Olympic event going on with many skiers",
+        "Person in snow suit skiing on flat slope near lodge."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A skier in a red suit stands on a snowy slope, with other skiers and buildings in the background under a bright"
+    },
+    {
+      "image_id": 306431,
+      "gen": "<think>\n\n</think>\n\n A group of people walk past a green sign indicating \"212 Boring Oregon City\" in a European city.",
+      "refs": [
+        "People walk around a sidewalk with different street signs.",
+        "Roadway signage on bricked roadway at outdoor event.",
+        "People stand near around street signs mounted in cement pole holders.",
+        "People stand behind a sign that reads \"Boring Oregon City\".",
+        "There is unusual wording on this highway sign."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A group of people walk past a green sign indicating \"212 Boring Oregon City\" in a European city."
+    },
+    {
+      "image_id": 239114,
+      "gen": "<think>\n\n</think>\n\n purple tulips in a glass vase on a glass table.",
+      "refs": [
+        "A vase of flowers is sitting on a small table.",
+        "A VASE OF PURPLE TULIPS ON TOP OF A GLASS TABLE",
+        "A floral arrangement that is sitting by a window on a small table.",
+        "A vase of flowers sits in a glass vase",
+        "A glass vase sitting on a table holds a bouquet of purple tulips."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n purple tulips in a glass vase on a glass table."
+    },
+    {
+      "image_id": 541105,
+      "gen": "<think>\n\n</think>\n\n A hand holds a hot dog with ketchup in a bun.",
+      "refs": [
+        "A person holding a hot dog with ketchup on it.",
+        "A woman holding a hot dog on a bun with ketchup.",
+        "there is a woman holding a hot dog with ketchup",
+        "A hot dog in a bun with ketchup in a person's hand.",
+        "A hot dog on a bun in a persons hand."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A hand holds a hot dog with ketchup in a bun."
+    },
+    {
+      "image_id": 359865,
+      "gen": "<think>\n\n</think>\n\n A blue plate with a sandwich and fries, served with a side of coleslaw.",
+      "refs": [
+        "A plate of two sandwiches, cole slaw and fried potatoes.",
+        "a delicious Philly cheese steak and coleslaw",
+        "A sandwich cut in half with french fries and cole slaw.",
+        "there is a large sandwich that is on a blue plate",
+        "a couple of sandwiches on a blue plate"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A blue plate with a sandwich and fries, served with a side of coleslaw."
+    },
+    {
+      "image_id": 209967,
+      "gen": "<think>\n\n</think>\n\n bathroom vanity with mirror, sink, and decorative wall art.",
+      "refs": [
+        "A sink and vanity with overhead lights a decorative piece on the wall and a commode.",
+        "The light is on over the sink in the bathroom.",
+        "A marble tiled counter in a small bathroom",
+        "A bathroom with a Monogrammed symbol above a toilet.",
+        "this bathroom has a sculpture hanging on the wall"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n bathroom vanity with mirror, sink, and decorative wall art."
+    },
+    {
+      "image_id": 159507,
+      "gen": "<think>\n\n</think>\n\n man in blue shirt holding phone to ear while walking down street.",
+      "refs": [
+        "A man talking on an old fashioned phone while standing in the street.",
+        "Man extending his hand while talking on a pay phone.",
+        "an image of a man that is on a payphone",
+        "a man on a pay phone holding his hand out to someone",
+        "A man talks on a payphone in the middle of a city."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man in blue shirt holding phone to ear while walking down street."
+    },
+    {
+      "image_id": 380455,
+      "gen": "<think>\n\n</think>\n\n Two boys sleep on a bed with striped pillows and a green blanket.",
+      "refs": [
+        "two little kids sleeping side by side in a bed",
+        "A couple of kids laying in bed together.",
+        "A couple of boys lying in a bed asleep.",
+        "Young boys sleeping next to each other on bed.",
+        "The two boys are enjoying a nap together."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two boys sleep on a bed with striped pillows and a green blanket."
+    },
+    {
+      "image_id": 190868,
+      "gen": "<think>\n\n</think>\n\n A train with a yellow front and black body travels along a set of tracks surrounded by trees and power lines.",
+      "refs": [
+        "A train runs along a railroad track, with another close behind.",
+        "A gray, orange and yellow train on railroad tracks.",
+        "A long orange train on the train tracks.",
+        "A yellow train is pulling many dark cars with it.",
+        "The front of a freight train on some train tracks."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A train with a yellow front and black body travels along a set of tracks surrounded by trees and power lines."
+    },
+    {
+      "image_id": 106658,
+      "gen": "<think>\n\n</think>\n\n plane flying over mountains",
+      "refs": [
+        "Airplane flying in front of mountains and clouds.",
+        "An airplane is taking off from the airport.",
+        "a large air plane flying in the air",
+        "Large white commercial airliner flying in front of a mountain range.",
+        "A FedEx package transport plane that is taking off from an airport."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n plane flying over mountains"
+    },
+    {
+      "image_id": 356690,
+      "gen": "<think>\n\n</think>\n\n A brown bear sits on the grass near a rock, looking towards the camera.",
+      "refs": [
+        "A brown bear sitting up on the grass next to a rock.",
+        "A brown bear sitting down next to a stone walk way.",
+        "A bear sitting on the ground in the woods.",
+        "A large brown bear sitting in the grass.",
+        "The bear is looking for some salmon to eat."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A brown bear sits on the grass near a rock, looking towards the camera."
+    },
+    {
+      "image_id": 578748,
+      "gen": "<think>\n\n</think>\n\n A pedestrian crossing signal displays a red hand gesture, indicating a stop for pedestrians.",
+      "refs": [
+        "A stop light has an image of a bicycle in it.",
+        "two traffic lights on a pole on a city street",
+        "A downtown metropolitan area, with a view of a streetlight for bicycles.",
+        "A traffic light sitting below very tall buildings.",
+        "A stop light in a very big city"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A pedestrian crossing signal displays a red hand gesture, indicating a stop for pedestrians."
+    },
+    {
+      "image_id": 27769,
+      "gen": "<think>\n\n</think>\n\n A plate of grilled meat and broccoli on a table.",
+      "refs": [
+        "A plate with meat, broccoli and a fork on top of a table",
+        "Delicious looking plate of fresh broccoli and some type of meat",
+        "there is a white plate with broccoli and a piece of meat",
+        "A plate topped with meat and broccoli next to a fork.",
+        "A plate of food with broccoli and meat on it."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A plate of grilled meat and broccoli on a table."
+    },
+    {
+      "image_id": 356888,
+      "gen": "<think>\n\n</think>\n\n A plastic crate and parking meter are placed on a sidewalk.",
+      "refs": [
+        "A shopping cart sitting on it's side on a sidewalk.",
+        "A shopping cart turned on its back next to a parking meter.",
+        "a shopping card is stood on end and bike locked to a parking meter",
+        "A shopping cart on its back on a sidewalk next to a parking meter.",
+        "A shopping cart flipped over beside a parking meeting."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A plastic crate and parking meter are placed on a sidewalk."
+    },
+    {
+      "image_id": 353480,
+      "gen": "<think>\n\n</think>\n\n A seagull floats in the water.",
+      "refs": [
+        "A white and grey bird is floating in a body of water.",
+        "A bird floats in water near some debris.",
+        "A white bird floating on top of a body of water.",
+        "A white and grey bird floating in the water",
+        "A bird that is sitting in some water."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A seagull floats in the water."
+    },
+    {
+      "image_id": 188390,
+      "gen": "<think>\n\n</think>\n\n Two children in red and blue ski outfits with bibs reading 100% are standing on a snowy slope.",
+      "refs": [
+        "Two children practicing for a ski race without poles.",
+        "Two young children skiing across snow covered ground.",
+        "two people riding skis on a snowy slope",
+        "two girls are skiing and they have on numbered vests",
+        "Two children in a skiing competition during winter."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two children in red and blue ski outfits with bibs reading 100% are standing on a snowy slope."
+    },
+    {
+      "image_id": 85411,
+      "gen": "<think>\n\n</think>\n\n A close-up of a remote control with colorful buttons, with a blurred television screen in the background.",
+      "refs": [
+        "A remote control sitting in front of a flat screen TV.",
+        "Upclose view of a remote pointing at a blurry tv",
+        "A rather blurry remote, with the channel and volume buttons are the only pieces very visible.",
+        "An image of four brightly colored electrical parts.",
+        "a close up of a remote control with a blurry background"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A close-up of a remote control with colorful buttons, with a blurred television screen in the background."
+    },
+    {
+      "image_id": 159634,
+      "gen": "<think>\n\n</think>\n\n A white van with yellow and black text is parked on a grassy field, with several kites flying in the blue",
+      "refs": [
+        "a few cars that has kites flying above",
+        "A truck parked under a blue cloudy sky.",
+        "The lemonade truck is parked and ready for customers.",
+        "A food truck that sells soft frozen lemonade that is parked near other cars and kites are flying overhead.",
+        "Kites fill the sky above a lemonade truck."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A white van with yellow and black text is parked on a grassy field, with several kites flying in the blue"
+    },
+    {
+      "image_id": 100439,
+      "gen": "<think>\n\n</think>\n\n A group of people are playing a video game in a living room.",
+      "refs": [
+        "Men playing a bowling video game in an open living room.",
+        "People in a living room painted white playing video games.",
+        "A group of men standing around a room next to a TV.",
+        "Some people in a living room playing a video game.",
+        "A group of people playing a game with remote controllers."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A group of people are playing a video game in a living room."
+    },
+    {
+      "image_id": 564599,
+      "gen": "<think>\n\n</think>\n\n A person with a pink umbrella walks through a misty, rain-slicked environment.",
+      "refs": [
+        "A gloomy and cloudy shot of someone holding a pink umbrella.",
+        "a person standing with a pink umbrella in the street",
+        "A mysterious image shows a person with a pink umbrella.",
+        "A person standing in the rain with an umbrella.",
+        "A person with a purple umbrella standing in the rain."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A person with a pink umbrella walks through a misty, rain-slicked environment."
+    },
+    {
+      "image_id": 101575,
+      "gen": "<think>\n\n</think>\n\n A group of people in black and red jackets pose on a grassy field with a frisbee.",
+      "refs": [
+        "a bunch of men in black jackets taking a photograph",
+        "A large group of people standing in a field.",
+        "a team with uniform posing for a photo on the field",
+        "a number of people in a field posing for a photo",
+        "a big group of people that are standing posing for a picture"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A group of people in black and red jackets pose on a grassy field with a frisbee."
+    },
+    {
+      "image_id": 190157,
+      "gen": "<think>\n\n</think>\n\n british airways plane flying in the sky",
+      "refs": [
+        "A large British Airways passenger jet flying through the sky with it's landing gear down.",
+        "A modern jet airliner taking to the skies",
+        "A British airways plane in mid take off.",
+        "A large commercial airplane about to take off",
+        "A blue and white jet airliner in flight."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n british airways plane flying in the sky"
+    },
+    {
+      "image_id": 416909,
+      "gen": "<think>\n\n</think>\n\n A bathroom with a white sink, wooden blinds, and a red rug.",
+      "refs": [
+        "An un occupied bathroom with a shower toilette and sink.",
+        "A clean bathroom with sink, toilet and shower.",
+        "A small bathroom showing the sink and toilet area.",
+        "A door leading to a bathroom with a sink visible.",
+        "A door opening to a bathroom with orange shades and matching rug."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A bathroom with a white sink, wooden blinds, and a red rug."
+    },
+    {
+      "image_id": 580052,
+      "gen": "<think>\n\n</think>\n\n Two boys are sitting on a couch, holding white controllers and looking at the camera.",
+      "refs": [
+        "Two young boys sitting on a couch in a living room.",
+        "Two children sit on a couch and play Wii.",
+        "Two young children are playing a video game.",
+        "Two young children sitting on a couch holding something white in their hands.",
+        "two little kids sitting on a couch holding onto wii motes"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two boys are sitting on a couch, holding white controllers and looking at the camera."
+    },
+    {
+      "image_id": 195420,
+      "gen": "<think>\n\n</think>\n\n person riding horse on beach",
+      "refs": [
+        "A person riding a brown horse along a beach next to the ocean.",
+        "a person on a horse walks along a beach",
+        "a person riding a horse on a beach near water",
+        "A man wearing a cowboy hat rides a brown horse by an ocean on the beach.",
+        "A man riding a horse down a beach with a cowboy hat on."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n person riding horse on beach"
+    },
+    {
+      "image_id": 241818,
+      "gen": "<think>\n\n</think>\n\n A close-up view of a garden bed featuring large, green leafy plants, with a prominent broccoli head nestled among the",
+      "refs": [
+        "a garden with some broccoli and its leaves",
+        "a line of vegetables in a garden",
+        "green plants growing in a garden on the ground",
+        "a big blue flower that is laying on the ground",
+        "A row of plants in a garden in the sun"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A close-up view of a garden bed featuring large, green leafy plants, with a prominent broccoli head nestled among the"
+    },
+    {
+      "image_id": 117403,
+      "gen": "<think>\n\n</think>\n\n A snowboarder stands beside a white off-road vehicle in a snowy mountain landscape.",
+      "refs": [
+        "a man standing next to a car with a snow board",
+        "A person standing on a mountain holding a snowboard.",
+        "A man holding a snowboard with a mountain in the background",
+        "A guy is standing near some mountains covered in snow, holding his snowboard.",
+        "a person that is standing up holding a snowboard"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A snowboarder stands beside a white off-road vehicle in a snowy mountain landscape."
+    },
+    {
+      "image_id": 429236,
+      "gen": "<think>\n\n</think>\n\n A small dog wearing a green sweater stands on a pink skateboard with red wheels, while a person in ripped jeans and green",
+      "refs": [
+        "A small brown dog riding a skateboard with their owner.",
+        "A cute little dog is on a skateboard.",
+        "A little brown dog wearing a green sweater on a skateboard.",
+        "A brown dog in green sweater riding on a skateboard.",
+        "A tiny dog wearing a sweater riding on a skateboard with someone."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A small dog wearing a green sweater stands on a pink skateboard with red wheels, while a person in ripped jeans and green"
+    },
+    {
+      "image_id": 529322,
+      "gen": "<think>\n\n</think>\n\n man in suit smiling",
+      "refs": [
+        "A man with glass, a suit and tie on smiling for a photo.",
+        "A business man in a suit with a creepy smile.",
+        "An older man in a suit is smiling",
+        "A smiling man wearing glasses a dark suit, white shirt and tartan tie.",
+        "A smiling man in a suit and tie"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man in suit smiling"
+    },
+    {
+      "image_id": 518071,
+      "gen": "<think>\n\n</think>\n\n A black phone with a red cover is placed on a white cloth.",
+      "refs": [
+        "A smart phone sitting on top of a blanket next to a red case.",
+        "A cell phone has been placed next to a battery on a blanket.",
+        "A cell phone laying face down with the battery taken out of it",
+        "A cellphone and a battery sitting on a towel.",
+        "A cell phone next to a small red device."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A black phone with a red cover is placed on a white cloth."
+    },
+    {
+      "image_id": 323303,
+      "gen": "<think>\n\n</think>\n\n A train car filled with colorful candies is on a wooden table, with a woman and a child in the background.",
+      "refs": [
+        "A man laying in bed with a small boy.",
+        "A cookie and a candy train is on a table.",
+        "a mother and her kid playing on a wooden table",
+        "Colored train on red tracks displayed on tabletop.",
+        "a boy is looking at a train made of candy"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A train car filled with colorful candies is on a wooden table, with a woman and a child in the background."
+    },
+    {
+      "image_id": 281764,
+      "gen": "<think>\n\n</think>\n\n A dog looks at a glass of wine on a wooden table.",
+      "refs": [
+        "A doberman dog looking at the camera next to a wooden table with a glass of red wine.",
+        "A dog with a concerned look by a table with a wine glass.",
+        "A dog sitting at a wooden table looking adorable.",
+        "A dog outside by someone drinking a glass of wine",
+        "Holding a glass of red wine while sitting next to the outside table with the black and brown dog"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A dog looks at a glass of wine on a wooden table."
+    },
+    {
+      "image_id": 118169,
+      "gen": "<think>\n\n</think>\n\n Two women in green shirts are playing with white controllers in a room.",
+      "refs": [
+        "A pair of women playing a game with remote controllers.",
+        "A couple of women standing next to each other holding game controllers.",
+        "Two women try out some kind of a corded device.",
+        "Two women and holding wii remotes and playing the wii inside.",
+        "Two women playing on a Wii in a room"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two women in green shirts are playing with white controllers in a room."
+    },
+    {
+      "image_id": 359132,
+      "gen": "<think>\n\n</think>\n\n A large clock is being carried on a flatbed trailer.",
+      "refs": [
+        "A very large clock sits on a trolley outside of a two garage home.",
+        "The large face of a clock on a trailer parked in a residential driveway",
+        "A large clock face is strapped onto a parked trailer.",
+        "A large clock is on a trailer bed in a driveway.",
+        "A large black and gold clock face on a truck"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A large clock is being carried on a flatbed trailer."
+    },
+    {
+      "image_id": 71229,
+      "gen": "<think>\n\n</think>\n\n A girl in a green dress brushes her hair with a brush in front of a mirror.",
+      "refs": [
+        "A woman brushing her hair in front of a mirror.",
+        "A young girl in a dress sitting in front of a mirror and combing her hair.",
+        "A woman brushing her hair with a brush and seated in front of a mirror",
+        "A girl in a dress brushing her hair in a mirror.",
+        "a young female sitting at a desk and brushing her hair"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A girl in a green dress brushes her hair with a brush in front of a mirror."
+    },
+    {
+      "image_id": 73966,
+      "gen": "<think>\n\n</think>\n\n person in pink snowboarder on wooden boardwalk in snowy mountain resort.",
+      "refs": [
+        "A person in a pick coat stands on a snowboard.",
+        "Snow covered mountains with cloudy sky.People skating in snow.",
+        "a person riding a snow board on a snowy slope",
+        "A woman standing in snow, holding onto a fence.",
+        "The snowboarder is waiting for his turn on the slopes."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n person in pink snowboarder on wooden boardwalk in snowy mountain resort."
+    },
+    {
+      "image_id": 209040,
+      "gen": "<think>\n\n</think>\n\n bathroom counter with sink, mirror, and toiletries.",
+      "refs": [
+        "A bathroom sink with mirror placed above it.",
+        "A nice bathroom has a clean counter with makeup toothbrushes.",
+        "A bathroom scene looking at the sink and mirror.",
+        "A white background with white counter top and white walls.",
+        "a bathroom with a sink and a mirror"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n bathroom counter with sink, mirror, and toiletries."
+    },
+    {
+      "image_id": 38899,
+      "gen": "<think>\n\n</think>\n\n man in green shirt and blue bandana is playing frisbee on a grassy field.",
+      "refs": [
+        "Man wearing a bandanna trying to catch a frisbee",
+        "a man gets ready to catch a frisbe",
+        "A man in position to catch a flying disc",
+        "A man twists his body and holds his arms towards the ground while a woman leans down behind him in a field.",
+        "A man is turned waiting to catch a ball."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man in green shirt and blue bandana is playing frisbee on a grassy field."
+    },
+    {
+      "image_id": 351382,
+      "gen": "<think>\n\n</think>\n\n A fire truck sprays water on a large airplane on an airport tarmac.",
+      "refs": [
+        "A firetruck spraying out water at a small airplane",
+        "Some fire engines spraying water over a black plane.",
+        "Fire trucks spray water on a small plane on a busy airport runway.",
+        "a large plane is out in the dirt",
+        "An old prop plane going under some water."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A fire truck sprays water on a large airplane on an airport tarmac."
+    },
+    {
+      "image_id": 1298,
+      "gen": "<think>\n\n</think>\n\n man eating lunch outdoors",
+      "refs": [
+        "a man is sitting on the grass eating some food and a drink",
+        "It's good to take off your shoes and relax in the sun for lunch.",
+        "A man cutting food with a pair of blue scissors.",
+        "A man sitting with his back up against a tree.",
+        "The man is enjoying a snack at the park."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man eating lunch outdoors"
+    },
+    {
+      "image_id": 429591,
+      "gen": "<think>\n\n</think>\n\n A large brick building with a tall clock tower stands under a clear blue sky.",
+      "refs": [
+        "A large brick building with a clock tower.",
+        "A building with a clock tower on it",
+        "A brick building with a tall clock tower.",
+        "This is a picture of a large office building",
+        "work vans parked outside of a school building"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A large brick building with a tall clock tower stands under a clear blue sky."
+    },
+    {
+      "image_id": 84391,
+      "gen": "<think>\n\n</think>\n\n A woman sits at a table with a laptop in front of her, enjoying a meal while looking at a screen.",
+      "refs": [
+        "A woman standing in a cafe next to fresh fruit on plates.",
+        "A woman in a grey sweater eating at a cafe.",
+        "A young woman with a laptop sits at a food counter.",
+        "A woman is shopping in a pastry shop.",
+        "A woman is sitting at a bar in a restaurant."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A woman sits at a table with a laptop in front of her, enjoying a meal while looking at a screen."
+    },
+    {
+      "image_id": 475275,
+      "gen": "<think>\n\n</think>\n\n A zebra grazes in a lush green enclosure surrounded by trees.",
+      "refs": [
+        "A zebra is standing outside and eating grass.",
+        "Some type of zebra grazing in a field in a zoo type environment",
+        "Excepting the lower legs and the hair tufts along the neck, a zebra is basically albino and grazing in an area of minimal ground cover, near a fence, against a backdrop of trees.",
+        "A horse that is standing in the grass.",
+        "An animal that looks like a horse with stripes grazing on some grass."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A zebra grazes in a lush green enclosure surrounded by trees."
+    },
+    {
+      "image_id": 320454,
+      "gen": "<think>\n\n</think>\n\n A little girl sits on a rug watching a laptop while a dog watches her from behind.",
+      "refs": [
+        "A small child on a laptop sitting by a dog.",
+        "Puppy and small child on a floor looking at a laptop computer.",
+        "A little girl and a puppy sitting on the floor watching a laptop.",
+        "A girl sitting on floor with a laptop next to a dog.",
+        "A young child who has a laptop computer in front of her."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A little girl sits on a rug watching a laptop while a dog watches her from behind."
+    },
+    {
+      "image_id": 480656,
+      "gen": "<think>\n\n</think>\n\n A black dog and a teddy bear are lying on a wooden floor.",
+      "refs": [
+        "A dog that is laying down with a stuffed bear.",
+        "The teddy bear was leaning up against the dog.",
+        "The black dog is lying next to a stuffed teddy bear.",
+        "A dog sits with a teddy-bear with the word \"Miles\" above their heads.",
+        "A dog laying on its side on the floor next to a teddy bear."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A black dog and a teddy bear are lying on a wooden floor."
+    },
+    {
+      "image_id": 148773,
+      "gen": "<think>\n\n</think>\n\n A living room with a stone wall, a TV, and various plants.",
+      "refs": [
+        "Couches, a chair, a potted plant, a coffee table and a television in a living room.",
+        "a silver television a black couch a table and some ceiling fans",
+        "A living area with couches, television and fans.",
+        "View of a living room from the upstairs showing hardwood floor, tv area, coffee tables and artwork.",
+        "There are three ceiling fans hanging in this family room."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A living room with a stone wall, a TV, and various plants."
+    },
+    {
+      "image_id": 176477,
+      "gen": "<think>\n\n</think>\n\n tennis player in mid-swing on a court.",
+      "refs": [
+        "A split screen shot of a man playing tennis on court",
+        "A young man wearing a backward cap, blue shorts and white shirt is playing tennis on a tennis court.",
+        "Two shots of a person playing tennis swinging at a ball",
+        "Side by side image of same photo of tennis player aiming for ball.",
+        "A tennis player lunges for a ball to his left."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n tennis player in mid-swing on a court."
+    },
+    {
+      "image_id": 524291,
+      "gen": "<think>\n\n</think>\n\n A black and white dog stands in a grassy field while another dog lies down nearby, with a frisbee held by",
+      "refs": [
+        "The black and white dog stands near a person holding a Frisbee.",
+        "A dog is looking at a blue Frisbee.",
+        "A dog watches a person who is holding a Frisbee.",
+        "A dog looking at a man holding a Frisbee with another dog laying down.",
+        "a couple of dogs that are in a grassy field"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A black and white dog stands in a grassy field while another dog lies down nearby, with a frisbee held by"
+    },
+    {
+      "image_id": 209701,
+      "gen": "<think>\n\n</think>\n\n cake decorated with baseball elements, featuring a name, number, and a bat.",
+      "refs": [
+        "A birthday cake for Jihwan featuring baseball images.",
+        "a cake with frosting in that shape of baseball equipment",
+        "Someone made an Asian boy a nice birthday cake.",
+        "A cake has a baseball decoration on it.",
+        "A cake shaped like a baseball bat and a hat."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n cake decorated with baseball elements, featuring a name, number, and a bat."
+    },
+    {
+      "image_id": 310665,
+      "gen": "<think>\n\n</think>\n\n woman in blue shirt chopping vegetables on kitchen counter.",
+      "refs": [
+        "A woman cutting up vegetables on top of a wooden cutting board.",
+        "A woman is cutting vegetables and placing them in jars.",
+        "A woman cutting vegetables and cooking in a kitchen.",
+        "A middle aged woman putting things in some mason jars.",
+        "a woman at the counter cutting food and making food"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n woman in blue shirt chopping vegetables on kitchen counter."
+    },
+    {
+      "image_id": 176600,
+      "gen": "<think>\n\n</think>\n\n A white dog looks out from a window on a brick building.",
+      "refs": [
+        "two windows in a brick building and the left one has a white horse",
+        "There is a white horse looking out of the window",
+        "A red brick house with two windows.A horse peeping from one window.",
+        "a white horse is looking out of a brick building",
+        "Outside view of white horse in the window"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A white dog looks out from a window on a brick building."
+    },
+    {
+      "image_id": 501247,
+      "gen": "<think>\n\n</think>\n\n A clock tower stands tall in the center of the street at night, with blurred lights from moving vehicles and a person riding",
+      "refs": [
+        "It looks like someone is running in the street.",
+        "A very tall tower with a clock on it at night,",
+        "Many car light streak by the busy road of a city at evening time.",
+        "a person riding a bike on a city street near a clock tower",
+        "a couple of people walk as some traffic passes by"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A clock tower stands tall in the center of the street at night, with blurred lights from moving vehicles and a person riding"
+    },
+    {
+      "image_id": 148129,
+      "gen": "<think>\n\n</think>\n\n A donut machine is making donuts and a person is standing behind it.",
+      "refs": [
+        "Donuts being made in factor and dropping into holding area.",
+        "A machine making donuts, depositing them into a pan.",
+        "The food is shaped in rings and is ready to be eaten.",
+        "a steel bowl with a bunch of doughnuts inside of it",
+        "A bunch of donuts coming off a machine in a donut shop."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A donut machine is making donuts and a person is standing behind it."
+    },
+    {
+      "image_id": 256748,
+      "gen": "<think>\n\n</think>\n\n A skateboarder is riding a curved ramp inside a concrete tunnel.",
+      "refs": [
+        "A skateboarder doing tricks in a concrete tube at a skate park.",
+        "A man skateboards in a skate pipe at a skate park.",
+        "A kid skateboaring in a tunnel like structure while his friend takes photos.",
+        "A skateboarder in a large pipe instead of a ramp.",
+        "a young kid on a skate board rides through a tunnel"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A skateboarder is riding a curved ramp inside a concrete tunnel."
+    },
+    {
+      "image_id": 212787,
+      "gen": "<think>\n\n</think>\n\n man leans over coffee table in living room.",
+      "refs": [
+        "A man bending over a wooden table with clutter on top of it.",
+        "A man leans down to grab something off of a coffee table.",
+        "A person leaning over a small wooden table with stuff.",
+        "Adult man placing item on small table in living room area.",
+        "A man leans over a coffee table in a room."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man leans over coffee table in living room."
+    },
+    {
+      "image_id": 370378,
+      "gen": "<think>\n\n</think>\n\n A miniature house with a fireplace, a rug, a chair, a table, and a staircase.",
+      "refs": [
+        "A dollhouse room has a cat in a chair and two brown and white dogs sitting on a rug and a wooden staircase.",
+        "A doll's house parlor with fireplace, staircase, furniture, and miniature dogs and cat.",
+        "A couple of dogs standing in the middle of a room.",
+        "Some small figurines of cats in a model room.",
+        "A couple dogs playing on a rug in a small living room between a fireplace and the stairs."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A miniature house with a fireplace, a rug, a chair, a table, and a staircase."
+    },
+    {
+      "image_id": 463655,
+      "gen": "<think>\n\n</think>\n\n green boat with two paddles resting inside.",
+      "refs": [
+        "Empty green rowboat floating on lake tied by rope.",
+        "A green boat with paddles sitting empty on the water",
+        "A small green boat with oars on the water.",
+        "Small light green row boat in water such as a lake or pond.",
+        "A green row boat and oars in the water."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n green boat with two paddles resting inside."
+    },
+    {
+      "image_id": 27364,
+      "gen": "<think>\n\n</think>\n\n woman skiing in snow with ski poles and goggles.",
+      "refs": [
+        "A woman in sunglasses is on snow skis.",
+        "The woman is getting ready to ski down the hill.",
+        "a lady that is on top of a snowy hill",
+        "The woman is getting ready to ski down the hill.",
+        "A woman on ski's standing in the snow."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n woman skiing in snow with ski poles and goggles."
+    },
+    {
+      "image_id": 19707,
+      "gen": "<think>\n\n</think>\n\n A skateboarder in a yellow shirt and blue hat performs a trick over a blue ramp at an outdoor skate park.",
+      "refs": [
+        "Guy jumping onto the railing to do a skateboard trick",
+        "a person jumping a skate board in the air",
+        "A skateboarder is sliding down a handrail while people watch.",
+        "MAN IN YELLOW TEE SHIRT ON SKATE BOARD HEADING DOWN RAMP",
+        "A skateboarder performs a trick slide down a rail."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A skateboarder in a yellow shirt and blue hat performs a trick over a blue ramp at an outdoor skate park."
+    },
+    {
+      "image_id": 293393,
+      "gen": "<think>\n\n</think>\n\n blue truck driving on road with license plate wru 051",
+      "refs": [
+        "A blue truck tractor parked on the roadside",
+        "The large semi truck has been painted blue.",
+        "A blue semi truck driving down the street.",
+        "A blue tractor trailer is stopped on a street.",
+        "A large blue truck traveling through an urban area."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n blue truck driving on road with license plate wru 051"
+    },
+    {
+      "image_id": 418989,
+      "gen": "<think>\n\n</think>\n\n giraffe eating leaves",
+      "refs": [
+        "Two giraffes in a grassy field with small trees.",
+        "A giraffe stands in a grassland area and eats a plant.",
+        "A giraffe grazes on green leafs in the brown plains",
+        "Two giraffes in a field, one of which is eating leaves from a tree.",
+        "A couple of giraffes eating leaves from trees."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n giraffe eating leaves"
+    },
+    {
+      "image_id": 401919,
+      "gen": "<think>\n\n</think>\n\n Several elephants are walking in a zoo enclosure.",
+      "refs": [
+        "Elephants move about an enclosure equipped with trees, rocks and sand.",
+        "A family of animals walking around in a wooded area.",
+        "group of four elephants wander in shaded sand pit",
+        "A group of elephants standing in a field.",
+        "A herd of elephants standing inside of an enclosure."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Several elephants are walking in a zoo enclosure."
+    },
+    {
+      "image_id": 541532,
+      "gen": "<think>\n\n</think>\n\n traffic light shows red light.",
+      "refs": [
+        "Traffic signal hung on wires displayed at intersection.",
+        "A street light that is red,and handing from a line.",
+        "Two traffic lights hanging from a wire in the air.",
+        "two traffic lights some wires against a white and blue sky",
+        "A red traffic light hanging on a wire"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n traffic light shows red light."
+    },
+    {
+      "image_id": 4904,
+      "gen": "<think>\n\n</think>\n\n stainless steel refrigerator and kitchen cabinets are in the background with a red and white patterned rug on the floor.",
+      "refs": [
+        "A kitchen with American Flags in flower pots and a Flag Rag on the oven.",
+        "The kitchen features a  colorful patriotic motif.",
+        "A kitchen is decorated with patriotic flags and a towel.",
+        "a kitchen is decorated with american flags",
+        "a kitchen decorated with a couple american flags"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n stainless steel refrigerator and kitchen cabinets are in the background with a red and white patterned rug on the floor."
+    },
+    {
+      "image_id": 65047,
+      "gen": "<think>\n\n</think>\n\n A craft table with handmade gifts, scissors, and twine.",
+      "refs": [
+        "A wooden table topped with sewing supplies and tools.",
+        "A table with some scissors string and some tags.",
+        "Wrapping supplies that are placed on a wooden table near a wrapped package.",
+        "Scissors, yarn, a box, and some fake flowers for decoration",
+        "Some yarn, scissors and a box set together."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A craft table with handmade gifts, scissors, and twine."
+    },
+    {
+      "image_id": 558839,
+      "gen": "<think>\n\n</think>\n\n man in blue shirt and white shorts is playing tennis on a clay court",
+      "refs": [
+        "A man holding a tennis racquet on top of a tennis court.",
+        "a man is running on a court with a tennis racket",
+        "A man playing tennis with the muscles in his legs very prominently showing.",
+        "a man on a tennis court holding a racket",
+        "A man who is lunging while holding a tennis racket."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man in blue shirt and white shorts is playing tennis on a clay court"
+    },
+    {
+      "image_id": 485202,
+      "gen": "<think>\n\n</think>\n\n A person holds a red frisbee in a forest.",
+      "refs": [
+        "A person standing next to tall trees throwing a frisbee.",
+        "A man surrounded by trees is holding a red frisbee.",
+        "A man tossing a plastic flying disc in the forest.",
+        "Man holding a Frisbee in his right hand partially hiding his face.",
+        "A man about to throw a frisbee in the woods."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A person holds a red frisbee in a forest."
+    },
+    {
+      "image_id": 125305,
+      "gen": "<think>\n\n</think>\n\n A row of white airplanes with red tail lights is parked on a dry, brown field under a cloudy sky.",
+      "refs": [
+        "A row of parked jets sitting on top of a dirt ground.",
+        "a line of passenger jets sit in a line in front of some mountains",
+        "Several airplanes are on a dry grass runway.",
+        "Large airplanes are lined up in a desert.",
+        "A group of planes lined up in the middle of nowhere."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A row of white airplanes with red tail lights is parked on a dry, brown field under a cloudy sky."
+    },
+    {
+      "image_id": 154349,
+      "gen": "<think>\n\n</think>\n\n A yellow pedestrian crossing sign with a black silhouette of a person walking on a ring is mounted on a pole, with a",
+      "refs": [
+        "a pedestrian crossing sign with a surfboard sticker on it",
+        "a pedestrian parking sign with the pedestrian hoola hooping.",
+        "a yellow man crossing sign over a no parking sign",
+        "A look at a sign signaling no skateboarding.",
+        "A fake hoola hoop is drawn on a pedestrian walking sign."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A yellow pedestrian crossing sign with a black silhouette of a person walking on a ring is mounted on a pole, with a"
+    },
+    {
+      "image_id": 471421,
+      "gen": "<think>\n\n</think>\n\n A small orange and purple airplane is flying over a green field with trees in the background.",
+      "refs": [
+        "A small orange airplane prepares to take off.",
+        "an orange airplane taking off from a field",
+        "A airplane that is sitting in the grass.",
+        "a small airplane that is just lifting off into the air",
+        "A small orange and purple plane with a pilot inside."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A small orange and purple airplane is flying over a green field with trees in the background."
+    },
+    {
+      "image_id": 434193,
+      "gen": "<think>\n\n</think>\n\n woman surfing on wave",
+      "refs": [
+        "A woman riding a wave on top of a surfboard.",
+        "There is a woman surfing on a wave in the ocean.",
+        "A person that is riding through the waves on a surfboard.",
+        "A woman is surfing on an ocean wave.",
+        "A woman that is standing on a surfboard in the water."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n woman surfing on wave"
+    },
+    {
+      "image_id": 147894,
+      "gen": "<think>\n\n</think>\n\n A glazed donut sits on a white plate next to a black smartphone on a wooden table.",
+      "refs": [
+        "A white plate topped with a frosting covered donut.",
+        "A doughnut sitting next to a smart phone.",
+        "A chocolate doughnut and a cell phone sit on this table",
+        "A donut is sitting on a paper plate with a cell phone sitting beside it.",
+        "glazed donut on paper plate sitting beside a phone"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A glazed donut sits on a white plate next to a black smartphone on a wooden table."
+    },
+    {
+      "image_id": 392326,
+      "gen": "<think>\n\n</think>\n\n baseball game in progress with batter at bat and catcher ready to catch.",
+      "refs": [
+        "A baseball player swinging a bat on top of field.",
+        "A catcher lunges for the ball after the batter swings.",
+        "some baseball players are playing baseball on a field",
+        "Two teams of baseball players engaged in a game.",
+        "A batter hitting the ball during a game."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n baseball game in progress with batter at bat and catcher ready to catch."
+    },
+    {
+      "image_id": 328969,
+      "gen": "<think>\n\n</think>\n\n A display case filled with various donuts, some with sprinkles and others with chocolate frosting.",
+      "refs": [
+        "A variety of doughnuts are displayed on a table.",
+        "We see a large variety of donuts and pastry.",
+        "This is a photo of a tray full of delicious looking cupcakes.",
+        "A variety of donuts on a tray with various types of frosting and toppings.",
+        "Assorted frosted donuts and other pastries in a case."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A display case filled with various donuts, some with sprinkles and others with chocolate frosting."
+    },
+    {
+      "image_id": 372127,
+      "gen": "<think>\n\n</think>\n\n A LEROY tour bus is parked under a large overpass on a sunny day.",
+      "refs": [
+        "A double decker bus driving under a bridge.",
+        "Several buses parked under a carport in a parking lot.",
+        "A bus marked \"Leroy\" is passing under a bridge.",
+        "Two buses parked under a bridge overpass, with the name \"LEROY\" on one of the buses.",
+        "A large, passenger bus that is partially under a covered area."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A LEROY tour bus is parked under a large overpass on a sunny day."
+    },
+    {
+      "image_id": 96931,
+      "gen": "<think>\n\n</think>\n\n A skateboarder performs a trick in mid-air above a skatepark.",
+      "refs": [
+        "A man flying through the air while riding a skateboard.",
+        "A person doing skate tricks in a skate park",
+        "A man doing a trick on a skaeboard in a park.",
+        "A skateboarder is caught in mid air doing a ramp trick.",
+        "Skateboarder jumping off his board on a concrete course."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A skateboarder performs a trick in mid-air above a skatepark."
+    },
+    {
+      "image_id": 402143,
+      "gen": "<think>\n\n</think>\n\n A man sits on a bench with a cat on his lap.",
+      "refs": [
+        "A man sleeping on a park bench next to a cat.",
+        "Black and white of man dozing on bench with cat.",
+        "A man sleeping next to a cat on a bench",
+        "The elderly man sleeps on a bench next to the sleeping cat.",
+        "A man sleeps on a bench next to a sleeping cat."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A man sits on a bench with a cat on his lap."
+    },
+    {
+      "image_id": 570483,
+      "gen": "<think>\n\n</think>\n\n pizza box with pizza inside",
+      "refs": [
+        "A pizza with a lot of toppings is displayed in a box.",
+        "A pizza sitting in a box covered in cheese and toppings.",
+        "A large pizza with meditteranean toppings are in a box.",
+        "A pizza sits in an open pizza box.",
+        "The pizza was delivered and its ready to be eaten."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n pizza box with pizza inside"
+    },
+    {
+      "image_id": 201607,
+      "gen": "<think>\n\n</think>\n\n Two boys are playing in a grassy field while a kite flies in the air.",
+      "refs": [
+        "A man walks near a small boy running near a downed kite.",
+        "A child runs with a kite in a grassy park.",
+        "Two boys are playing with a kite in a field.",
+        "The kids is playing with the kite in the field",
+        "A couple of kids on a field with a kite."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two boys are playing in a grassy field while a kite flies in the air."
+    },
+    {
+      "image_id": 157921,
+      "gen": "<think>\n\n</think>\n\n A group of elephants in a savanna setting.",
+      "refs": [
+        "a couple of elephants are standing in a field",
+        "many elephants on the field feeding on the grass",
+        "three baby elephants being playful in the wild",
+        "A baby elephant sitting on top of another baby elephant",
+        "A herd of elephants standing on top of a dirt field."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A group of elephants in a savanna setting."
+    },
+    {
+      "image_id": 263041,
+      "gen": "<think>\n\n</think>\n\n Three men are playing a video game in a room.",
+      "refs": [
+        "A group of men hanging out together in a room.",
+        "Several men playing a video game in a home.",
+        "Two men standing in a living room holding remotes.",
+        "a couple of guys playing a video game together",
+        "The three men are together in a room observing something"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Three men are playing a video game in a room."
+    },
+    {
+      "image_id": 322325,
+      "gen": "<think>\n\n</think>\n\n pink hello kitty microwave on store shelf with temporary price cut.",
+      "refs": [
+        "A pink Hello Kitty microwave on a store shelf.",
+        "a pink hello kitty micro wave on a shelf for sale",
+        "A hello Kitty microwave oven on sale in a store.",
+        "A pink, cat-designed microwave is on sale for $69.99 and was originally $91.99.",
+        "A Hello Kitty microwave oven on the shelf of a store, with a temporary price cut sign under it."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n pink hello kitty microwave on store shelf with temporary price cut."
+    },
+    {
+      "image_id": 88267,
+      "gen": "<think>\n\n</think>\n\n Two people are sitting on a wet concrete surface, with the sun shining brightly on them.",
+      "refs": [
+        "kids sliding on a slippery ground very happy",
+        "A couple of kids sitting on top of a skateboard.",
+        "two people sitting on a  skateboard so they can go down a hill",
+        "Two children sitting on a skateboard riding it on down a slope.",
+        "Two young boys set on a skateboard and ride it down a hill in a park."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two people are sitting on a wet concrete surface, with the sun shining brightly on them."
+    },
+    {
+      "image_id": 97104,
+      "gen": "<think>\n\n</think>\n\n skier in plaid shirt and blue pants is mid-air on skis against a white sky and trees.",
+      "refs": [
+        "A man flying through the air while riding skis.",
+        "A snow skier is flying through the air.",
+        "a person wearing colorful gear doing tricks on skis",
+        "A person performing a jump on the skis.",
+        "A skier performs a ski jump high into the air."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n skier in plaid shirt and blue pants is mid-air on skis against a white sky and trees."
+    },
+    {
+      "image_id": 215288,
+      "gen": "<think>\n\n</think>\n\n surfer in mid-air over a wave.",
+      "refs": [
+        "A man flying through the air while riding a wave in the ocean.",
+        "A surfer in the air above a large wave.",
+        "Surfer airborne on his board on the top of a wave.",
+        "A surfer airborne and vertical over ocean waves.",
+        "an image of a man riding ocean waves on a surfboard"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n surfer in mid-air over a wave."
+    },
+    {
+      "image_id": 412761,
+      "gen": "<think>\n\n</think>\n\n man playing tennis",
+      "refs": [
+        "A man in motion holding tennis racket on tennis court with tennis net, fence and bushes.",
+        "A young man swinging his tennis raquet on a tennis court.",
+        "a tennis player swinging a racket at a ball",
+        "An athletic man playing tennis with the racket in mid-swing.",
+        "A picture of a guy serving a ball with a tennis racket."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man playing tennis"
+    },
+    {
+      "image_id": 553364,
+      "gen": "<think>\n\n</think>\n\n woman walking with umbrella in city",
+      "refs": [
+        "A blurry picture of a woman walking on a street and holding an umbrella.",
+        "A woman caught in motion walking with an umbrella.",
+        "A blurry picture of a woman walking down the street holding an umbrella.",
+        "A woman walking across a street holding a white umbrella.",
+        "Blurry action scene of a woman walking on a street with an umbrella."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n woman walking with umbrella in city"
+    },
+    {
+      "image_id": 27299,
+      "gen": "<think>\n\n</think>\n\n A group of people are gathered in a room with a red carpet, talking and drinking wine.",
+      "refs": [
+        "people standing in small groups having conversations",
+        "The crowd is enjoying their drinks at the party.",
+        "Men and women are gathered around talking at a wine tasting event.",
+        "a bunch of people are standing around a room",
+        "People at a gathering, drinking and talking in groups."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A group of people are gathered in a room with a red carpet, talking and drinking wine."
+    },
+    {
+      "image_id": 434623,
+      "gen": "<think>\n\n</think>\n\n A slice of rainbow cake on a white plate.",
+      "refs": [
+        "A slice of rainbow cake on top of a white paper plate.",
+        "A large piece of cake is sitting on the plate.",
+        "There is food in the plate in the table",
+        "A slice of a six layer rainbow cake on a white plate.",
+        "A slice of cake on a paper plate sitting on a table."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A slice of rainbow cake on a white plate."
+    },
+    {
+      "image_id": 49382,
+      "gen": "<think>\n\n</think>\n\n A skateboarder in mid-air performs a trick above a concrete skatepark, with other skaters and spectators visible in the",
+      "refs": [
+        "A young man riding a skateboard in mid air.",
+        "A man with a skateboard up in air at a skateboard park.",
+        "A young man flies through the air on his skateboard.",
+        "a person riding a skate board at a skate park",
+        "A skate boarder catches air at a skate park."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A skateboarder in mid-air performs a trick above a concrete skatepark, with other skaters and spectators visible in the"
+    },
+    {
+      "image_id": 565444,
+      "gen": "<think>\n\n</think>\n\n A person in a leather jacket sits on a motorcycle in a parking lot at night.",
+      "refs": [
+        "A man sitting on top of a motorcycle.",
+        "A man in a Harley Davidson jacket sits on a motorcycle.",
+        "A man sits on a motorcycle on the street.",
+        "The intricacies of the motorcycle are                                                                                                                                                                      brought to life  by the sepia photography.",
+        "The man in the leather jacket is sitting on the seat of his motorcycle."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A person in a leather jacket sits on a motorcycle in a parking lot at night."
+    },
+    {
+      "image_id": 343968,
+      "gen": "<think>\n\n</think>\n\n Two giraffes stand in a grassy enclosure with trees and other animals in the background.",
+      "refs": [
+        "A tall giraffe standing next to another tall giraffe.",
+        "Two giraffes standing facing each other in an animal park.",
+        "two giraffes stand very close facing each other",
+        "Two giraffes facing each other in a field.",
+        "Two giraffe standing next to each other at a zoo."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two giraffes stand in a grassy enclosure with trees and other animals in the background."
+    },
+    {
+      "image_id": 373077,
+      "gen": "<think>\n\n</think>\n\n A person holds a flip phone displaying a message notification with 20 new messages.",
+      "refs": [
+        "A person looking at their phone which reads there are 20 new messages.",
+        "A hand holding a smart phone with 20 new messages.",
+        "A small cellphone with twenty new messages on it",
+        "A close up of a person holding a cell phone.",
+        "The person hold up the black phone checking messages."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A person holds a flip phone displaying a message notification with 20 new messages."
+    },
+    {
+      "image_id": 129085,
+      "gen": "<think>\n\n</think>\n\n A living room with a stone fireplace, wooden walls, and a television on a stand.",
+      "refs": [
+        "A living room with fireplace, tv, table and sofa.",
+        "Living room area with fireplace with couch and table.",
+        "Blurred image of a living room, showing the television, couch and fireplace.",
+        "A television is sitting on a stand in a room.",
+        "living room with a television and fire place"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A living room with a stone fireplace, wooden walls, and a television on a stand."
+    },
+    {
+      "image_id": 469658,
+      "gen": "<think>\n\n</think>\n\n Two heavy trucks carry a flatbed trailer with a Mercedes-Benz logo, parked in a lot with other vehicles and buildings in",
+      "refs": [
+        "A truck carrying a smaller truck on a road.",
+        "One truck has another of the exact same truck on its bed.",
+        "A semi-truck is carrying a smaller semi-truck in its bed.",
+        "A tractor truck carrying another tractor truck on a trailer.",
+        "A truck carries another truck for the same company."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two heavy trucks carry a flatbed trailer with a Mercedes-Benz logo, parked in a lot with other vehicles and buildings in"
+    },
+    {
+      "image_id": 161486,
+      "gen": "<think>\n\n</think>\n\n kitchen with white appliances and light wood flooring.",
+      "refs": [
+        "An empty kitchen with white appliances, counters, and cupboards.",
+        "A kitchen featuring all white appliances and counters.",
+        "A small,very neat and clean kitchen with white appliances.",
+        "A kitchen with a white stove, refrigerator, and white cabinets.",
+        "a white kitchen with a silver sink and white refrigerator"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n kitchen with white appliances and light wood flooring."
+    },
+    {
+      "image_id": 552004,
+      "gen": "<think>\n\n</think>\n\n A green and red cake with a 2013 date and \"Thank You Coaches!\" written on it is",
+      "refs": [
+        "A cake sitting on top of a plate with a frosting sports field.",
+        "A cake is cut with pieces out of it.",
+        "a green cake some trays of food and cookies",
+        "A partly eaten cake, with a sports field design, is inscribed \"2013\" and has \"Thank You Coaches!\" on its serving plate.",
+        "A half-eaten cake thanking sport coaches among other deserts"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A green and red cake with a 2013 date and \"Thank You Coaches!\" written on it is"
+    },
+    {
+      "image_id": 211217,
+      "gen": "<think>\n\n</think>\n\n A group of people are seated at a table with candles and glasses.",
+      "refs": [
+        "A very long nicely set table in a big room filled with people.",
+        "A white table has many people sitting on either side of it and candles are on the table.",
+        "A large group of people sit at a long table for dinner.",
+        "People are sitting around a long table eating a meal.",
+        "some people are sitting at a long white table candles plates and drinks"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A group of people are seated at a table with candles and glasses."
+    },
+    {
+      "image_id": 106440,
+      "gen": "<think>\n\n</think>\n\n A box of assorted donuts is open, revealing a variety of donuts in different colors and toppings.",
+      "refs": [
+        "a box with many compartments with single doughnuts inside them",
+        "Assortment of different types of doughnuts in large boxes.",
+        "Two different boxes with different pastry items in them.",
+        "this is a box of all different donuts",
+        "A large selection of doughnuts arranged in cardboard boxes."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A box of assorted donuts is open, revealing a variety of donuts in different colors and toppings."
+    },
+    {
+      "image_id": 568237,
+      "gen": "<think>\n\n</think>\n\n giraffe eating leaves against blue sky background.",
+      "refs": [
+        "A tall giraffe with a branch in it's mouth.",
+        "The giraffe is eating leaves off the tall tree.",
+        "A giraffe biting into a tree branch with great ferocity.",
+        "A giraffe eating leaves off a tall tree.",
+        "Close up of a giraffe eating leaves from a tree top"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n giraffe eating leaves against blue sky background."
+    },
+    {
+      "image_id": 227891,
+      "gen": "<think>\n\n</think>\n\n A desk with a laptop, a tablet, and a keyboard.",
+      "refs": [
+        "A small, well-organized desk filled with various electronics",
+        "A DESK TOP COMPTER IS ON THE DESK",
+        "A laptop computer sits open near a computer keyboard and a computer monitor on a desk.",
+        "A laptop computer sitting on top of a desk next to a monitor.",
+        "a white table with a laptop and another monitor"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A desk with a laptop, a tablet, and a keyboard."
+    },
+    {
+      "image_id": 212575,
+      "gen": "<think>\n\n</think>\n\n A kitchen with dark wood cabinets, stainless steel appliances, and a granite countertop.",
+      "refs": [
+        "A kitchen with dark cabinets, marble counter tops and stainless appliances.",
+        "A kitchen with a large center island next to a stove top oven.",
+        "A kitchen with dark cabinets and an island with a bowl of fruit on it.",
+        "a large kitchen with stainless steel appliances and marble counter tops",
+        "A view of a large kitchen with marble counters and dark wood cabinets."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A kitchen with dark wood cabinets, stainless steel appliances, and a granite countertop."
+    },
+    {
+      "image_id": 115854,
+      "gen": "<think>\n\n</think>\n\n A soccer player in a white uniform with the number 4 is in the middle of a play, attempting to control the",
+      "refs": [
+        "A group of three men playing a game of soccer.",
+        "A group of athletes are playing soccer on a field.",
+        "3 men playing soccer near the goal.",
+        "A group of soccer players chasing after a soccer ball.",
+        "Several men who are playing soccer together on a field."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A soccer player in a white uniform with the number 4 is in the middle of a play, attempting to control the"
+    },
+    {
+      "image_id": 337882,
+      "gen": "<think>\n\n</think>\n\n A group of people are gathered around a man in a white shirt and tie, who is holding a sign that says \"",
+      "refs": [
+        "A group of actors and stage workers on the set of a TV show.",
+        "A man adjusting his tie next to other people.",
+        "A group of people standing around that appear to be on set.",
+        "A man is adjusting his tie while other people stand around.",
+        "This looks like the set of a movie with a man adjusting his necktie in the scene."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A group of people are gathered around a man in a white shirt and tie, who is holding a sign that says \""
+    },
+    {
+      "image_id": 514939,
+      "gen": "<think>\n\n</think>\n\n blue car and motorcycle driving on wet road near cathedral in snow",
+      "refs": [
+        "A blue smart car parked in a parking lot.",
+        "Some vehicles on a very wet wide city street,",
+        "Several cars and a motorcycle are on a snow covered city street.",
+        "Many vehicles drive down an icy street.",
+        "A small smart car driving in the city."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n blue car and motorcycle driving on wet road near cathedral in snow"
+    },
+    {
+      "image_id": 301045,
+      "gen": "<think>\n\n</think>\n\n A bathroom with a bathtub, toilet, sink, and various toiletries on the counter.",
+      "refs": [
+        "A hotel bathroom with towels all over the floor.",
+        "A messy bathroom is seen in this picture.",
+        "a bathroom that has a toilet and a sink",
+        "a white toilet and bath tub in a bathroom",
+        "Shot of a bathroom with toilet and bath in far corner."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A bathroom with a bathtub, toilet, sink, and various toiletries on the counter."
+    },
+    {
+      "image_id": 294837,
+      "gen": "<think>\n\n</think>\n\n A living room with wooden floors, blue and striped armchairs, a coffee table, and a television.",
+      "refs": [
+        "A living room filled with furniture next to a window.",
+        "A living room area with a television, coffee table and arm chairs.",
+        "A living room with several different chairs and wood floors.",
+        "A living room with four chairs, coffee table and TV.",
+        "A colorful sitting room with hardwood floors and a double window."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A living room with wooden floors, blue and striped armchairs, a coffee table, and a television."
+    },
+    {
+      "image_id": 125321,
+      "gen": "<think>\n\n</think>\n\n A couple sits at a rustic wooden table with a checkered tablecloth, enjoying a meal together.",
+      "refs": [
+        "A couple sitting at a table set for dinner in a cabin",
+        "A man and a woman sitting at a table in a log cabin.",
+        "Two people are sitting at the table ready to eat.",
+        "a woman and a man sitting at a dining table with dishes and pans on it.",
+        "an old photo of two people sitting at a table"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A couple sits at a rustic wooden table with a checkered tablecloth, enjoying a meal together."
+    },
+    {
+      "image_id": 328106,
+      "gen": "<think>\n\n</think>\n\n A motorcycle is parked on a dirt path in a forested area with mountains in the background.",
+      "refs": [
+        "a motorcycle standing on a trail in the forest",
+        "A motorcycle parked on a dirt road on a hillside near a forest.",
+        "A motorcycle parked on a dirt trail on a mountainside surrounded by pine trees.",
+        "Lone motorcycle stopped on dirt path on side of mountain.",
+        "a motorcycle parked on a dirt path overlooking trees and mountains"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A motorcycle is parked on a dirt path in a forested area with mountains in the background."
+    },
+    {
+      "image_id": 40551,
+      "gen": "<think>\n\n</think>\n\n A teddy bear wearing a graduation cap and a red shirt with \"Lashington High\" written on it sits on",
+      "refs": [
+        "A brown teddy bear holding a balloon under a picture.",
+        "A teddy bear, balloon and portrait of high school graduates",
+        "A stuffed bear is sitting holding a balloon",
+        "There is picture of graduates and a bear and balloon gift for a graduate.",
+        "A bear and a balloon sit in front of a school photo."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A teddy bear wearing a graduation cap and a red shirt with \"Lashington High\" written on it sits on"
+    },
+    {
+      "image_id": 269327,
+      "gen": "<think>\n\n</think>\n\n cake is decorated with medical symbols and written with congratulations for Danielle.",
+      "refs": [
+        "A picture of a cake on a table.",
+        "A close-up of a cake designed to look like a nurses hat.",
+        "The cake looks like a nurses hat and has \"Congratulations Danielle\" written on it.",
+        "A cake is decorated like a nurses cap.",
+        "A cake in the shape of a nurse's hat written with the words \"Congratulations Danielle\""
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n cake is decorated with medical symbols and written with congratulations for Danielle."
+    },
+    {
+      "image_id": 11349,
+      "gen": "<think>\n\n</think>\n\n A man in a black vest and jeans is skateboarding down a concrete ramp at a skate park.",
+      "refs": [
+        "The young man jumps on a ramp with his skateboard.",
+        "a man is riding on a ramp on a skateboard",
+        "A skateboarder at the skate park performing a trick",
+        "A man skateboarding in an old abandoned pool.",
+        "A boy doing a trick on a skateboard on a ramp."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A man in a black vest and jeans is skateboarding down a concrete ramp at a skate park."
+    },
+    {
+      "image_id": 462505,
+      "gen": "<think>\n\n</think>\n\n A yellow double-decker bus with Manchester on its destination sign drives down a tree-lined street.",
+      "refs": [
+        "A Manchester bus with passengers is traveling down the road.",
+        "a double deckered bus on a city street",
+        "A doubledecker bus comes down the street in town.",
+        "A bus with Manchester riding down the street in a rural area.",
+        "A bus sits next to a tree and sidewalk."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A yellow double-decker bus with Manchester on its destination sign drives down a tree-lined street."
+    },
+    {
+      "image_id": 7145,
+      "gen": "<think>\n\n</think>\n\n A delicious pizza topped with cheese, mushrooms, and colorful vegetables sits on a white plate.",
+      "refs": [
+        "A pizza that is sitting on a table.",
+        "a fork and a pizza with red and yellow toppings",
+        "A pizza that has cheese and various types of toppings on it.",
+        "A giant pizza that has not been eaten yet.",
+        "A pizza with yellow and red peppers and mushrooms on a white surface"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A delicious pizza topped with cheese, mushrooms, and colorful vegetables sits on a white plate."
+    },
+    {
+      "image_id": 354224,
+      "gen": "<think>\n\n</think>\n\n A historic stone building with a clock tower stands under a blue sky, featuring arched windows and doors.",
+      "refs": [
+        "A brick building of some sort during the day.",
+        "A tall brown brick building with a large clock tower.",
+        "A large brown brick building with a clock tower.",
+        "Two large brown buildings with a tower clock atop one of the buildings.",
+        "An official looking stone building with a clock tower"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A historic stone building with a clock tower stands under a blue sky, featuring arched windows and doors."
+    },
+    {
+      "image_id": 567082,
+      "gen": "<think>\n\n</think>\n\n A police officer in uniform stands in the foreground of a busy city street scene, surrounded by numerous people, including men in",
+      "refs": [
+        "Police officers and security guards walking in front of a group of reporters",
+        "Group walking on a street with a building in the background.",
+        "a number of people walking on a city street with a building in the background",
+        "A bunch of people in a city area and a lady cop there.",
+        "A large crowd of people gathered around law enforcement officers at a public event."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A police officer in uniform stands in the foreground of a busy city street scene, surrounded by numerous people, including men in"
+    },
+    {
+      "image_id": 34439,
+      "gen": "<think>\n\n</think>\n\n A skateboarder performs a trick on a ramp while two other people watch from the side of a skate park.",
+      "refs": [
+        "A skateboarder attempts to grind a rail at a skate park.",
+        "A group of people doing skate tricks at a park",
+        "A skateboarder is riding on the lip of a ramp",
+        "A young man riding a skateboard on top of a cement brick.",
+        "Young man skate boarding, balancing on concrete road barrier with other young men looking on."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A skateboarder performs a trick on a ramp while two other people watch from the side of a skate park."
+    },
+    {
+      "image_id": 192494,
+      "gen": "<think>\n\n</think>\n\n boat with dragon head and number 4 on water.",
+      "refs": [
+        "there is a boat that has a dragon head at the front in the water",
+        "A row boat with a drum and a dragon head at the front of it.",
+        "A boat with a dragon head is sitting near a dock.",
+        "A boat with a carved dragon head on it's backside is docked.",
+        "The boat has a dragon head on the front."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n boat with dragon head and number 4 on water."
+    },
+    {
+      "image_id": 200749,
+      "gen": "<think>\n\n</think>\n\n A school bus stop with multiple yellow school buses parked in a line, surrounded by trees and a road.",
+      "refs": [
+        "A group of  yellow school buses parked in a very large parking lot.",
+        "A parking lot filled with yellow school buses",
+        "Many buses have been parked in a closed parking lot.",
+        "Many school buses sitting in a parking lot.",
+        "Several buses parked waiting for children to board."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A school bus stop with multiple yellow school buses parked in a line, surrounded by trees and a road."
+    },
+    {
+      "image_id": 40716,
+      "gen": "<think>\n\n</think>\n\n A stainless steel pot sits on a black stovetop, with a blender and other kitchen items visible nearby.",
+      "refs": [
+        "a kitchen with a stove and a large pot",
+        "A kitchen has a burner less stove top.",
+        "Kitchen area with counter, blender and various pots and pans.",
+        "A kitchen stove has a large silver pot sitting on it.",
+        "A counter top that has many pots and ingredients on it."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A stainless steel pot sits on a black stovetop, with a blender and other kitchen items visible nearby."
+    },
+    {
+      "image_id": 518139,
+      "gen": "<think>\n\n</think>\n\n A vase of red roses and greenery sits on a white windowsill, with sunlight streaming through the window.",
+      "refs": [
+        "A vase of flowers sitting beside an open window.",
+        "A flower arrangement on a counter in front of a window.",
+        "Small white and brown vase with red, green, and purple flowers.",
+        "A flower arrangement in a vase in a window seal.",
+        "A vase with flowers and greenery sitting on a window ledge."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A vase of red roses and greenery sits on a white windowsill, with sunlight streaming through the window."
+    },
+    {
+      "image_id": 119665,
+      "gen": "<think>\n\n</think>\n\n A group of cows graze in a lush green field.",
+      "refs": [
+        "A group of cows grazing in the field",
+        "Brown and black cows grazing in a field.",
+        "Black and brown cattle and a chicken in a pasture.",
+        "five cows grassing one is brown while four are black",
+        "A small group of cows are grazing out in the pasture."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A group of cows graze in a lush green field."
+    },
+    {
+      "image_id": 215884,
+      "gen": "<think>\n\n</think>\n\n Two small white and red airplanes fly in a line against a clear sky.",
+      "refs": [
+        "Two small jets that appear to be nose to nose in the air.",
+        "Two planes performing an aerial stunt in mid air.",
+        "Two white and red airplanes with a hazy sky in background.",
+        "A pair of airplanes fly in the air touching noses.",
+        "Two small planes doing some aerial dog fighting"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two small white and red airplanes fly in a line against a clear sky."
+    },
+    {
+      "image_id": 112757,
+      "gen": "<think>\n\n</think>\n\n A black and white photo of a street scene with a large truck parked on the left side of the road.",
+      "refs": [
+        "A truck parked on top of a grass covered hillside.",
+        "A dumptruck is parked on a street near a hill.",
+        "A house lined road with car on it and telephone poles.",
+        "A truck sits outside some buildings in black and white.",
+        "A truck sits on a grassy hill with houses in the background."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A black and white photo of a street scene with a large truck parked on the left side of the road."
+    },
+    {
+      "image_id": 444757,
+      "gen": "<think>\n\n</think>\n\n A seaplane flies over a calm blue body of water near a lighthouse.",
+      "refs": [
+        "Someone engaging in seaplane flying on a body of water.",
+        "A seaplane lands on a lake with rocks in the background.",
+        "A water plane taxing down a water runway.",
+        "a plane on water gets ready to take off",
+        "A seaplane is floating in the water near a tower."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A seaplane flies over a calm blue body of water near a lighthouse."
+    },
+    {
+      "image_id": 126239,
+      "gen": "<think>\n\n</think>\n\n A street signpost in a city displays various Korean and English directional signs, including a Presbyterian church and restroom information.",
+      "refs": [
+        "Street signs marked with some kind of Asian writing",
+        "a bunch of signs in a different language",
+        "Bilingual street signs line a busy urban street in Asia.",
+        "The street signs that are downtown Japan.",
+        "A sidewalk littered with street and business signs."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A street signpost in a city displays various Korean and English directional signs, including a Presbyterian church and restroom information."
+    },
+    {
+      "image_id": 514798,
+      "gen": "<think>\n\n</think>\n\n steam train 478 on tracks with white smoke and greenery in background.",
+      "refs": [
+        "A steam locomotive advancing down the track during the day..",
+        "a train being operated on a train track",
+        "railroad train number 478 coming down the tracks",
+        "a steam black train traveling on railroad tracks",
+        "A slow moving steam train that is heading for the photographer."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n steam train 478 on tracks with white smoke and greenery in background."
+    },
+    {
+      "image_id": 120615,
+      "gen": "<think>\n\n</think>\n\n A bathroom with red towels and a toilet.",
+      "refs": [
+        "A bathroom that has red towels and a white floor.",
+        "A white toilet sitting next to a shower and a towel.",
+        "A toilet is underneath a rack of red towels.",
+        "A home bathroom with a rack above the toilet for towels",
+        "A bathroom with a toilet close to a shower."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A bathroom with red towels and a toilet."
+    },
+    {
+      "image_id": 334850,
+      "gen": "<think>\n\n</think>\n\n woman in grey hoodie stands on wet street holding rainbow umbrella at night.",
+      "refs": [
+        "A woman is on a rainy dark street with an umbrella.",
+        "A woman with a bright umbrella stands on a rainy street corner.",
+        "A lady walking outside in the rain at night.",
+        "Girl with umbrella standing in the rain on a city street.",
+        "A person holding an umbrella walks down a wet city street at night."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n woman in grey hoodie stands on wet street holding rainbow umbrella at night."
+    },
+    {
+      "image_id": 121493,
+      "gen": "<think>\n\n</think>\n\n A motorcycle parked on a gravel path near a wooden bench and sign in a forest setting.",
+      "refs": [
+        "A motorcycle sitting in a parking lot next to a bench.",
+        "A motorcycle is parked near a bench and a tree stump with a sign on it.",
+        "There is a motorcycle parked by a park bench",
+        "A motor cycle parked near a wooden bench.",
+        "A little island stands in the middle of a patch of dirt near a motorcycle."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A motorcycle parked on a gravel path near a wooden bench and sign in a forest setting."
+    },
+    {
+      "image_id": 21213,
+      "gen": "<think>\n\n</think>\n\n A woman stands behind a fruit stand displaying bananas, green fruits, and oranges.",
+      "refs": [
+        "A woman standing next to a variety of green and yellow fruit.",
+        "A large bunch of various healthy fruits sits in bowls.",
+        "A person with many fruits on a display.",
+        "A lady reads a newspaper while sitting at fruit stand at a market, waiting for customers.",
+        "A women who is standing by a table with several kinds of fruits on it."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A woman stands behind a fruit stand displaying bananas, green fruits, and oranges."
+    },
+    {
+      "image_id": 250778,
+      "gen": "<think>\n\n</think>\n\n A desk with a monitor, laptop, and keyboard.",
+      "refs": [
+        "A computer and a laptop sitting on a desk",
+        "A desk top computer next to a lap top computer on a desk.",
+        "There is a monitor, keyboard, mouse and laptop on the desk.",
+        "A desktop and laptop are on the computer desk.",
+        "A laptop computer sitting on top of a desk."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A desk with a monitor, laptop, and keyboard."
+    },
+    {
+      "image_id": 15274,
+      "gen": "<think>\n\n</think>\n\n A small white bird with a yellow beak is standing on the ground, looking up at a transparent umbrella with green and",
+      "refs": [
+        "A small umbrella is laying on the dirt.",
+        "A close-up of the dirt in a garden with a small umbrella in the ground.",
+        "An umbrella sitting on the ground next to trees.",
+        "A small umbrella with plants in the background.",
+        "A paper umbrella sits over mud and rocks."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A small white bird with a yellow beak is standing on the ground, looking up at a transparent umbrella with green and"
+    },
+    {
+      "image_id": 524648,
+      "gen": "<think>\n\n</think>\n\n two sheep standing in a field with one lying down in the background.",
+      "refs": [
+        "Sheep are looking ahead while standing in a field.",
+        "A group of white sheep loitering in a green field.",
+        "A sheep that's shaved next to a sheep that needs to be shaved.",
+        "Three sheep hang out together in a grassy field on the hillside.",
+        "There are three animals seen together on a field or a farm"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n two sheep standing in a field with one lying down in the background."
+    },
+    {
+      "image_id": 210010,
+      "gen": "<think>\n\n</think>\n\n A woman in a white shirt and a man in a military uniform cut a large decorated cake with a flag on it.",
+      "refs": [
+        "A lady is cutting the cake for the respected Military man.",
+        "a male in a uniform and a female cutting a cake",
+        "A lady cutting a large cake with a flag picture and a soldier standing next to it.",
+        "military ceremony with lady cutting a very large cake with flag on it",
+        "Woman cutting a large square cake next to an officer in a uniform."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A woman in a white shirt and a man in a military uniform cut a large decorated cake with a flag on it."
+    },
+    {
+      "image_id": 159375,
+      "gen": "<think>\n\n</think>\n\n man skiing down snowy slope",
+      "refs": [
+        "A man riding skis down a snow covered slope.",
+        "a skier at high speed coming down the mountain",
+        "A man is riding on skis down a snowy mountain.",
+        "A man is snow boarding in the snow.",
+        "A man in black gear skiing down the hill"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man skiing down snowy slope"
+    },
+    {
+      "image_id": 530001,
+      "gen": "<think>\n\n</think>\n\n kitchen with wooden cabinets, sink, stove, and dining table.",
+      "refs": [
+        "A kitchen with a stove, oven, dishwasher, and a microwave.",
+        "The kitchen is clean and full of kitchen supplies.",
+        "View of kitchen with a sink, oven and a microwave",
+        "A kitchen has brown cabinets and a dining table.",
+        "A kitchen with cupboards made of unstained wood."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n kitchen with wooden cabinets, sink, stove, and dining table."
+    },
+    {
+      "image_id": 468825,
+      "gen": "<think>\n\n</think>\n\n man in green shirt holding tennis racket on tennis court at night.",
+      "refs": [
+        "A person on a court with a tennis racket.",
+        "a couple playing doubles tennis together on a court",
+        "there is a man and a woman playing on the same team in tennis",
+        "A boy and a girl on a brown and green tennis court with rackets in their hands.",
+        "A man standing on a tennis court holding a racquet."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man in green shirt holding tennis racket on tennis court at night."
+    },
+    {
+      "image_id": 424989,
+      "gen": "<think>\n\n</think>\n\n A baseball player in a white uniform slides into a base while a teammate in a black uniform throws a ball.",
+      "refs": [
+        "two people playing baseball in a baseball field.",
+        "The baseball player has slid into base before the other player caught the ball.",
+        "A baseball player diving for safety at the plate",
+        "two baseball players on a field with a ball",
+        "A baseball player kneeling down to catch a baseball player."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A baseball player in a white uniform slides into a base while a teammate in a black uniform throws a ball."
+    },
+    {
+      "image_id": 227185,
+      "gen": "<think>\n\n</think>\n\n A bunch of bananas sits on a dark countertop with a jar of Jif peanut butter and a bottle of honey nearby",
+      "refs": [
+        "A bunch of bananas that are sitting on a counter.",
+        "Some bananas, peanut butter and a jar of honey",
+        "A bunch of bananas, a jar of peanut butter, and a jar of honey.",
+        "A group of small bananas is sitting next to honey.",
+        "Row of platanos with peanut butter and honey on counter."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A bunch of bananas sits on a dark countertop with a jar of Jif peanut butter and a bottle of honey nearby"
+    },
+    {
+      "image_id": 76988,
+      "gen": "<think>\n\n</think>\n\n A collection of scissors and other tools are displayed on a cardboard surface, with a metal basket filled with more items nearby.",
+      "refs": [
+        "A container holding lots of pairs of scissors.",
+        "A lot of scissors sitting on a table.",
+        "Large collection of scissors attached with price tags.",
+        "A large collection of scissors are on display.",
+        "different sizes of scissors in a box and others on a table"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A collection of scissors and other tools are displayed on a cardboard surface, with a metal basket filled with more items nearby."
+    },
+    {
+      "image_id": 115328,
+      "gen": "<think>\n\n</think>\n\n A rustic wooden boat lies overturned in a grassy field, with a small dog sitting nearby and a wicker basket beside",
+      "refs": [
+        "A dog sitting in the grass next to some wood.",
+        "A dog sitting next to a large wooden thing in a field.",
+        "A small dog sitting next to a boat in a field.",
+        "A dog on ground next to a wooden boat.",
+        "Small dog is closely guarding small boat and a paddle."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A rustic wooden boat lies overturned in a grassy field, with a small dog sitting nearby and a wicker basket beside"
+    },
+    {
+      "image_id": 59471,
+      "gen": "<think>\n\n</think>\n\n kitchen with white cabinets, sink, stove, and trash can.",
+      "refs": [
+        "A kitchen scene complete with an oven and sink.",
+        "a kitchen with a stove a sink a door and a small window",
+        "A clean small kitchen with an empty trash can.",
+        "A kitchen with a stove top oven and a sink.",
+        "A kitchen area with a sink, stove, white cabinets and a door and window."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n kitchen with white cabinets, sink, stove, and trash can."
+    },
+    {
+      "image_id": 156480,
+      "gen": "<think>\n\n</think>\n\n man surfing on wave",
+      "refs": [
+        "Man surfing a wave in the blue ocean.",
+        "Man in wet suit surfing on a small wave.",
+        "A man standing on a surf board while riding an ocean wave.",
+        "A surfer is catching a wave in the blue ocean.",
+        "A surfer rides the waves and shreds the gnar."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n man surfing on wave"
+    },
+    {
+      "image_id": 407050,
+      "gen": "<think>\n\n</think>\n\n A birthday cake with colorful flowers and text is displayed on a table with a spatula nearby.",
+      "refs": [
+        "A large white sheet cake sitting on top of a table.",
+        "A table with a white frosted cake and serving spatula.",
+        "A rectangular birthday cake is on a table.",
+        "A birthday cake on the table for Natalie and Juliana.",
+        "A birthday cake that is sitting on a table."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A birthday cake with colorful flowers and text is displayed on a table with a spatula nearby."
+    },
+    {
+      "image_id": 354444,
+      "gen": "<think>\n\n</think>\n\n seagulls are perched on the roof of a van.",
+      "refs": [
+        "a lady sitting in a van with several seagulls landing on the top",
+        "A woman in a truck watching the birds sit on her open door and the top of the truck.",
+        "Birds are sitting on an automobile where a woman is sitting.",
+        "A group of seagull attacking the roof of some peoples truck.",
+        "A group of birds on a truck with a person inside."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n seagulls are perched on the roof of a van."
+    },
+    {
+      "image_id": 550482,
+      "gen": "<think>\n\n</think>\n\n germanwings airplane parked on tarmac with luggage and stairs nearby.",
+      "refs": [
+        "An airplane sitting on the runway with the stairway attached.",
+        "There is a plane being loaded on the tarmac",
+        "The airplane is sitting on the tarmac with stairs pushed up to it.",
+        "Red and White germanwings airplanes sitting on the runway.",
+        "A plane on the tarmac with stairs pulled up to the doors."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n germanwings airplane parked on tarmac with luggage and stairs nearby."
+    },
+    {
+      "image_id": 335492,
+      "gen": "<think>\n\n</think>\n\n A collection of colorful ceramic vases and vases stands in a row, showcasing various designs and patterns.",
+      "refs": [
+        "Vases all shapes, all kinds and all colors for sale.",
+        "Vases of various size, shape, and color on display.",
+        "A colorful assortment of ceramic vases; lined, bright, and printed.",
+        "A pile of different colored vases sitting next to each other.",
+        "Very colorful vases and other ceramics are stacked together."
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n A collection of colorful ceramic vases and vases stands in a row, showcasing various designs and patterns."
+    },
+    {
+      "image_id": 34920,
+      "gen": "<think>\n\n</think>\n\n Two giraffes stand in a zoo enclosure, with one giraffe's head resting on the other's neck.",
+      "refs": [
+        "Two giraffes and a zebra are in an enclosure.",
+        "Two giraffes are outside next to a zebra.",
+        "Close up of two giraffes neck and neck with a zebra laying down behind them in the enclosure.",
+        "Two giraffes with a zebra in the background.",
+        "two giraffes stand near each other while a zebra sits"
+      ],
+      "gen_clean": "<think>\n\n</think>\n\n Two giraffes stand in a zoo enclosure, with one giraffe's head resting on the other's neck."
+    }
+  ]
+}

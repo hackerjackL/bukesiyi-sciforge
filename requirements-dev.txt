@@ -1,0 +1,13 @@
+# Optional tools used for data generation / evaluation / document builds.
+-r requirements.txt
+deepspeed==0.19.8
+black==26.10.1
+flake8==7.4.1
+pandas==2.3.3
+pyarrow==25.0.1
+scikit-learn==1.9.1
+jupyterlab
+matplotlib
+pycocoevalcap==1.2
+pypandoc-binary==1.17
+# System prerequisite for PDF builds: xelatex (TeX Live) + Fandol fonts.

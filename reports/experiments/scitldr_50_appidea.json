@@ -1,0 +1,419 @@
+{
+  "aggregate": {
+    "dataset": "scitldr",
+    "tag": "new50",
+    "n": 50,
+    "n_ok": 50,
+    "rouge_l": 0.2167,
+    "token_f1": 0.2917,
+    "elapsed_sec": 48.3,
+    "model": "qwen3.5-0.8b",
+    "api_base": "http://127.0.0.1:18130/v1",
+    "git_commit": "a2c6b6606a3e52462eb6713542d335e9b9833f6e",
+    "timestamp": "2026-10-27T05:46:15+00:00",
+    "slice": "data/eval/scitldr_test618.json",
+    "slice_name": "scitldr_test618.json"
+  },
+  "rows": [
+    {
+      "id": "SJ1Xmf-Rb",
+      "ref": "FearNet is a memory efficient neural-network, inspired by memory formation in the mammalian brain, that is capable of incremental class learning without catastrophic forgetting. This paper presents a novel solution to an incremental classification problem based on a dual memory system. ",
+      "gen": "We propose a generative model for incremental class learning that is memory efficient and achieves state-of-the-art performance on image and audio classification benchmarks.",
+      "rouge_l": 0.1471,
+      "token_f1": 0.3529,
+      "secs": 5.45
+    },
+    {
+      "id": "S1xzyhR9Y7",
+      "ref": "Multi-view learning improves unsupervised sentence representation learning Approach uses different, complementary encoders of the input sentence and consensus maximization. The paper presents a multi-view framework for improving sentence representation in NLP tasks using generative and discriminative objective architectures. This paper shows that multi-view frameworks are more effective than using individual encoders for learning sentence representations.",
+      "gen": "We present two multi-view frameworks for learning sentence representations in an unsupervised fashion, using a generative objective and a discriminative one, respectively.",
+      "rouge_l": 0.2222,
+      "token_f1": 0.3704,
+      "secs": 7.16
+    },
+    {
+      "id": "HJDUjKeA-",
+      "ref": "We show how discrete objects can be learnt in an unsupervised fashion from pixels, and how to perform reinforcement learning using this object representation. A method for learning object representations from pixels for doing reinforcement learning.  The paper proposes a neural architecture to map video streams to a discrete collection of objects, without human annotations, using an unsupervised pixel reconstruction loss. ",
+      "gen": "We show how discrete objects can be learnt in an unsupervised fashion from pixels, and how to perform reinforcement learning using this object representation.",
+      "rouge_l": 0.5647,
+      "token_f1": 0.5647,
+      "secs": 5.44
+    },
+    {
+      "id": "BJgLg3R9KQ",
+      "ref": "A large-scale dataset for training attention models for object recognition leads to more accurate, interpretable, and human-like object recognition. Argues recent gains in visual recognition stem from using visual attention mechanisms in deep convolutional networks, which learn where to focus through a weak form of supervision based on image class labels. Presents a new take on attention in which a large attention dataset is collected and used to train a NN in a supervised manner to exploit self-reported human attention. This paper proposes a new approach to use more informative signals, specifically, regions humans deem important on images, to improve deep convolutional neural networks.",
+      "gen": "We show that using human-derived attention maps as supervision signals improves the accuracy and interpretability of deep convolutional networks for visual recognition.",
+      "rouge_l": 0.1077,
+      "token_f1": 0.2,
+      "secs": 4.68
+    },
+    {
+      "id": "BklpOo09tQ",
+      "ref": "We proposed a time-efficient defense method against one-step and iterative adversarial attacks. Propose a novel, computationaly efficient method named e2SAD which generates sets of two training adversarial samples for each clean training sample. The paper introduces a two-step adversarial defense method, to generate two adversarial examples per clean sample and include them in the actual training loop to achieve robustness and claiming it can outperform more expensive iterative methods. The paper presents a 2-step approach to generate strong adversarial examples at a far lesser cost as compared to recent iterative multi-step adversarial attacks.",
+      "gen": "We propose a defense strategy that generates strong adversarial examples only at a cost similar to that of two runs of the fast gradient sign method (FGSM), enabling robustness comparable to multi-step adversarial training.",
+      "rouge_l": 0.2105,
+      "token_f1": 0.3308,
+      "secs": 9.81
+    },
+    {
+      "id": "BJLmN8xRW",
+      "ref": "A comparison of five deep neural network architectures for detection of malicious domain names shows surprisingly little difference. Authors propose using five deep architectures for the cybersecurity task of domain generation algorithm detection. Applies several NN architectures to classify url's between begign and malware related URLs. This paper proposes to automatically recognize domain names as malicious or benign by deep networks trained to directly classify the character sequence as such.",
+      "gen": "We compare CNN and RNN architectures for character-based text classification in cybersecurity, showing little difference in accuracy and a preference for simpler architectures.",
+      "rouge_l": 0.1263,
+      "token_f1": 0.2105,
+      "secs": 4.8
+    },
+    {
+      "id": "rkMlSnAqYX",
+      "ref": "Adversarial learning methods encourage NLI models to ignore dataset-specific biases and help models transfer across datasets. The paper proposes an adversarial setup to mitigate annotation artifacts in natural language inference data This paper presents a method for removing bias of a textual entailment model through an adversarial training objective. ",
+      "gen": "We propose a framework for building robust models by using adversarial learning to encourage models to learn latent, bias-free representations.",
+      "rouge_l": 0.169,
+      "token_f1": 0.2817,
+      "secs": 3.9
+    },
+    {
+      "id": "HkgEQnRqYQ",
+      "ref": "A new state-of-the-art approach for knowledge graph embedding. Presents a neural link prediction scoring function that can infer symmetry, anti-symmetry, inversion and composition patterns of relations in a knowledge base. This paper proposes an approach to knowledge graph embedding by modeling relations as rotations in the complex vector space. Proposes a method for graph embedding to be used for link prediction",
+      "gen": "We propose a new approach for knowledge graph embedding called RotatE, which is able to model and infer various relation patterns including: symmetry/antisymmetry, inversion, and composition.",
+      "rouge_l": 0.2609,
+      "token_f1": 0.3043,
+      "secs": 8.75
+    },
+    {
+      "id": "rkeDJ04Mf",
+      "ref": "We modified the CNN using HyperNetworks and observed better robustness against adversarial examples. Improving the robustness and reliability of deep convolution neural networks by using data-dependent convolution kernels",
+      "gen": "We propose a simple yet effective method to improve robustness of convolutional neural networks (CNNs) to adversarial attacks by using data dependent adaptive convolution kernels.",
+      "rouge_l": 0.4074,
+      "token_f1": 0.4444,
+      "secs": 9.63
+    },
+    {
+      "id": "HyxnZh0ct7",
+      "ref": "We propose a meta-learning approach for few-shot classification that achieves strong performance at high-speed by back-propagating through the solution of fast solvers, such as ridge regression or logistic regression. The paper proposes an algorithm for meta-learning which amounts to fixing the features (ie all hidden layers of a deep NN), and treating each task as having its own final layer which could be a ridge regression or a logistic regression. This paper proposes a meta-learning approach for the problem of few-shot classification, they use a  method based on parametrizing the learner for each task by a closed-form solver.",
+      "gen": "We propose a simple and novel approach to the problem of few-shot learning that achieves performance competitive with or superior to the state of the art on three benchmarks.",
+      "rouge_l": 0.2206,
+      "token_f1": 0.2941,
+      "secs": 9.52
+    },
+    {
+      "id": "HJfSEnRqKQ",
+      "ref": "We provide a new perspective on training a machine learning model from scratch in hierarchical label setting, i.e. thinking of it as two-way communication between human and algorithms, and study how we can both measure and improve the efficiency.  Introduces a new Active Learning setting where the oracle offers a partial or weak label instead of querying for a particular example's label, leading to a simpler retrieval of information. This paper proposes a method of active learning with partial feedback that outperforms existing baselines under a limited budget. The paper considers a multiclass classification problem in which labels are grouped in a given number M of subsets, which contain all individual labels as singletons.",
+      "gen": "We propose active learning with partial labels (ALPF), a framework for multiclass classification that allows the learner to ask binary questions about examples belonging to chosen classes, thereby reducing annotation costs and improving accuracy.",
+      "rouge_l": 0.106,
+      "token_f1": 0.1854,
+      "secs": 12.02
+    },
+    {
+      "id": "rJg4J3CqFm",
+      "ref": "We show that Wasserstein spaces are good targets for embedding data with complex semantic structure. Learns embeddings in a discrete space of probability distributions, using a minimized, regularised version of Wasserstein distances. The paper describes a new embedding method that embeds data to the space of probability measures endowed with the Wasserstein distance.  The paper proposes embedding the data into low-dimensional Wasserstein spaces, which can capture the underlying structure of the data more accurately.",
+      "gen": "We propose to learn embeddings of data in Wasserstein space, which is a metric space that can capture a wide variety of metric structures.",
+      "rouge_l": 0.1818,
+      "token_f1": 0.3232,
+      "secs": 7.12
+    },
+    {
+      "id": "SJzMATlAZ",
+      "ref": "A clustering algorithm that performs joint nonlinear dimensionality reduction and clustering by optimizing a global continuous objective. Presents a clustering algorithm by jointly solving deep autoencoder and clustering as a global continuous objective, showing better results than state-of-the-art clustering schemas. Deep Continuous Clustering is a clustering method that integrates the autoencoder objective with the clustering objective then train using SGD.",
+      "gen": "We present a clustering algorithm that performs nonlinear dimensionality reduction and clustering jointly.",
+      "rouge_l": 0.2895,
+      "token_f1": 0.2895,
+      "secs": 5.1
+    },
+    {
+      "id": "SJzYdsAqY7",
+      "ref": "To accelerate the computation of convolutional neural networks, we propose a new two-step pruning technique which achieves a higher Winograd-domain weight sparsity without changing the network structure. Proposes a spatial-Winograd pruning framework which allows pruned weight from the spatial domain to be kept in the Winograd domain and improves the sparsity of the Winograd domain. Proposes two techniques for pruning convolutional layers which use the Winograd algorithm",
+      "gen": "We propose a new pruning method for Winograd convolution that achieves high Winograd-domain sparsity without changing the network structure.",
+      "rouge_l": 0.3111,
+      "token_f1": 0.3556,
+      "secs": 5.26
+    },
+    {
+      "id": "SygHGnRqK7",
+      "ref": "We propose a Bayesian nonparametric model for federated learning with neural networks. Uses beta process to do federated neural matching. The paper considers federate learning of neural networks, where data is distributed on multiple machines and the allocation of data points is potentially inhomogenous and unbalanced.",
+      "gen": "We develop a Bayesian nonparametric framework for federated learning with neural networks, enabling inference of global models without additional supervision or data pooling.",
+      "rouge_l": 0.3478,
+      "token_f1": 0.3478,
+      "secs": 7.36
+    },
+    {
+      "id": "B1n8LexRZ",
+      "ref": "General method to train expressive MCMC kernels parameterized with deep neural networks. Given a target distribution p, our method provides a fast-mixing sampler, able to efficiently explore the state space. Proposes a generalized HMC by modifying the leapfrog integrator using neural networks to make the sampler to converge and mix quickly. ",
+      "gen": "We present a general-purpose method to train Markov chain Monte Carlo kernels, parameterized by deep neural networks, that converge and mix quickly to their target distribution.",
+      "rouge_l": 0.3291,
+      "token_f1": 0.4557,
+      "secs": 8.79
+    },
+    {
+      "id": "B1xhQhRcK7",
+      "ref": "We show that rare but catastrophic failures may be missed entirely by random testing, which poses issues for safe deployment. Our proposed approach for adversarial testing fixes this. Proposes a method which learns a failure probability predictor for a learned agent, leading to predictions of which initial states cause a system to fail. This paper proposes an importance sampling approach to sampling failure cases for RL algorithms based on a function learned via a neural network on failures that occur during agent training This paper proposed an adversarial approach to identifying catastrophic failure cases in reinforcement learning.",
+      "gen": "We propose a method to evaluate learning systems in safety critical domains by identifying scenarios where learned agents fail and estimating their failure probabilities.",
+      "rouge_l": 0.0992,
+      "token_f1": 0.1818,
+      "secs": 6.87
+    },
+    {
+      "id": "rylDfnCqF7",
+      "ref": "To address posterior collapse in VAEs, we propose a novel yet simple training procedure that aggressively optimizes inference network with more updates. This new training procedure mitigates posterior collapse and leads to a better VAE model.  Looks into the phenomenon of posterior collapse, showing that increased training of the inference network can reduce the problem and lead to better optima. Authors propose changing the training procedure of VAEs only as a solution to posterior collapse, leaving the model and objective untouched.",
+      "gen": "We investigate posterior collapse in VAE training and propose a simple modification to the inference network that avoids the problem.",
+      "rouge_l": 0.2376,
+      "token_f1": 0.3366,
+      "secs": 7.5
+    },
+    {
+      "id": "BJhxcGZCW",
+      "ref": "Generatively discover meaningful, novel entity pairs with a certain medical relationship by purely learning from the existing meaningful entity pairs, without the requirement of additional text corpus for discriminative extraction. Presents a variational autoencoder for generating entity pairs given a relation in a medical setting. In the medical context, this paper describes the classic problem of \"knowledge base completion\" from structured data only.",
+      "gen": "We propose a generative model for discovering meaningful and novel relational medical entity pairs from existing ones.",
+      "rouge_l": 0.15,
+      "token_f1": 0.225,
+      "secs": 6.15
+    },
+    {
+      "id": "B1e0X3C9tQ",
+      "ref": "We closely analyze the VAE objective function and draw novel conclusions that lead to simple enhancements. Proposes a two-stage VAE method to generate high-quality samples and avoid blurriness. This paper analyzes the Gaussian VAEs. The paper provides a number of theoretical results on \"vanilla\" Gaussian Variational Auto-Encoders, which are then used to build a new algorithm called \"2 stage VAEs\".",
+      "gen": "We rigorously analyze the VAE objective and develop a simple enhancement that produces crisp samples and competitive FID scores.",
+      "rouge_l": 0.2195,
+      "token_f1": 0.2683,
+      "secs": 7.63
+    },
+    {
+      "id": "H1zriGeCZ",
+      "ref": "A hyperparameter tuning algorithm using discrete Fourier analysis and compressed sensing Investigates problem of optimizing hyperparameters under the assumption that the unknown function can be approximated, showing that the approximate minimization can be performed over the boolean hypercube. The paper explores hyperparameter optimization by assuming structure in the unknown function mapping hyperparameters to classification accuracy",
+      "gen": "We propose a fast algorithm for hyperparameter optimization inspired by techniques from the analysis of Boolean functions.",
+      "rouge_l": 0.1667,
+      "token_f1": 0.25,
+      "secs": 5.73
+    },
+    {
+      "id": "Byt3oJ-0W",
+      "ref": "A new method for gradient-descent inference of permutations, with applications to latent matching inference and supervised learning of permutations with neural networks The paper utilizes finite approximation of the Sinkhorn operator to describe how one can construct a neural network for learning from permutation valued training data.  The paper proposes a new method that approximates the discrete max-weight for learning latent permutations",
+      "gen": "We introduce a new method for learning in latent variable models that approximate discrete maximum-weight matching using the continuous Sinkhorn operator.",
+      "rouge_l": 0.2093,
+      "token_f1": 0.3023,
+      "secs": 6.97
+    },
+    {
+      "id": "BJGVX3CqYm",
+      "ref": "A novel differentiable neural architecture search framework for mixed quantization of ConvNets. The authors introduce a new method for neural architecture search which selects the precision quantization of weights at each neural network layer, and use it in the context of network compression. The paper presents a new approach in network quantization by quantizing different layers with different bit-widths and introduces a new differentiable neural architecture search framework.",
+      "gen": "We propose a differentiable neural architecture search (DNAS) framework to efficiently explore the design space of quantizing different layers with different bit-widths, achieving state-of-the-art compression while maintaining performance.",
+      "rouge_l": 0.297,
+      "token_f1": 0.3564,
+      "secs": 10.74
+    },
+    {
+      "id": "Hk5elxbRW",
+      "ref": "Smooth Loss Function for Top-k Error Minimization Proposes using top-k loss with deep models to address the problem of class confusion with similar classes both present or absent of the training dataset. Smoothes the top-k losses. This paper introduces a smooth surrogate loss function for the top-k SVM, for the purpose of plugging the SVM to the deep neural networks.",
+      "gen": "We propose a family of loss functions that are smooth and have non-sparse gradients, which are suitable for top-$k$ classification. We provide an algorithm with a time complexity of $\\mathcal{O}(k n)$ and a novel approximation to obtain fast and stable algorithms on GPUs with single floating point precision.",
+      "rouge_l": 0.1552,
+      "token_f1": 0.2069,
+      "secs": 16.19
+    },
+    {
+      "id": "BklKFo09YX",
+      "ref": "We introduce Mol-CycleGAN - a new generative model for optimization of molecules to augment drug design. The paper presents an approach for optimizing molecular properties based on the application of CycleGANs to variational autoencoders for molecules and employs a domain-specific VAE called Junction Tree VAE (JT-VAE). This paper uses a variational autoencoders to learn a translation function, from the set of molecules without the interested property to the set of molecules with the property. ",
+      "gen": "A CycleGAN-based model for generating structurally similar molecules with optimized physicochemical properties.",
+      "rouge_l": 0.1124,
+      "token_f1": 0.1798,
+      "secs": 5.31
+    },
+    {
+      "id": "rJFOptp6Z",
+      "ref": "We take face recognition as a breaking point and propose model distillation with knowledge transfer from face classification to alignment and verification This paper proposes to transfer the classifier from the model for face classification to the task of alignment and verification. The manuscript presents experiments on distilling knowledge from a face classification model to student models for face alignment and verification.",
+      "gen": "We propose a model distillation method that transfers knowledge from face classification to alignment and verification, achieving strong performance on regression and retrieval tasks.",
+      "rouge_l": 0.3256,
+      "token_f1": 0.3488,
+      "secs": 6.84
+    },
+    {
+      "id": "ryCM8zWRb",
+      "ref": "Improving session-based recommendations with RNNs (GRU4Rec) by 35% using newly designed loss functions and sampling. This paper analyzes existing loss functions for session-based recommendations and proposes two novel losses functions which add a weighting to existing ranking-based loss functions Presents modifications on top of earlier work for session-based recommendation using RNN by weighting negative examples by their \"relevance\" This paper discusses the issues for optimizing the loss functions in GRU4Rec, proposes tricks for optimizing, and suggests an enhanced version.",
+      "gen": "We propose a novel ranking loss function for RNNs in recommendation settings that achieves state-of-the-art performance on session-based recommendation tasks.",
+      "rouge_l": 0.1308,
+      "token_f1": 0.243,
+      "secs": 6.57
+    },
+    {
+      "id": "rJUBryZ0W",
+      "ref": "We develop a lifelong learning approach to transfer learning based on PAC-Bayes theory, whereby priors are adjusted as new tasks are encountered thereby facilitating the learning of novel tasks. A novel PAC-Bayesian risk bound that serves as an objective function for multi-task machine learning, and an algorithm for minimizing a simplified version of that objective function. Extends existing PAC-Bayes bounds to multi-task learning, to allow the prior to be adapted across different tasks.",
+      "gen": "We develop a framework for lifelong learning in deep neural networks that incorporates generalization bounds from the PAC-Bayes framework to learn representations that capture common structure across tasks while remaining flexible for novel ones.",
+      "rouge_l": 0.1947,
+      "token_f1": 0.3009,
+      "secs": 9.72
+    },
+    {
+      "id": "HJSA_e1AW",
+      "ref": "A tailored version of Adam for training DNNs, which bridges the generalization gap between Adam and SGD. Proposes a variant of ADAM optimization algorithm that normalizes weights of each hidden unit using batch normalization Extension of the Adam optimization algorithm to preserve the update direction by adapting the learning rate for the incoming weights to a hidden unit jointly using the L2 norm of the gradient vector",
+      "gen": "We propose a new algorithm, ND-Adam, which controls the update direction and step size more precisely, and thus bridges the generalization gap between Adam and SGD.",
+      "rouge_l": 0.234,
+      "token_f1": 0.3191,
+      "secs": 7.67
+    },
+    {
+      "id": "Bk8ZcAxR-",
+      "ref": "We show how we can use the successor representation to discover eigenoptions in stochastic domains, from raw pixels. Eigenoptions are options learned to navigate the latent dimensions of a learned representation. Extends the idea of eigenoptions to domains with stochastic transitions and where state features are learned. Shows equivalence between proto value functions and successor representations and derives the idea of eigen options as a mechanism in option discovery The paper is a follow up on previous work by Machado et al. (2017) showing how proto-value functions can be used to define options called “eigenoptions”.",
+      "gen": "We propose a method for discovering eigenoptions in reinforcement learning, which are options obtained from representations that encode diffusive information flow in the environment.",
+      "rouge_l": 0.1333,
+      "token_f1": 0.1667,
+      "secs": 7.24
+    },
+    {
+      "id": "B1MAJhR5YX",
+      "ref": "We provide improved upper bounds for the number of linear regions used in network expressivity, and an highly efficient algorithm (w.r.t. exact counting) to obtain probabilistic lower bounds on the actual number of linear regions. Contributes to the study of the number of linear regions in RELU neural networks by using an approximate probabilistic counting algorithm and analysis Builds off previous work studying the counting of linear regions in deep neural networks, and improves the upper bound previously proposed by changing the dimensionality constraint The paper deals with expressiveness of a piecewise linear neural network, characterized by the number of linear regions of the function modeled, and leverages probabilistic algorithms to compute the bounds faster, and proves tighter bounds.",
+      "gen": "We present a probabilistic algorithm to estimate the number of linear regions in rectifier networks and a tighter upper bound that leverages network coefficients.",
+      "rouge_l": 0.1931,
+      "token_f1": 0.2483,
+      "secs": 7.16
+    },
+    {
+      "id": "B1fbosCcYm",
+      "ref": "A biologically inspired working memory that can be integrated in recurrent visual attention models for state of the art performance Introduces a new network architecture inspired by visual attentive working memory and applies it to classification tasks and using it as a generative model The paper augments the recurrent attention model with a novel Hebb-Rosenblatt working memory model and achieves competitive results on MNIST",
+      "gen": "We introduce a novel visual working memory model that uses transformational attention to learn a memory over each image it sees.",
+      "rouge_l": 0.186,
+      "token_f1": 0.2791,
+      "secs": 6.71
+    },
+    {
+      "id": "HJgOl3AqY7",
+      "ref": "The paper uses Variational Auto-Encoding and network conditioning for Musical Timbre Transfer, we develop and generalize our architecture for many-to-many instrument transfers together with visualizations and evaluations. Proposes a Modulated Variational auto-Encoder to perform musical timbre transfer by replacing the usual adversarial translation criterion by a Maxiimum Mean Discrepancy Describes a many-to-many model for musical timbre transfer which builds on recent developments in domain and style transfer Proposes a hybrid VAE-based model to perform timbre transfer on recordings of musical instruments.",
+      "gen": "We introduce a new generative model for musical timbre transfer that combines Feature-wise Linear Modulation with Maximum Mean Discrepancy, enabling multi-domain transfer in a single architecture.",
+      "rouge_l": 0.1724,
+      "token_f1": 0.2586,
+      "secs": 8.82
+    },
+    {
+      "id": "HJx54i05tX",
+      "ref": "We study the behavior of weight-tied multilayer vanilla autoencoders under the assumption of random weights. Via an exact characterization in the limit of large dimensions, our analysis reveals interesting phase transition phenomena. A theoretical analysis of autoencoders with weights tied between encoder and decoder (weight-tied) via mean field analysis Analyses the performances of weighted tied auto-encoders by building on recent progress in analysis of high-dimensional statistics problems and specifically, the message passing algorithm This paper studies auto-encoders under several assumptions, and points out that this model of random autoencoder can be elegantly and rigorously analysed with one-dimensional equations.",
+      "gen": "We study the behavior of weight-tied multilayer vanilla autoencoders under the assumption of random weights, providing insights into phase transitions, sensitivity to perturbations, and training pitfalls.",
+      "rouge_l": 0.2748,
+      "token_f1": 0.2748,
+      "secs": 9.77
+    },
+    {
+      "id": "rkgwuiA9F7",
+      "ref": "Inspired by prior work on Sliced-Wasserstein Autoencoders (SWAE) and kernel smoothing we construct a new generative model – Cramer-Wold AutoEncoder (CWAE). This paper proposes a WAE variant based on a new statistical distance between the encoded data distribution and the latent prior distribution Introduces a variation on the Wasserstein AudoEncoders which is a novel regularized auto-encoder architecture that proposes a specific choice of the divergence penalty This paper proposes the Cramer-Wold autoencoder, which uses the Cramer-Wold distance between two distributions based on the Cramer-Wold Theorem.",
+      "gen": "We propose a new generative model based on the Cramer-Wold distance, which is a novel distance function and has a simple closed-form in the case of normal prior.",
+      "rouge_l": 0.2333,
+      "token_f1": 0.35,
+      "secs": 9.41
+    },
+    {
+      "id": "S1GkToR5tm",
+      "ref": "We use a GAN discriminator to perform an approximate rejection sampling scheme on the output of the GAN generator.  Proposes a rejection sampling algorithm for sampling from the GAN generator. This paper proposed a post-processing rejection sampling scheme for GANs, named Discriminator Rejection Sampling, to help filter ‘good’ samples from GANs’ generator.",
+      "gen": "We propose a rejection sampling scheme using the discriminator of a GAN to approximately correct errors in the GAN generator distribution.",
+      "rouge_l": 0.2973,
+      "token_f1": 0.3784,
+      "secs": 5.67
+    },
+    {
+      "id": "SyGT_6yCZ",
+      "ref": "A simple fast method for extracting visual features from convolutional neural networks Proposes a fast way to learn convolutional features that later can be used with any classifier by using reduced numbers of training epocs and specific schedule delays of learning rate Use a learning rate decay scheme that is fixed relative to the number of epochs used in training and extract the penultimate layer output as features to train a conventional classifier.",
+      "gen": "We propose a simple and fast way to train supervised convolutional models to feature extraction while still maintaining its high-quality.",
+      "rouge_l": 0.1489,
+      "token_f1": 0.1915,
+      "secs": 5.53
+    },
+    {
+      "id": "BJej72AqF7",
+      "ref": "We provide new insights and interpretations of RNNs from a max-affine spline operators perspective. Rewrites equations of Elman RNN in terms of so-called max-affine spline operators Provide a novel approach toward understanding RNNs using max-affline spline operators (MASO) by rewriting them with piecewise affine and convex activations MASOs The authors build upon max-affine spline operator interpetation of a substantial class of deep networks, focusing on Recurrent Neural Networks using noise in initial hidden state acts as regularization",
+      "gen": "We develop a framework for understanding and improving recurrent neural networks using max-affine spline operators.",
+      "rouge_l": 0.1633,
+      "token_f1": 0.2449,
+      "secs": 4.14
+    },
+    {
+      "id": "BJzmzn0ctX",
+      "ref": "We scale Neural Theorem Provers to large datasets, improve the rule learning process, and extend it to jointly reason over text and Knowledge Bases. Proposes an extension of the Neural Theorem Provers system that addresses the main issues of this model by reducing the time and space complexity of the model Scales NTPs by using approximate nearest neighbour search over facts and rules during unification and suggests parameterizing predicates using attention over known predicates improves upon the previously proposed Neural Theorem Prover approach by using nearest neighbor search.",
+      "gen": "We propose a new approach for reasoning over text and knowledge bases using a combination of neural theorem provers and attention mechanisms.",
+      "rouge_l": 0.2182,
+      "token_f1": 0.2545,
+      "secs": 6.69
+    },
+    {
+      "id": "HyFaiGbCW",
+      "ref": "Generalization of the relationships learnt between pairs of images using a small training data to previously unseen types of images using an explainable dynamical systems model, Reservoir Computing, and a biologically plausible learning technique based on analogies. Claims results of \"combining transformations\" in the context of RC by using an echo-state network with standard tanh acctivations with the difference that recurrent weights are not trained Novel method of classifying different distorions of MNIST data The paper uses an echo state network to learn to classify image transformations between pairs of images into one of fives classes.",
+      "gen": "We investigate the methods by which a Reservoir Computing Network (RCN) learns concepts such as 'similar' and 'different' between pairs of images using a small training dataset and generalizes these concepts to previously unseen types of data.",
+      "rouge_l": 0.2239,
+      "token_f1": 0.3284,
+      "secs": 11.18
+    },
+    {
+      "id": "H1xAH2RqK7",
+      "ref": "We present Generative Adversarial Privacy and Fairness (GAPF), a data-driven framework for learning private and fair representations with certified privacy/fairness guarantees This paper uses a GAN model to provide an overview of the related work to Private/Fair Representation Learning (PRL). This paper presents an adversarial-based approach for private and fair representations by learned distortion of data that minimises the dependency on sensitive variables while the degree of distortion is constrained. The authors describe a framework of how to learn a demographic parity representation that can be used to train certain classifiers.",
+      "gen": "We present a data-driven framework for learning private and fair representations of the data, which decouples sensitive attributes from the rest of the dataset.",
+      "rouge_l": 0.3167,
+      "token_f1": 0.3167,
+      "secs": 7.2
+    },
+    {
+      "id": "H1g0piA9tQ",
+      "ref": "We present metrics and an optimal attack for evaluating models that defend against adversarial examples using confidence thresholding This paper introduces a family of attack on confidence thresholding algortihms, focusing mainly on evaluation methodologies. Proposes an evaluation method for confidence thresholding defense models and an approach for generating adversarial examples by choosing the wrong class with the most confidence when using targeted attacks The paper presents an evaluation methodology for evaluating attacks on confidence thresholding methods and proposes a new kind of attack.",
+      "gen": "We propose a new class of adversarial attacks that are optimal in a variety of theoretical settings, including one realistic setting: attacks against linear models.",
+      "rouge_l": 0.1296,
+      "token_f1": 0.2593,
+      "secs": 7.94
+    },
+    {
+      "id": "Sklsm20ctX",
+      "ref": "a novel method to learn with sparse reward using adversarial reward re-labeling Proposes to use a competitive multi-agent setting for encouraging exploration and shows that CER + HER > HER ~ CER Propose a new method for learning from sparse rewards in model-free reinforcement learning settings and densifying reward To address the sparse reward problems and encourage exploration in RL algorithms, the authors propose a relabeling strategy called Competitive Experience Reply (CER).",
+      "gen": "We propose a competitive experience replay method that efficiently supplements a sparse reward by placing learning in the context of an exploration competition between a pair of agents.",
+      "rouge_l": 0.18,
+      "token_f1": 0.28,
+      "secs": 7.94
+    },
+    {
+      "id": "rygkk305YQ",
+      "ref": "Building a TTS model with Gaussian Mixture VAEs enables fine-grained control of speaking style, noise condition, and more. Describes the conditioned GAN model to generate speaker conditioned Mel spectra by augmenting the z-space corresponding to the identification This paper proposes a two layer latent variable model to obtain disentangled latent representation, thus facilitating fine-grained control over various attributes This paper proposes a model that can control non-annotated attributes such as speaking style, accent, background noise, etc.",
+      "gen": "A neural end-to-end text-to-speech model that can control latent attributes in generated speech, such as speaking style, accent, background noise, and recording conditions.",
+      "rouge_l": 0.2804,
+      "token_f1": 0.3178,
+      "secs": 8.54
+    },
+    {
+      "id": "B12Js_yRb",
+      "ref": "Enabling Visual Question Answering models to count by handling overlapping object proposals. This paper proposes a hand-designed network architecture on a graph of object proposals to perform soft non-maximum suppression to get object count. Focuses on a counting problem in visual question answering using attention mechanism and propsoe a differentiable counting compoent which explicitly counts the number of objects This paper tackles the object counting problem in visual question answering, it proposes many heuristics to find the correct count.",
+      "gen": "We propose a neural network component that allows robust counting from object proposals for visual question answering models.",
+      "rouge_l": 0.1414,
+      "token_f1": 0.1818,
+      "secs": 4.25
+    },
+    {
+      "id": "rJedbn0ctQ",
+      "ref": "A simple and training-free approach for sentence embeddings with competitive performance compared with sophisticated models requiring either large amount of training data or prolonged training time. Presented a new training-free way of generating sentence embedding with systematic analysis Proposes a new geometry-based method for sentence embedding from word embedding vectors by quantifying the novelty, significance, and corpus-uniqueness of each word This paper explores sentence embedding based on orthogonal decomposition of the spanned space by word embeddings",
+      "gen": "We propose a simple and robust training-free approach for building sentence representations. Inspired by the Gram-Schmidt Process in geometric theory, we build an orthogonal basis of the subspace spanned by a word and its surrounding context in a sentence. We model the semantic meaning of a word in a sentence based on two aspects. One is its relatedness to the word vector subspace already spanned by its",
+      "rouge_l": 0.2819,
+      "token_f1": 0.349,
+      "secs": 10.02
+    },
+    {
+      "id": "HJcSzz-CZ",
+      "ref": "We propose novel extensions of Prototypical Networks that are augmented with the ability to use unlabeled examples when producing prototypes. This paper is an extension of a prototypical network that considers employing the unlabeled examples available to help train each episode Studies the problem of semi-supervised few-shot classification by extending the prototypical networks into the setting of semi-supervised learning with example from distractor classes Extends the Prototypical Network to the semi-supervised setting by updating prototypes using assigned pseudo-labels, dealing with distractors, and weighing samples using distance to the original prototypes.",
+      "gen": "We propose novel Prototypical Networks that can learn to leverage unlabeled examples when producing prototypes.",
+      "rouge_l": 0.2182,
+      "token_f1": 0.2182,
+      "secs": 3.56
+    },
+    {
+      "id": "SyMhLo0qKQ",
+      "ref": "We theoretically prove that linear interpolations are unsuitable for analysis of trained implicit generative models.  Studies the problem of when the linear interpolant between two random variables follows the same distribution, related to prior distribution of an implicit generative model This work asks how to interpolate in the latent space given a latent variable model.",
+      "gen": "We investigate the properties of latent space prior distributions in the context of linear interpolations between two random latent vectors.",
+      "rouge_l": 0.24,
+      "token_f1": 0.4,
+      "secs": 4.06
+    },
+    {
+      "id": "rk1FQA0pW",
+      "ref": "Detection of lung nodule starting from projection data rather than images. DNNs are used for patch-based lung nodule detection in CT projection data. Jointly modeling computed tomography reconstruction and lesion detection in the lung by training the mapping from raw sinogram to detection outputs in an end-to-end manner Presents an end to end training of a CNN architecture that combines CT image signal processing and image analysis.",
+      "gen": "We propose an end-to-end DNN for abnormality detection in medical imaging, trained from original data rather than reconstructed images.",
+      "rouge_l": 0.1319,
+      "token_f1": 0.2637,
+      "secs": 3.89
+    },
+    {
+      "id": "BkiIkBJ0b",
+      "ref": "We quantitatively and qualitatively evaluate deep reinforcement learning based navigation methods under a variety of conditions to answer the question of how close they are to replacing classical path planners and mapping algorithms. Evaluate a Deep RL-based model on training mazes by measuring repeated latency to goal and comparison to shortest route",
+      "gen": "We show that deep reinforcement learning algorithms do not perform mapping or path planning, but rather wall-following strategies.",
+      "rouge_l": 0.1389,
+      "token_f1": 0.1944,
+      "secs": 3.66
+    }
+  ]
+}

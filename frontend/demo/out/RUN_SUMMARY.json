@@ -1,0 +1,100 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-25T14:03:53.296Z",
+  "orchestrator": "SciForge-OSS",
+  "problem_anchor": "What shared retrieval bottleneck appears across these four local papers, and which minimal ablation separates memory limits from attention limits?",
+  "work_mode": "lab",
+  "mode": "Qwen proposals + verbatim evidence",
+  "capability_boundary": "Idea-stage only. Deterministic stages extract verbatim evidence; Qwen3.5-0.8B writes grounded proposals from it. It is not an autonomous scientist. No experiments, plots, method design, paper writing, or rebuttal. Human review is mandatory.",
+  "model": {
+    "base_url": "http://127.0.0.1:18120/v1",
+    "model": "qwen3.5-0.8b",
+    "reachable": true
+  },
+  "stages": {
+    "lit_survey": {
+      "papers": 4,
+      "notes": 4,
+      "live_model_notes": 0,
+      "live_fallback_notes": 0,
+      "gaps": 5,
+      "recency_ratio": 0.75,
+      "mode": "dry-run"
+    },
+    "evidence": {
+      "papers": 4,
+      "limitations": 16,
+      "mechanisms": 15,
+      "settings": 0
+    },
+    "gap": {
+      "gaps": 5,
+      "gap_ids": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-04",
+        "GAP-05"
+      ]
+    },
+    "matches": {
+      "matches": 7,
+      "gaps_with_matches": 4
+    },
+    "idea": {
+      "roots": 3,
+      "promoted": 3,
+      "final": 3,
+      "final_ids": [
+        "IDEA-001",
+        "IDEA-002",
+        "IDEA-003"
+      ],
+      "exploratory": 0,
+      "language": "en",
+      "direction_language": "en",
+      "corpus_language": "en",
+      "work_mode": "lab",
+      "rejected": 0
+    },
+    "critic": {
+      "verdict": "PASS",
+      "errors": 0,
+      "warnings": 0
+    },
+    "verifier": {
+      "status": "scored",
+      "scored": 3,
+      "selected": [
+        "IDEA-003",
+        "IDEA-002",
+        "IDEA-001"
+      ],
+      "top": "IDEA-003",
+      "overall": 3.338
+    }
+  },
+  "artifacts": [
+    "literature/verified_papers.json",
+    "literature/paper_notes.json",
+    "literature/landscape_report.md",
+    "literature/GAP_REPORT.md",
+    "literature/gaps.json",
+    "literature/GAP_ANCHORS.json",
+    "literature/VERIFICATION_LOG.md",
+    "literature/EVIDENCE_TABLE.json",
+    "literature/EVIDENCE_TABLE.md",
+    "literature/MATCHES.json",
+    "literature/MATCHES.md",
+    "refine-logs/IDEA_CANDIDATES.md",
+    "refine-logs/IDEA_DAG.json",
+    "refine-logs/SEARCH_LOG.md",
+    "refine-logs/FINAL_PROPOSAL.md",
+    "refine-logs/GAP_ANCHOR_LOG.md",
+    "refine-logs/CRITIC_AUDIT.json",
+    "refine-logs/CRITIC_REPORT.md",
+    "refine-logs/DECISION.json",
+    "refine-logs/RECOMMENDATION.md",
+    "ANCHOR.json"
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "base_config": null,
+  "rows": [
+    {
+      "name": "base",
+      "edits": {},
+      "iters": 30,
+      "step_ms_mean": 1906.1,
+      "step_ms_median": 983.9,
+      "loss_first": 1.948456,
+      "loss_last": 1.535383,
+      "max_reserved_mb": 30108.0,
+      "log": "/workspace/qwen3_5_0.8B_ascend/logs/sweep_base.log"
+    },
+    {
+      "name": "prefetch_f0",
+      "edits": {
+        "num_to_forward_prefetch": 0
+      },
+      "iters": 30,
+      "step_ms_mean": 972.9,
+      "step_ms_median": 915.8,
+      "loss_first": 1.948456,
+      "loss_last": 1.53472,
+      "max_reserved_mb": 30592.0,
+      "log": "/workspace/qwen3_5_0.8B_ascend/logs/sweep_prefetch_f0.log"
+    },
+    {
+      "name": "prefetch_f2",
+      "edits": {
+        "num_to_forward_prefetch": 2
+      },
+      "iters": 30,
+      "step_ms_mean": 957.7,
+      "step_ms_median": 912.3,
+      "loss_first": 1.948456,
+      "loss_last": 1.534945,
+      "max_reserved_mb": 30550.0,
+      "log": "/workspace/qwen3_5_0.8B_ascend/logs/sweep_prefetch_f2.log"
+    },
+    {
+      "name": "prefetch_b0",
+      "edits": {
+        "num_to_backward_prefetch": 0
+      },
+      "iters": 30,
+      "step_ms_mean": 999.9,
+      "step_ms_median": 959.5,
+      "loss_first": 1.948456,
+      "loss_last": 1.536475,
+      "max_reserved_mb": 30550.0,
+      "log": "/workspace/qwen3_5_0.8B_ascend/logs/sweep_prefetch_b0.log"
+    },
+    {
+      "name": "offload_off",
+      "edits": {
+        "enable_activation_offload": false
+      },
+      "iters": 30,
+      "step_ms_mean": 964.5,
+      "step_ms_median": 951.2,
+      "loss_first": 1.948456,
+      "loss_last": 1.537398,
+      "max_reserved_mb": 33406.0,
+      "log": "/workspace/qwen3_5_0.8B_ascend/logs/sweep_offload_off.log"
+    }
+  ],
+  "note": "Historical sweep; the config file was removed during versionless cleanup. The measured rows are retained."
+}

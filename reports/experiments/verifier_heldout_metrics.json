@@ -1,0 +1,21 @@
+{
+  "pairwise_acc": 0.852,
+  "pairwise_n": 357,
+  "top1_acc": 0.32,
+  "top1_tie_acc": 0.6,
+  "top3_recall": 0.92,
+  "test_groups": 25,
+  "mechanical_baseline": {
+    "pairwise_acc": 0.669,
+    "pairwise_n": 357,
+    "top1_acc": 0.28,
+    "top1_tie_acc": 0.4,
+    "top3_recall": 0.72,
+    "test_groups": 25
+  },
+  "spearman": 0.653,
+  "n_train": 3988,
+  "n_test": 170,
+  "best_epoch": 1,
+  "head": "/workspace/qwen3_5_0.8B_ascend/data/verifier/verifier.pt"
+}

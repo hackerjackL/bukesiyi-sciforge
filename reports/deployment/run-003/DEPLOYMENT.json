@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-06T19:15:16+00:00",
+  "status": "stopped",
+  "pid": 276956,
+  "port": 18120,
+  "model_path": "/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export",
+  "model_id": "qwen3.5-0.8b",
+  "device": "npu:0",
+  "dtype": "bfloat16",
+  "gdn_impl": "triton",
+  "conv_impl": "triton",
+  "mtp": {
+    "requested": false,
+    "loaded": false,
+    "enabled": false,
+    "failed_reason": null
+  },
+  "best_config": {
+    "name": "balanced",
+    "max_batch_size": 8,
+    "mtp": false
+  },
+  "load_s": 46.01,
+  "server_log": "reports/deployment/run-003/deployed.log",
+  "tuning": [
+    {
+      "config": {
+        "name": "balanced",
+        "max_batch_size": 8,
+        "mtp": false
+      },
+      "port": 60919,
+      "load_s": 222.06,
+      "model_id": "qwen3.5-0.8b",
+      "dtype": "bfloat16",
+      "gdn_impl": "triton",
+      "conv_impl": "triton",
+      "mtp": {
+        "requested": false,
+        "loaded": false,
+        "enabled": false,
+        "failed_reason": null
+      },
+      "smoke": {
+        "text": "Ready",
+        "completion_tokens": 1,
+        "latency_s": 2.201
+      },
+      "bench_c1": {
+        "concurrency": 1,
+        "wall_s": 0.895,
+        "ok": 1,
+        "failed": 0,
+        "output_tokens": 32,
+        "aggregate_tok_s": 35.75,
+        "cold_first_request_s": 0.9
+      },
+      "bench_c8": {
+        "concurrency": 8,
+        "wall_s": 1.027,
+        "ok": 8,
+        "failed": 0,
+        "output_tokens": 256,
+        "aggregate_tok_s": 249.22,
+        "cold_first_request_s": 0.896
+      },
+      "log": "reports/deployment/run-003/balanced.log",
+      "status": "ok",
+      "score": 249.22
+    },
+    {
+      "config": {
+        "name": "throughput",
+        "max_batch_size": 16,
+        "mtp": false
+      },
+      "port": 36943,
+      "load_s": 136.02,
+      "model_id": "qwen3.5-0.8b",
+      "dtype": "bfloat16",
+      "gdn_impl": "triton",
+      "conv_impl": "triton",
+      "mtp": {
+        "requested": false,
+        "loaded": false,
+        "enabled": false,
+        "failed_reason": null
+      },
+      "smoke": {
+        "text": "Ready",
+        "completion_tokens": 1,
+        "latency_s": 0.11
+      },
+      "bench_c1": {
+        "concurrency": 1,
+        "wall_s": 0.918,
+        "ok": 1,
+        "failed": 0,
+        "output_tokens": 32,
+        "aggregate_tok_s": 34.84,
+        "cold_first_request_s": 0.936
+      },
+      "bench_c8": {
+        "concurrency": 8,
+        "wall_s": 1.08,
+        "ok": 8,
+        "failed": 0,
+        "output_tokens": 256,
+        "aggregate_tok_s": 237.03,
+        "cold_first_request_s": 0.915
+      },
+      "log": "reports/deployment/run-003/throughput.log",
+      "status": "ok",
+      "score": 237.03
+    }
+  ],
+  "health": {
+    "ok": true,
+    "checked_at": "2026-11-06T19:15:16+00:00"
+  },
+  "note": "Selected by real c8 aggregate tok/s among configs whose requested runtime features actually loaded (MTP is rejected if the export has no mtp.* weights). The server is left running; use --status / --stop.",
+  "stopped_at": "2026-11-06T19:19:04+00:00"
+}

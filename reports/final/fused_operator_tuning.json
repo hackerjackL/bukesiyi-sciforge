@@ -1,0 +1,63 @@
+{
+  "environment": {
+    "device": "npu:0",
+    "torch": "2.7.1+cpu",
+    "torch_npu": "2.7.1.post10",
+    "note": "median of 5 repeats x 50 iterations; inputs seeded"
+  },
+  "results": {
+    "rms_norm": {
+      "shape": [
+        1,
+        128,
+        1024
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cos": 1.0,
+      "fused_ms": 0.031,
+      "eager_ms": 0.083,
+      "speedup": 2.67
+    },
+    "rope": {
+      "shape": [
+        1,
+        8,
+        128,
+        64
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cos": 1.0,
+      "fused_ms": 0.0232,
+      "eager_ms": 0.0922,
+      "speedup": 3.98
+    },
+    "silu_mul": {
+      "shape": [
+        4,
+        3584
+      ],
+      "max_abs": 0.0,
+      "mean_abs": 0.0,
+      "cos": 1.000001,
+      "fused_ms": 0.0745,
+      "eager_ms": 0.0826,
+      "speedup": 1.11
+    },
+    "flash_attention": {
+      "shape": [
+        1,
+        8,
+        64,
+        64
+      ],
+      "max_abs": 0.010071,
+      "mean_abs": 0.000455,
+      "cos": 1.0,
+      "fused_ms": 0.0592,
+      "sdpa_ms": 0.0645,
+      "speedup": 1.09
+    }
+  }
+}

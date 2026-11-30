@@ -1,0 +1,42 @@
+{
+  "generated_at": "2026-10-25T14:03:01+00:00",
+  "attempts": [
+    {
+      "idea": 1,
+      "variant": 1,
+      "attempt": 1,
+      "ok": false,
+      "reason": "fewer than two unique sentences",
+      "text": "Integrate the linear sequence scaling from P1 with the retrieval gap from P3 to test how well these models handle in-context retrieval on the new model class."
+    },
+    {
+      "idea": 1,
+      "variant": 1,
+      "attempt": 2,
+      "ok": true,
+      "reason": "",
+      "text": "The proposed model aims to improve on prior work by scaling linearly in sequence length, yet it fails to outperform transformers on in-context retrieval tasks. Therefore, the minimal experiment must demonstrate whether the model achieves superior performance in in-context retrieval compared to existing transformers."
+    },
+    {
+      "idea": 2,
+      "variant": 1,
+      "attempt": 1,
+      "ok": true,
+      "reason": "",
+      "text": "We propose a neural network architecture where SSMs act as the core compute unit, yet the prediction must remain minimally computationally expensive by leveraging a lightweight, non-attention-based module that bypasses the KV-cache.\nThe model's efficiency is therefore predicted to improve significantly by integrating the selective SSMs directly into the minimal backbone, thereby avoiding the bottleneck caused by aggressive memory consumption during inference.\nThis minimal experiment confirms whether the proposed architecture can maintain inference speed without attention mechanisms."
+    },
+    {
+      "idea": 3,
+      "variant": 1,
+      "attempt": 1,
+      "ok": true,
+      "reason": "",
+      "text": "The proposed hardware-efficient delta rule algorithm for linear transformers should avoid focusing on inputs that are specifically unimportant to the model's training, as a key limitation of prior models. This prediction is falsifiable if the algorithm demonstrates that a subset of inputs is irrelevant for training, which would contradict the ability to select data based on input relevance. A minimal experiment should test whether the algorithm's memory-efficient representation for computing Householder matrix products helps reduce the computational cost of irrelevant inputs in a linear transformer setting."
+    }
+  ],
+  "ideas": [
+    "IDEA-001",
+    "IDEA-002",
+    "IDEA-003"
+  ]
+}

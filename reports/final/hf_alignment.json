@@ -1,0 +1,24 @@
+{
+  "model_path": "/workspace/qwen3_5_0.8B_ascend/models/Qwen3.5-0.8B",
+  "device": "npu:0",
+  "prompt": "A research group studies efficient long-context attention on Ascend NPUs. Summarize the core trade-off between memory, latency and accuracy in one paragraph.",
+  "tokens": 31,
+  "repo_impl": "mindspeed_mm.fsdp.models.qwen3_5",
+  "hf_impl": "transformers.models.qwen3_5",
+  "repo_attn": "sdpa",
+  "hf_attn": "sdpa",
+  "max_abs": 0.3076171875,
+  "mean_abs": 0.029991470277309418,
+  "rel_l2": 0.013141296803951263,
+  "cosine": 0.9997486472129822,
+  "top1_agreement": 0.9677419066429138,
+  "top5_overlap": 0.9741935729980469,
+  "finite": true,
+  "thresholds": {
+    "cosine_min": 0.999,
+    "rel_l2_max": 0.02,
+    "top1_min": 0.95
+  },
+  "note": "bf16 end-to-end comparison; the repo GDN kernel and the HF torch fallback are independent implementations, so a small logit delta is expected. Kernel-level rel_l2 is 4.99e-4.",
+  "passed": true
+}

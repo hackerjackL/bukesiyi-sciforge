@@ -1,0 +1,93 @@
+# Default Training Configuration
+# Optimized for Ascend NPU with <8GB VRAM constraint
+
+defaults:
+  - model: qwen3_5_0.8b
+  - _self_
+  - override hydra/launcher: joblib
+
+# Training hyperparameters (will be overridden by Bayesian search)
+seed: 42
+output_dir: ./outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+# Batch configuration for 8GB VRAM
+micro_batch_size: 1          # Per-device micro batch
+gradient_accumulation_steps: 8  # Effective batch = micro_batch * grad_acc * num_gpus
+max_steps: 1000
+warmup_steps: 100
+
+# Optimizer
+learning_rate: 5.0e-4
+weight_decay: 0.1
+beta1: 0.9
+beta2: 0.95
+eps: 1.0e-8
+max_grad_norm: 1.0
+
+# Learning rate schedule
+lr_scheduler_type: cosine
+
+# Mixed precision
+bf16: true
+fp16: false
+
+# Memory optimization for 8GB
+gradient_checkpointing: true
+max_seq_length: 512
+
+# Logging
+logging_steps: 10
+eval_steps: 100
+save_steps: 500
+
+# Data
+dataset_name: null
+dataset_config_name: null
+train_file: null
+validation_file: null
+
+# FSDP
+fsdp:
+  enabled: true
+  sharding_strategy: FULL_SHARD  # FULL_SHARD | SHARD_GRAD_OP | NO_SHARD
+  backward_prefetch: BACKWARD_PRE
+  cpu_offload: false
+  limit_all_gathers: true
+  use_orig_params: true
+
+# Performance
+# TASK_QUEUE_ENABLE=2 for pipeline optimization
+# CPU_AFFINITY_CONF=1 for CPU binding
+# LD_PRELOAD tcmalloc for memory efficiency
+
+# Bayesian search space (Optuna overrides these)
+search_space:
+  micro_batch_size:
+    type: categorical
+    choices: [1, 2]
+  gradient_accumulation_steps:
+    type: int
+    low: 4
+    high: 32
+  learning_rate:
+    type: float
+    low: 1.0e-5
+    high: 1.0e-3
+    log: true
+  weight_decay:
+    type: float
+    low: 0.0
+    high: 0.2
+  max_seq_length:
+    type: categorical
+    choices: [256, 512, 1024]
+  warmup_ratio:
+    type: float
+    low: 0.01
+    high: 0.1
+
+# Evaluation
+evaluation_strategy: steps
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false

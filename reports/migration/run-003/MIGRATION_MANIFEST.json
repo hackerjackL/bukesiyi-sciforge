@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "created_at": "2026-11-06T18:59:26+00:00",
+  "source_checkpoint": "/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export",
+  "target_device": "npu:0",
+  "backend": "torch_npu",
+  "dtype": "bf16",
+  "attention_impl": "sdpa",
+  "gdn_impl": "triton",
+  "server": "/workspace/qwen3_5_0.8B_ascend/server.py",
+  "max_model_len": 8192,
+  "max_batch_size": 8,
+  "weight_sha256": [
+    "6f77d663887cf201ca964baadbe6542346888e5e6cb355a994f7b91da88e70d7"
+  ],
+  "model_info": {
+    "path": "/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export",
+    "exists": true,
+    "config": true,
+    "weights": [
+      {
+        "name": "model.safetensors",
+        "bytes": 2214590296,
+        "sha256": "6f77d663887cf201ca964baadbe6542346888e5e6cb355a994f7b91da88e70d7"
+      }
+    ],
+    "model_type": "qwen3_5",
+    "architectures": [
+      "Qwen3_5ForConditionalGeneration"
+    ],
+    "num_hidden_layers": 24,
+    "vocab_size": 248320,
+    "hidden_size": 1024
+  },
+  "note": "The checkpoint is loaded through this repo's Ascend Qwen3.5 implementation; no CPU fallback."
+}

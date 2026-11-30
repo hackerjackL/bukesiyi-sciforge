@@ -1,0 +1,167 @@
+{
+  "environment": {
+    "server": "server.py (custom Ascend implementation)",
+    "model": "models/Qwen3.5-0.8B",
+    "device": "npu:0",
+    "greedy": true,
+    "max_new_tokens": 128,
+    "prompt_tokens": 862,
+    "base_port": 18200,
+    "mtp_port": 18201,
+    "note": "both configs run sequentially on the same NPU"
+  },
+  "results": {
+    "base": {
+      "requests": 5,
+      "prompt_tokens": 862,
+      "completion_tokens_mean": 128,
+      "wall_s_mean": 4.088864278793335,
+      "wall_s_min": 3.865139961242676,
+      "wall_s_max": 4.74356484413147,
+      "ttft_ms_mean": 456.97717666625977,
+      "ttft_ms_p50": 299.10731315612793,
+      "tpot_ms_mean": 28.486168102955254,
+      "tpot_ms_p50": 28.64538778470257,
+      "aggregate_out_tok_s": 31.30453624099602,
+      "per_request": [
+        {
+          "wall_s": 4.74356484413147,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        },
+        {
+          "wall_s": 3.865139961242676,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        },
+        {
+          "wall_s": 3.9837567806243896,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        },
+        {
+          "wall_s": 3.9799818992614746,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        },
+        {
+          "wall_s": 3.871877908706665,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        }
+      ],
+      "speculative": {
+        "requested": false,
+        "loaded": false,
+        "enabled": false,
+        "failed": false,
+        "failure_reason": null,
+        "policy": "mtp only for batch==1 and greedy (temperature=0)",
+        "steps": 0,
+        "drafts": 0,
+        "accepted_drafts": 0,
+        "accept_rate": 0.0,
+        "fallbacks": 0,
+        "policy_skips": 0,
+        "tokens_per_step": 0.0
+      }
+    },
+    "mtp": {
+      "requests": 5,
+      "prompt_tokens": 862,
+      "completion_tokens_mean": 128,
+      "wall_s_mean": 2.877639818191528,
+      "wall_s_min": 2.6539838314056396,
+      "wall_s_max": 3.5280227661132812,
+      "ttft_ms_mean": 438.521146774292,
+      "ttft_ms_p50": 305.33719062805176,
+      "tpot_ms_mean": 19.097698767354167,
+      "tpot_ms_p50": 19.201794947226215,
+      "aggregate_out_tok_s": 44.48089687626106,
+      "per_request": [
+        {
+          "wall_s": 3.5280227661132812,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        },
+        {
+          "wall_s": 2.6539838314056396,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        },
+        {
+          "wall_s": 2.705679178237915,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        },
+        {
+          "wall_s": 2.751573324203491,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        },
+        {
+          "wall_s": 2.7489399909973145,
+          "completion_tokens": 128,
+          "finish_reason": "length"
+        }
+      ],
+      "speculative": {
+        "requested": true,
+        "loaded": true,
+        "enabled": true,
+        "failed": false,
+        "failure_reason": null,
+        "policy": "mtp only for batch==1 and greedy (temperature=0)",
+        "steps": 345,
+        "drafts": 345,
+        "accepted_drafts": 290,
+        "accept_rate": 0.8405797101449275,
+        "fallbacks": 0,
+        "policy_skips": 0,
+        "tokens_per_step": 1.8405797101449275
+      }
+    }
+  },
+  "equivalence": {
+    "c1_greedy_text_identical_all_requests": true,
+    "per_request": [
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    "prompt_tokens": 862,
+    "completion_tokens_per_request": [
+      128,
+      128,
+      128,
+      128,
+      128
+    ]
+  },
+  "fallback_c2": {
+    "mtp_speculative_steps_during_c2": 0,
+    "mtp_fallbacks_total": 0,
+    "mtp_policy_skips_total": 2,
+    "mtp_tpot_ms_after_c2": 22.053798371795747,
+    "base_tpot_ms_after_c2": 28.66593476485382,
+    "text_identical_vs_base": [
+      true,
+      true
+    ],
+    "errors": []
+  },
+  "comparison": {
+    "ttft_ms_base": 456.97717666625977,
+    "ttft_ms_mtp": 438.521146774292,
+    "tpot_ms_base": 28.486168102955254,
+    "tpot_ms_mtp": 19.097698767354167,
+    "out_tok_s_base": 31.30453624099602,
+    "out_tok_s_mtp": 44.48089687626106,
+    "tpot_speedup": 1.491602127040031,
+    "throughput_speedup": 1.4209089869221398,
+    "accept_rate": 0.8405797101449275,
+    "tokens_per_step": 1.8405797101449275
+  }
+}

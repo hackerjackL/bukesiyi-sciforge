@@ -1,0 +1,500 @@
+{
+  "schema_version": "1.1",
+  "generated_at": "2026-10-25T14:03:01+00:00",
+  "problem_anchor": "What shared retrieval bottleneck appears across these four local papers, and which minimal ablation separates memory limits from attention limits?",
+  "language": "en",
+  "direction_language": "en",
+  "corpus_language": "en",
+  "generator": {
+    "type": "qwen3.5-0.8b",
+    "api_base": "http://127.0.0.1:18120/v1",
+    "model": "qwen3.5-0.8b",
+    "work_mode": "lab",
+    "validation": "grounding/numbers/repetition"
+  },
+  "idea_dag": {
+    "language": "en",
+    "nodes": [
+      {
+        "id": "IDEA-001",
+        "parent_ids": [],
+        "crossover_parents": [],
+        "idea_title": "In-context retrieval performance comparison",
+        "idea_sketch": "The proposed model aims to improve on prior work by scaling linearly in sequence length, yet it fails to outperform transformers on in-context retrieval tasks. Therefore, the minimal experiment must demonstrate whether the model achieves superior performance in in-context retrieval compared to existing transformers.",
+        "proposal_text": "The proposed model aims to improve on prior work by scaling linearly in sequence length, yet it fails to outperform transformers on in-context retrieval tasks. Therefore, the minimal experiment must demonstrate whether the model achieves superior performance in in-context retrieval compared to existing transformers.",
+        "discipline": "general",
+        "perspective": "computational",
+        "gap_anchor": "GAP-03",
+        "exploratory_justification": null,
+        "state": "promoted",
+        "fidelity_scores": {
+          "low": {
+            "verdict": "promising",
+            "score": 0.7,
+            "reason": "Qwen3.5-0.8B pairwise proposal; evidence validated.",
+            "evaluated_at": "2026-10-25T14:02:52+00:00"
+          },
+          "mid": null,
+          "high": null
+        },
+        "ucb_score": 0.7,
+        "visits": 1,
+        "data_fit_flags": {
+          "scale": "constrained",
+          "quality": "constrained",
+          "drift_risk": "constrained",
+          "density": "supported",
+          "structure": "supported"
+        },
+        "engineering_grounding": {
+          "compute_footprint": {
+            "score": 9,
+            "tier": "READY",
+            "notes": "no experiment at idea stage"
+          },
+          "dependency_chain": {
+            "score": 8,
+            "tier": "READY",
+            "notes": "stdlib pipeline only"
+          },
+          "ai_dev_cycle": {
+            "score": 7,
+            "tier": "READY",
+            "notes": "single document pass"
+          },
+          "reproducibility_risk": {
+            "score": 6,
+            "tier": "CONSTRAINED",
+            "notes": "human review required"
+          },
+          "capital_cost": {
+            "score": 9,
+            "tier": "READY",
+            "notes": "no additional cost"
+          },
+          "code_complexity": {
+            "score": 8,
+            "tier": "READY",
+            "notes": "proposal text only"
+          },
+          "temporal_maturity": {
+            "score": 7,
+            "tier": "READY",
+            "notes": "method is mature"
+          },
+          "regulatory_readiness": {
+            "score": 9,
+            "tier": "READY",
+            "notes": "no regulated data"
+          },
+          "eg_average": 7.88,
+          "eg_tier": "READY"
+        },
+        "children": [],
+        "edge_types": {},
+        "pre_screen": {
+          "novelty": {
+            "verdict": "CONSTRAINED",
+            "score": 0.5,
+            "reason": "Not verified. Only the supplied corpus was checked; human/literature review required."
+          },
+          "feasibility": {
+            "verdict": "PASS",
+            "score": 0.75,
+            "reason": "Idea-stage text only; no experiment or code execution is proposed here."
+          },
+          "relevance": {
+            "verdict": "PASS",
+            "score": 0.85,
+            "reason": "Directly anchored to a supplied gap."
+          },
+          "tractability": {
+            "verdict": "PASS",
+            "score": 0.8,
+            "reason": "No compute is required at the idea stage; tractability is about the proposal, not a run."
+          },
+          "data_readiness": {
+            "verdict": "CONSTRAINED",
+            "score": 0.6,
+            "reason": "Uses the supplied paper metadata only; no new data were collected or verified."
+          },
+          "engineering_grounding": {
+            "verdict": "PASS",
+            "score": 0.7,
+            "reason": "Output is a proposal document; implementation is deliberately out of scope."
+          },
+          "_composite": {
+            "verdict": "PASS",
+            "score": 0.7,
+            "reason": "Weighted 6-axis mechanical pre-screen; novelty is unverified."
+          }
+        },
+        "type_a": {
+          "verdict": "PASS",
+          "checks": {}
+        },
+        "insight": "The proposed model aims to improve on prior work by scaling linearly in sequence length, yet it fails to outperform transformers on in-context retrieval tasks. Therefore, the minimal experiment must demonstrate whether the model achieves superior performance in in-context retrieval compared to existing transformers.",
+        "novelty_delta": "Qwen proposal generated from the two cited spans; novelty is unverified.",
+        "falsifiable_claim": "Therefore, the minimal experiment must demonstrate whether the model achieves superior performance in in-context retrieval compared to existing transformers.",
+        "mechanism": "We propose a new class of selective state space models, that improves on prior work on several axes to achieve the modeling power of Transformers while scaling linearly in sequence length.",
+        "boundary": "Only the supplied abstracts and cited spans are evidence; no experiment was run.",
+        "minimal_experiment": "The proposed model aims to improve on prior work by scaling linearly in sequence length, yet it fails to outperform transformers on in-context retrieval tasks. Therefore, the minimal experiment must demonstrate whether the model achieves superior performance in in-context retrieval compared to existing transformers.",
+        "expected_signal": "The proposed model aims to improve on prior work by scaling linearly in sequence length, yet it fails to outperform transformers on in-context retrieval tasks. Therefore, the minimal experiment must demonstrate whether the model achieves superior performance in in-context retrieval compared to existing transformers.",
+        "evidence_ids": [
+          "@P3",
+          "@P1"
+        ],
+        "evidence_match_id": "M-GAP-03-1",
+        "evidence_spans": [
+          {
+            "paper_id": "P3",
+            "doi": null,
+            "url": "https://arxiv.org/abs/2406.06484",
+            "role": "limitation",
+            "text": "However, these models still underperform transformers especially on tasks that require in-context retrieval."
+          },
+          {
+            "paper_id": "P1",
+            "doi": null,
+            "url": "https://arxiv.org/abs/2312.00752",
+            "role": "mechanism",
+            "text": "We propose a new class of selective state space models, that improves on prior work on several axes to achieve the modeling power of Transformers while scaling linearly in sequence length."
+          }
+        ],
+        "language": "en",
+        "localized": null,
+        "created_at": "2026-10-25T14:02:52+00:00",
+        "last_updated": "2026-10-25T14:02:52+00:00",
+        "pruned_reason": null
+      },
+      {
+        "id": "IDEA-002",
+        "parent_ids": [],
+        "crossover_parents": [],
+        "idea_title": "Lightweight SSMs for inference speed",
+        "idea_sketch": "We propose a neural network architecture where SSMs act as the core compute unit, yet the prediction must remain minimally computationally expensive by leveraging a lightweight, non-attention-based module that bypasses the KV-cache. The model's efficiency is therefore predicted to improve significantly by integrating the selective SSMs directly into the minimal backbone, thereby avoiding the bottleneck caused by aggressive memory consumption during inference. This minimal experiment confirms whether the proposed architecture can maintain inference speed without attention mechanisms.",
+        "proposal_text": "We propose a neural network architecture where SSMs act as the core compute unit, yet the prediction must remain minimally computationally expensive by leveraging a lightweight, non-attention-based module that bypasses the KV-cache. The model's efficiency is therefore predicted to improve significantly by integrating the selective SSMs directly into the minimal backbone, thereby avoiding the bottleneck caused by aggressive memory consumption during inference. This minimal experiment confirms whether the proposed architecture can maintain inference speed without attention mechanisms.",
+        "discipline": "general",
+        "perspective": "computational",
+        "gap_anchor": "GAP-02",
+        "exploratory_justification": null,
+        "state": "promoted",
+        "fidelity_scores": {
+          "low": {
+            "verdict": "promising",
+            "score": 0.7,
+            "reason": "Qwen3.5-0.8B pairwise proposal; evidence validated.",
+            "evaluated_at": "2026-10-25T14:02:57+00:00"
+          },
+          "mid": null,
+          "high": null
+        },
+        "ucb_score": 0.7,
+        "visits": 1,
+        "data_fit_flags": {
+          "scale": "constrained",
+          "quality": "constrained",
+          "drift_risk": "constrained",
+          "density": "supported",
+          "structure": "supported"
+        },
+        "engineering_grounding": {
+          "compute_footprint": {
+            "score": 9,
+            "tier": "READY",
+            "notes": "no experiment at idea stage"
+          },
+          "dependency_chain": {
+            "score": 8,
+            "tier": "READY",
+            "notes": "stdlib pipeline only"
+          },
+          "ai_dev_cycle": {
+            "score": 7,
+            "tier": "READY",
+            "notes": "single document pass"
+          },
+          "reproducibility_risk": {
+            "score": 6,
+            "tier": "CONSTRAINED",
+            "notes": "human review required"
+          },
+          "capital_cost": {
+            "score": 9,
+            "tier": "READY",
+            "notes": "no additional cost"
+          },
+          "code_complexity": {
+            "score": 8,
+            "tier": "READY",
+            "notes": "proposal text only"
+          },
+          "temporal_maturity": {
+            "score": 7,
+            "tier": "READY",
+            "notes": "method is mature"
+          },
+          "regulatory_readiness": {
+            "score": 9,
+            "tier": "READY",
+            "notes": "no regulated data"
+          },
+          "eg_average": 7.88,
+          "eg_tier": "READY"
+        },
+        "children": [],
+        "edge_types": {},
+        "pre_screen": {
+          "novelty": {
+            "verdict": "CONSTRAINED",
+            "score": 0.5,
+            "reason": "Not verified. Only the supplied corpus was checked; human/literature review required."
+          },
+          "feasibility": {
+            "verdict": "PASS",
+            "score": 0.75,
+            "reason": "Idea-stage text only; no experiment or code execution is proposed here."
+          },
+          "relevance": {
+            "verdict": "PASS",
+            "score": 0.85,
+            "reason": "Directly anchored to a supplied gap."
+          },
+          "tractability": {
+            "verdict": "PASS",
+            "score": 0.8,
+            "reason": "No compute is required at the idea stage; tractability is about the proposal, not a run."
+          },
+          "data_readiness": {
+            "verdict": "CONSTRAINED",
+            "score": 0.6,
+            "reason": "Uses the supplied paper metadata only; no new data were collected or verified."
+          },
+          "engineering_grounding": {
+            "verdict": "PASS",
+            "score": 0.7,
+            "reason": "Output is a proposal document; implementation is deliberately out of scope."
+          },
+          "_composite": {
+            "verdict": "PASS",
+            "score": 0.7,
+            "reason": "Weighted 6-axis mechanical pre-screen; novelty is unverified."
+          }
+        },
+        "type_a": {
+          "verdict": "PASS",
+          "checks": {}
+        },
+        "insight": "We propose a neural network architecture where SSMs act as the core compute unit, yet the prediction must remain minimally computationally expensive by leveraging a lightweight, non-attention-based module that bypasses the KV-cache. The model's efficiency is therefore predicted to improve significantly by integrating the selective SSMs directly into the minimal backbone, thereby avoiding the bottleneck caused by aggressive memory consumption during inference. This minimal experiment confirms whether the proposed architecture can maintain inference speed without attention mechanisms.",
+        "novelty_delta": "Qwen proposal generated from the two cited spans; novelty is unverified.",
+        "falsifiable_claim": "The model's efficiency is therefore predicted to improve significantly by integrating the selective SSMs directly into the minimal backbone, thereby avoiding the bottleneck caused by aggressive memory consumption during inference.",
+        "mechanism": "We integrate these selective SSMs into a simplified end-to-end neural network architecture without attention or even MLP blocks (Mamba).",
+        "boundary": "Only the supplied abstracts and cited spans are evidence; no experiment was run.",
+        "minimal_experiment": "This minimal experiment confirms whether the proposed architecture can maintain inference speed without attention mechanisms.",
+        "expected_signal": "This minimal experiment confirms whether the proposed architecture can maintain inference speed without attention mechanisms.",
+        "evidence_ids": [
+          "@P2",
+          "@P1"
+        ],
+        "evidence_match_id": "M-GAP-02-1",
+        "evidence_spans": [
+          {
+            "paper_id": "P2",
+            "doi": null,
+            "url": "https://arxiv.org/abs/2402.18668",
+            "role": "limitation",
+            "text": "However, the efficiency of attention-based models is bottle-necked during inference by the KV-cache’s aggressive memory consumption."
+          },
+          {
+            "paper_id": "P1",
+            "doi": null,
+            "url": "https://arxiv.org/abs/2312.00752",
+            "role": "mechanism",
+            "text": "We integrate these selective SSMs into a simplified end-to-end neural network architecture without attention or even MLP blocks (Mamba)."
+          }
+        ],
+        "language": "en",
+        "localized": null,
+        "created_at": "2026-10-25T14:02:57+00:00",
+        "last_updated": "2026-10-25T14:02:57+00:00",
+        "pruned_reason": null
+      },
+      {
+        "id": "IDEA-003",
+        "parent_ids": [],
+        "crossover_parents": [],
+        "idea_title": "Householder Matrix Efficiency in Linear Transformers",
+        "idea_sketch": "The proposed hardware-efficient delta rule algorithm for linear transformers should avoid focusing on inputs that are specifically unimportant to the model's training, as a key limitation of prior models. This prediction is falsifiable if the algorithm demonstrates that a subset of inputs is irrelevant for training, which would contradict the ability to select data based on input relevance. A minimal experiment should test whether the algorithm's memory-efficient representation for computing Householder matrix products helps reduce the computational cost of irrelevant inputs in a linear transformer setting.",
+        "proposal_text": "The proposed hardware-efficient delta rule algorithm for linear transformers should avoid focusing on inputs that are specifically unimportant to the model's training, as a key limitation of prior models. This prediction is falsifiable if the algorithm demonstrates that a subset of inputs is irrelevant for training, which would contradict the ability to select data based on input relevance. A minimal experiment should test whether the algorithm's memory-efficient representation for computing Householder matrix products helps reduce the computational cost of irrelevant inputs in a linear transformer setting.",
+        "discipline": "general",
+        "perspective": "computational",
+        "gap_anchor": "GAP-01",
+        "exploratory_justification": null,
+        "state": "promoted",
+        "fidelity_scores": {
+          "low": {
+            "verdict": "promising",
+            "score": 0.7,
+            "reason": "Qwen3.5-0.8B pairwise proposal; evidence validated.",
+            "evaluated_at": "2026-10-25T14:03:01+00:00"
+          },
+          "mid": null,
+          "high": null
+        },
+        "ucb_score": 0.7,
+        "visits": 1,
+        "data_fit_flags": {
+          "scale": "constrained",
+          "quality": "constrained",
+          "drift_risk": "constrained",
+          "density": "supported",
+          "structure": "supported"
+        },
+        "engineering_grounding": {
+          "compute_footprint": {
+            "score": 9,
+            "tier": "READY",
+            "notes": "no experiment at idea stage"
+          },
+          "dependency_chain": {
+            "score": 8,
+            "tier": "READY",
+            "notes": "stdlib pipeline only"
+          },
+          "ai_dev_cycle": {
+            "score": 7,
+            "tier": "READY",
+            "notes": "single document pass"
+          },
+          "reproducibility_risk": {
+            "score": 6,
+            "tier": "CONSTRAINED",
+            "notes": "human review required"
+          },
+          "capital_cost": {
+            "score": 9,
+            "tier": "READY",
+            "notes": "no additional cost"
+          },
+          "code_complexity": {
+            "score": 8,
+            "tier": "READY",
+            "notes": "proposal text only"
+          },
+          "temporal_maturity": {
+            "score": 7,
+            "tier": "READY",
+            "notes": "method is mature"
+          },
+          "regulatory_readiness": {
+            "score": 9,
+            "tier": "READY",
+            "notes": "no regulated data"
+          },
+          "eg_average": 7.88,
+          "eg_tier": "READY"
+        },
+        "children": [],
+        "edge_types": {},
+        "pre_screen": {
+          "novelty": {
+            "verdict": "CONSTRAINED",
+            "score": 0.5,
+            "reason": "Not verified. Only the supplied corpus was checked; human/literature review required."
+          },
+          "feasibility": {
+            "verdict": "PASS",
+            "score": 0.75,
+            "reason": "Idea-stage text only; no experiment or code execution is proposed here."
+          },
+          "relevance": {
+            "verdict": "PASS",
+            "score": 0.85,
+            "reason": "Directly anchored to a supplied gap."
+          },
+          "tractability": {
+            "verdict": "PASS",
+            "score": 0.8,
+            "reason": "No compute is required at the idea stage; tractability is about the proposal, not a run."
+          },
+          "data_readiness": {
+            "verdict": "CONSTRAINED",
+            "score": 0.6,
+            "reason": "Uses the supplied paper metadata only; no new data were collected or verified."
+          },
+          "engineering_grounding": {
+            "verdict": "PASS",
+            "score": 0.7,
+            "reason": "Output is a proposal document; implementation is deliberately out of scope."
+          },
+          "_composite": {
+            "verdict": "PASS",
+            "score": 0.7,
+            "reason": "Weighted 6-axis mechanical pre-screen; novelty is unverified."
+          }
+        },
+        "type_a": {
+          "verdict": "PASS",
+          "checks": {}
+        },
+        "insight": "The proposed hardware-efficient delta rule algorithm for linear transformers should avoid focusing on inputs that are specifically unimportant to the model's training, as a key limitation of prior models. This prediction is falsifiable if the algorithm demonstrates that a subset of inputs is irrelevant for training, which would contradict the ability to select data based on input relevance. A minimal experiment should test whether the algorithm's memory-efficient representation for computing Householder matrix products helps reduce the computational cost of irrelevant inputs in a linear transformer setting.",
+        "novelty_delta": "Qwen proposal generated from the two cited spans; novelty is unverified.",
+        "falsifiable_claim": "This prediction is falsifiable if the algorithm demonstrates that a subset of inputs is irrelevant for training, which would contradict the ability to select data based on input relevance.",
+        "mechanism": "This work describes a hardware-efficient algorithm for training linear transformers with the delta rule, which exploits a memory-efficient representation for computing products of Householder matrices [11].",
+        "boundary": "Only the supplied abstracts and cited spans are evidence; no experiment was run.",
+        "minimal_experiment": "A minimal experiment should test whether the algorithm's memory-efficient representation for computing Householder matrix products helps reduce the computational cost of irrelevant inputs in a linear transformer setting.",
+        "expected_signal": "A minimal experiment should test whether the algorithm's memory-efficient representation for computing Householder matrix products helps reduce the computational cost of irrelevant inputs in a linear transformer setting.",
+        "evidence_ids": [
+          "@P1",
+          "@P3"
+        ],
+        "evidence_match_id": "M-GAP-01-1",
+        "evidence_spans": [
+          {
+            "paper_id": "P1",
+            "doi": null,
+            "url": "https://arxiv.org/abs/2312.00752",
+            "role": "limitation",
+            "text": "First, we identify a key limitation of prior models: the ability to efficiently select data in an input-dependent manner (i.e. focus on or ignore particular inputs)."
+          },
+          {
+            "paper_id": "P3",
+            "doi": null,
+            "url": "https://arxiv.org/abs/2406.06484",
+            "role": "mechanism",
+            "text": "This work describes a hardware-efficient algorithm for training linear transformers with the delta rule, which exploits a memory-efficient representation for computing products of Householder matrices [11]."
+          }
+        ],
+        "language": "en",
+        "localized": null,
+        "created_at": "2026-10-25T14:03:01+00:00",
+        "last_updated": "2026-10-25T14:03:01+00:00",
+        "pruned_reason": null
+      }
+    ],
+    "edges": [],
+    "root_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+    ],
+    "promoted_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+    ],
+    "pruned_ids": [],
+    "search_metadata": {
+      "algorithm": "Qwen3.5-0.8B pairwise proposal generation + deterministic evidence validation",
+      "rounds_run": 1,
+      "root_count": 3,
+      "child_count": 0,
+      "mutation_edges": 0,
+      "final_count": 3,
+      "total_visits": 3,
+      "best_idea_id": "IDEA-001",
+      "best_score": 0.7,
+      "note": "Model-written proposals; evidence spans and DOI are attached verbatim."
+    }
+  }
+}

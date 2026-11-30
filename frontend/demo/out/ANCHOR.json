@@ -1,0 +1,33 @@
+{
+  "mode": "deterministic-extractive",
+  "direction": "What shared retrieval bottleneck appears across these four local papers, and which minimal ablation separates memory limits from attention limits?",
+  "normalized": "What shared retrieval bottleneck appears across these four local papers, and which minimal ablation separates memory limits from attention limits?",
+  "key_terms": [
+    "shared",
+    "retrieval",
+    "bottleneck",
+    "appears",
+    "across",
+    "four",
+    "local",
+    "papers"
+  ],
+  "constraints": [
+    "shared",
+    "retrieval",
+    "bottleneck"
+  ],
+  "formal_question": "Given \"What shared retrieval bottleneck appears across these four local papers, and which minimal ablation separates memory limits from attention limits?\", which traceable gaps do the supplied papers report, and which falsifiable candidates follow from them?",
+  "scope": "idea stage only — evidence-grounded problem framing and idea screening",
+  "boundary": [
+    "Idea stage only: no experiments, plots, method design, paper writing, or rebuttal.",
+    "Evidence is limited to the supplied paper set; citations are not independently verified.",
+    "Human review is required before any proposal is treated as a research claim."
+  ],
+  "success_criteria": [
+    "Traceable GAP-xx ids with type and evidence ids",
+    "Qwen writes 1–3 candidates, each with at least two verbatim spans",
+    "Every candidate is GAP-anchored and critic-audited"
+  ],
+  "generated_at": "2026-10-25T14:02:47.406Z"
+}

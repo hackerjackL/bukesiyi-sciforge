@@ -1,0 +1,3862 @@
+{
+ "rows": [
+  {
+   "i": 1,
+   "query": "test-time adaptation for medical image segmentation",
+   "status": "ok",
+   "resolved_query": "test-time adaptation for medical image segmentation",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Unsupervised Model Transfer",
+      "text": "The idea is to train a single model on a single label distribution and apply it to a new, unseen distribution. This prediction fails if the model was trained on one label and fails on another. A minimal experiment involves using the trained model to classify a test image with the new distribution. The prediction fails if the model was trained on one label and fails on another.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2203.05574",
+        "url": "https://arxiv.org/abs/2203.05574",
+        "role": "limitation",
+        "text": "In real-world clinical settings, it makes more sense to adapt a model to a new test image on-the-fly and avoid model update during inference due to privacy concerns and lack of computing resource at deployment."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2207.00769",
+        "url": "https://arxiv.org/abs/2207.00769",
+        "role": "mechanism",
+        "text": "In this paper, we propose the first method to tackle label shift for medical image classification, which effectively adapt the model learned from a single training label distribution to arbitrary unknown test label distribution."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Multi-task consistency guided source-free method outperforms baseline on occluded data.",
+      "text": "A minimal experiment will compare a multi-task consistency guided source-free method against a baseline baseline that attempts to enforce consistency locally and globally. The hypothesis is that the proposed approach will outperform the baseline by consistently improving segmentation accuracy despite the presence of occlusions and device variations. This test is falsifiable because if the proposed method fails to improve accuracy, the experiment will provide evidence that the proposed method is ineffective.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.1016/j.media.2025.103902",
+        "url": "https://arxiv.org/abs/2406.17608",
+        "role": "limitation",
+        "text": "Medical image segmentation is critical for clinical diagnosis, treatment planning, and monitoring, yet segmentation models often struggle with uncertainties stemming from occlusions, ambiguous boundaries, and variations in imaging devices."
+       },
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2310.11766",
+        "url": "https://arxiv.org/abs/2310.11766",
+        "role": "mechanism",
+        "text": "To improve the performance of test-time domain adaptation, we propose a multi task consistency guided source-free test-time domain adaptation medical image segmentation method which ensures the consistency of the local boundary predictions and the global prototype representation."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "A3-TTA Framework: Anchor-Guided Pseudo-Label Generation",
+      "text": "The proposed A3-TTA framework constructs pseudo-labels using anchor-guided supervision to address the scalability constraints of current TTA methods. To validate this, we must test whether the pseudo-label generation mechanism accurately reflects anchor alignment across diverse medical imaging datasets. A minimal experiment should focus on generating and comparing pseudo-labels for a single, real-world dataset where data acquisition is expensive.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2402.09604",
+        "url": "https://arxiv.org/abs/2402.09604",
+        "role": "limitation",
+        "text": "Existing TTA techniques rely on having multiple test images from the same domain, yet this may be impractical in real-world applications such as medical imaging, where data acquisition is expensive and imaging conditions vary frequently."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2602.03292",
+        "url": "https://arxiv.org/abs/2602.03292",
+        "role": "mechanism",
+        "text": "To address this, we propose \\textbf{A3-TTA}, a TTA framework that constructs reliable pseudo-labels through anchor-guided supervision."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We investigate whether adapting a model from one label distribution to another via the proposed method allows for on-the-fly inference wi...",
+      "text": "We investigate whether adapting a model from one label distribution to another via the proposed method allows for on-the-fly inference without updates. If this adaptation effectively handles label shift, then the model should maintain performance on unknown test images while avoiding privacy and resource constraints associated with model updates. We will compare classification accuracy between scenarios where the model is adapted on-the-fly versus those requiring prior updates.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2203.05574",
+        "url": "https://arxiv.org/abs/2203.05574",
+        "role": "limitation",
+        "text": "In real-world clinical settings, it makes more sense to adapt a model to a new test image on-the-fly and avoid model update during inference due to privacy concerns and lack of computing resource at deployment."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2207.00769",
+        "url": "https://arxiv.org/abs/2207.00769",
+        "role": "mechanism",
+        "text": "In this paper, we propose the first method to tackle label shift for medical image classification, which effectively adapt the model learned from a single training label distribution to arbitrary unknown test label distribution."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "We investigate whether enforcing consistency in local boundary predictions and global prototype representation mitigates performance degr...",
+      "text": "We investigate whether enforcing consistency in local boundary predictions and global prototype representation mitigates performance degradation caused by occlusions, ambiguous boundaries, and variations in imaging devices. If this multi-task consistency guide is effective, then models trained with it will exhibit higher segmentation accuracy under these specific uncertainty conditions compared to those without it. We will train a test-time domain adaptation method on medical images containing these known limitations and measure the resulting segmentation performance against a baseline model lacking such consistency constraints.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.1016/j.media.2025.103902",
+        "url": "https://arxiv.org/abs/2406.17608",
+        "role": "limitation",
+        "text": "Medical image segmentation is critical for clinical diagnosis, treatment planning, and monitoring, yet segmentation models often struggle with uncertainties stemming from occlusions, ambiguous boundaries, and variations in imaging devices."
+       },
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2310.11766",
+        "url": "https://arxiv.org/abs/2310.11766",
+        "role": "mechanism",
+        "text": "To improve the performance of test-time domain adaptation, we propose a multi task consistency guided source-free test-time domain adaptation medical image segmentation method which ensures the consistency of the local boundary predictions and the global prototype representation."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Evaluating the reliability of anchor-guided pseudo-labels for single-image medical imaging scenarios.",
+      "text": "A3-TTA generates reliable pseudo-labels via anchor-guided supervision to overcome the limitation of existing TTA techniques that require multiple test images from the same domain. If this anchor-guided approach is effective, it will produce accurate pseudo-labels even when only a single image from a specific medical imaging condition is available, despite frequent varying conditions. The experiment involves applying A3-TTA to single-image data in medical imaging and measuring the reliability of the generated pseudo-labels against standard multi-image baselines.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2402.09604",
+        "url": "https://arxiv.org/abs/2402.09604",
+        "role": "limitation",
+        "text": "Existing TTA techniques rely on having multiple test images from the same domain, yet this may be impractical in real-world applications such as medical imaging, where data acquisition is expensive and imaging conditions vary frequently."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2602.03292",
+        "url": "https://arxiv.org/abs/2602.03292",
+        "role": "mechanism",
+        "text": "To address this, we propose \\textbf{A3-TTA}, a TTA framework that constructs reliable pseudo-labels through anchor-guided supervision."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 63.1
+  },
+  {
+   "i": 2,
+   "query": "sparse mixture-of-experts routing for multilingual speech translation",
+   "status": "ok",
+   "resolved_query": "sparse mixture-of-experts routing for multilingual speech translation",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Comparing Low-Resource Language Routing Behavior",
+      "text": "To test whether routing depends on task expertise, we first introduce a low-resource language to compare its routing behavior with high-resource data. We predict that its tokens will be routed to the same experts as high-resource inputs, suggesting a consistent sharing mechanism. We then observe that the low-resource tokens are routed to a different expert group, indicating that the system does not consistently share tasks across languages.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2606.25821",
+        "url": "https://arxiv.org/abs/2606.25821",
+        "role": "limitation",
+        "text": "However, low-resource languages, which suffer from a scarcity of high-quality training data, often have their tokens routed to different experts than those predominantly activated by high-resource inputs, which limits cross-lingual expert sharing."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2510.04694",
+        "url": "https://arxiv.org/abs/2510.04694",
+        "role": "mechanism",
+        "text": "We introduce a method that steers the router by promoting middle-layer task experts frequently activated in English, and it successfully increases multilingual performance."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "MoE Modularity Limits Generalization in Non-English Texts",
+      "text": "To test if MoE modularity limits generalization across non-English texts, we must first validate whether the internal flow of information distinguishes between expert languages and general language inputs. The prediction is that the internal information flow reveals a specific bottleneck where MoE experts fail to generalize to non-English text. This prediction is supported by the observation that the model's inability to leverage language-universal experts explains the limitation found in the analysis.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2410.10626",
+        "url": "https://arxiv.org/abs/2410.10626",
+        "role": "limitation",
+        "text": "In order to leverage the generalization capability of multilingual LLMs to efficiently scale to more resource-constrained languages, we explore the internal information flow of LLMs from a multilingual perspective using Mixture of Experts (MoE) modularity."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2510.04694",
+        "url": "https://arxiv.org/abs/2510.04694",
+        "role": "mechanism",
+        "text": "Altogether, we present numerous findings that explain how MoEs process non-English text and demonstrate that generalization is limited by the model's ability to leverage language-universal experts in all languages."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Decoder-only Language-Agnostic Conformer",
+      "text": "The idea is to design a decoder-only Conformer that is language-agnostic by demonstrating generalization across multiple languages. The model must not require an external LLM or speech encoder to achieve high accuracy on non-English text. Train the model on a standard English dataset, apply it to test on the English and non-English datasets, and report the generalization rate.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2510.04694",
+        "url": "https://arxiv.org/abs/2510.04694",
+        "role": "limitation",
+        "text": "Altogether, we present numerous findings that explain how MoEs process non-English text and demonstrate that generalization is limited by the model's ability to leverage language-universal experts in all languages."
+       },
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2602.12546",
+        "url": "https://arxiv.org/abs/2602.12546",
+        "role": "mechanism",
+        "text": "We present a decoder-only Conformer for automatic speech recognition (ASR) that processes speech and text in a single stack without external speech encoders or pretrained large language models (LLM)."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Routing tokens for low-resource languages toward middle-layer task experts distinct from high-resource inputs improves multilingual perfo...",
+      "text": "The method steers the router by promoting middle-layer task experts that are frequently activated in English, while acknowledging that low-resource languages suffer from a scarcity of high-quality training data. If this steering mechanism works, then routing tokens for low-resource languages toward experts distinct from those dominated by high-resource inputs will improve multilingual performance compared to standard sharing. We test this by comparing routing outcomes on low-resource versus high-resource inputs when the router is steered versus not steered.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2606.25821",
+        "url": "https://arxiv.org/abs/2606.25821",
+        "role": "limitation",
+        "text": "However, low-resource languages, which suffer from a scarcity of high-quality training data, often have their tokens routed to different experts than those predominantly activated by high-resource inputs, which limits cross-lingual expert sharing."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2510.04694",
+        "url": "https://arxiv.org/abs/2510.04694",
+        "role": "mechanism",
+        "text": "We introduce a method that steers the router by promoting middle-layer task experts frequently activated in English, and it successfully increases multilingual performance."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Reducing reliance on language-universal experts improves scalability in resource-constrained languages by limiting generalization due to...",
+      "text": "MoEs process non-English text by limiting generalization due to inability to leverage language-universal experts. If internal information flow modularity reveals that these limitations, then reducing reliance on such experts should improve scalability in resource-constrained languages. We will measure flow modularity on a multilingual model and compare performance when experts are removed versus retained.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2410.10626",
+        "url": "https://arxiv.org/abs/2410.10626",
+        "role": "limitation",
+        "text": "In order to leverage the generalization capability of multilingual LLMs to efficiently scale to more resource-constrained languages, we explore the internal information flow of LLMs from a multilingual perspective using Mixture of Experts (MoE) modularity."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2510.04694",
+        "url": "https://arxiv.org/abs/2510.04694",
+        "role": "mechanism",
+        "text": "Altogether, we present numerous findings that explain how MoEs process non-English text and demonstrate that generalization is limited by the model's ability to leverage language-universal experts in all languages."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Conformer decoder-only architecture fails to generalize non-English text due to lack of language-universal experts.",
+      "text": "The decoder-only Conformer architecture processes speech and text in a single stack without external encoders or large language models. This design will fail to generalize non-English text if it cannot leverage language-universal experts in all languages. We test this by measuring the model's performance drop on text languages distinct from its training distribution.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2510.04694",
+        "url": "https://arxiv.org/abs/2510.04694",
+        "role": "limitation",
+        "text": "Altogether, we present numerous findings that explain how MoEs process non-English text and demonstrate that generalization is limited by the model's ability to leverage language-universal experts in all languages."
+       },
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2602.12546",
+        "url": "https://arxiv.org/abs/2602.12546",
+        "role": "mechanism",
+        "text": "We present a decoder-only Conformer for automatic speech recognition (ASR) that processes speech and text in a single stack without external speech encoders or pretrained large language models (LLM)."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 27.1
+  },
+  {
+   "i": 3,
+   "query": "causal representation learning for climate tipping points",
+   "status": "ok",
+   "resolved_query": "causal representation learning for climate tipping points",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 2,
+     "promoted": 2,
+     "final": 2,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 1
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Test Deep Learning Models Without Parameter Identification",
+      "text": "The idea is to build a causal emulator using interpretable climate models. The emulator will fail to identify parameter identification for deep learning models that cannot learn from data. Run a single causal model against a deep learning model that lacks parameter identification to test the prediction.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2405.13888",
+        "url": "https://arxiv.org/abs/2405.13888",
+        "role": "limitation",
+        "text": "At the same time, the field of dynamical systems benefited from deep learning and scaled to countless applications but does not allow parameter identification."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2506.09891",
+        "url": "https://arxiv.org/abs/2506.09891",
+        "role": "mechanism",
+        "text": "Here, we develop an interpretable climate model emulator based on causal representation learning."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Hierarchical Causal Representation Learning for Sea Surface Temperature",
+      "text": "The idea is to train a hierarchical causal representation learning framework on sea surface temperature data to retain subgrid-scale features from computationally expensive storm-resolving models. The prediction is that this framework will retain many features at a fraction of computational cost while learning causal representations for sea surface temperature fields. We will design a minimal experiment to test whether the learned causal representations can be robustly transferred from the computational cost of storm-resolving models to the subgrid scale of sea surface temperature fields.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P6",
+        "doi": "10.1029/2023JD039202",
+        "url": "https://arxiv.org/abs/2304.12952",
+        "role": "limitation",
+        "text": "Deep learning can learn these subgrid-scale processes from computationally expensive storm-resolving models while retaining many features at a fraction of computational cost."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2609.30995",
+        "url": "https://arxiv.org/abs/2609.30995",
+        "role": "mechanism",
+        "text": "Here, we develop a hierarchical causal representation learning framework applied to sea surface temperature fields from a state-of-the-art global climate model."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We demonstrate that causal representation learning can enable parameter identification in dynamical systems lacking such labels.",
+      "text": "An interpretable climate model emulator derived from causal representation learning is applied to dynamical systems that benefit from deep learning but lack parameter identification. The prediction is that this combination will enable parameter identification in otherwise unsolvable dynamical systems while maintaining the emulator's interpretability. A minimal experiment involves training the emulator on a set of identified dynamical systems and testing whether it can recover the original parameters despite the lack of such identification in the source data.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2405.13888",
+        "url": "https://arxiv.org/abs/2405.13888",
+        "role": "limitation",
+        "text": "At the same time, the field of dynamical systems benefited from deep learning and scaled to countless applications but does not allow parameter identification."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2506.09891",
+        "url": "https://arxiv.org/abs/2506.09891",
+        "role": "mechanism",
+        "text": "Here, we develop an interpretable climate model emulator based on causal representation learning."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "We evaluate the feature retention rate and predictive accuracy of outputs from a hierarchical causal representation learning framework ap...",
+      "text": "We examine whether the hierarchical causal representation learning framework can extract subgrid-scale processes from computationally expensive storm-resolving models without fully resolving them. If this methodmethod retains many features at a fraction of computational cost, then the resulting representation should preserve sufficient detail to identify specific physical mechanisms. We will test this by comparing the feature retention rate and predictive accuracy of outputs generated with and without the hierarchical approach on a subset of storm-resolving data.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P6",
+        "doi": "10.1029/2023JD039202",
+        "url": "https://arxiv.org/abs/2304.12952",
+        "role": "limitation",
+        "text": "Deep learning can learn these subgrid-scale processes from computationally expensive storm-resolving models while retaining many features at a fraction of computational cost."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2609.30995",
+        "url": "https://arxiv.org/abs/2609.30995",
+        "role": "mechanism",
+        "text": "Here, we develop a hierarchical causal representation learning framework applied to sea surface temperature fields from a state-of-the-art global climate model."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Evaluating the computational cost of disabling expensive simulation components within the unified framework to predict climate change.",
+      "text": "The unified framework for uncovering causal relations and latent driving forces faces a computational barrier that hinders its utility in predicting climate change. If the framework's efficiency is compromised, then predictions of these phenomena will remain inaccurate despite the discovery of underlying interactions. We can test this by comparing the time required to process results from the standard model against a reduced version that disables expensive simulation components to measure the performance drop.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2506.09891",
+        "url": "https://arxiv.org/abs/2506.09891",
+        "role": "limitation",
+        "text": "These simulations are highly computationally expensive, limiting our predictions of climate change and analyses of its causes and effects."
+       },
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2501.12500",
+        "url": "https://arxiv.org/abs/2501.12500",
+        "role": "mechanism",
+        "text": "In this paper, we introduce a unified framework that jointly uncovers (i) causal relations among observed variables and (ii) latent driving forces together with their interactions."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 33.0
+  },
+  {
+   "i": 4,
+   "query": "protein design with equivariant diffusion models",
+   "status": "ok",
+   "resolved_query": "protein design with equivariant diffusion models",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "PPDiff model for high-fidelity protein structure generation",
+      "text": "The idea is to integrate a diffusion model into an existing autoregressive pipeline to generate high-fidelity protein structures directly from sequence. Falsifiable prediction suggests that such integration will reduce inference costs significantly compared to using only autoregressive methods. A minimal experiment will test this hypothesis by applying the proposed PPDiff model to a small dataset of known protein sequences and comparing structural accuracy against baseline autoregressive methods.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2210.08761",
+        "url": "https://arxiv.org/abs/2210.08761",
+        "role": "limitation",
+        "text": "Existing approaches generate both protein sequence and structure using either autoregressive models or diffusion models, both of which suffer from high inference costs."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2506.11420",
+        "url": "https://arxiv.org/abs/2506.11420",
+        "role": "mechanism",
+        "text": "Here, we introduce PPDiff, a diffusion model to jointly design the sequence and structure of binders for arbitrary protein targets in a non-autoregressive manner."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "PPDiff: Non-Autoregressive Diffusion for Target Compression",
+      "text": "PPDiff jointly designs binder sequences and structures for arbitrary targets using a non-autoregressive diffusion model. If the resulting binder sequences are non-autoregressive, they will fail to compress efficiently in a single flow matching objective. Train PPDiff to generate sequences for a specific target and compare the compression efficiency of the resulting flow against a non-autoregressive baseline.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2510.10634",
+        "url": "https://arxiv.org/abs/2510.10634",
+        "role": "limitation",
+        "text": "ProteinAE employs a non-equivariant Diffusion Transformer with a bottleneck design for efficient compression and is trained end-to-end with a single flow matching objective, substantially simplifying the optimization pipeline."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2506.11420",
+        "url": "https://arxiv.org/abs/2506.11420",
+        "role": "mechanism",
+        "text": "Here, we introduce PPDiff, a diffusion model to jointly design the sequence and structure of binders for arbitrary protein targets in a non-autoregressive manner."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Diffusion Autoencoder Validates Protein Backbone Reconstruction",
+      "text": "Propose an experiment using ProteinAE to map protein backbone coordinates directly into latent space. Falsifiable prediction is that the reconstructed backbone coordinates will exhibit high structural similarity to the original E(3) backbone. Minimal experiment involves running the diffusion autoencoder with scarce data to verify this similarity without assuming physical accuracy.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2409.18201",
+        "url": "https://arxiv.org/abs/2409.18201",
+        "role": "limitation",
+        "text": "Unfortunately, current machine learning methods are limited by scarce and biased experimental data, and physics-based methods are either too slow to be useful, or too simplified to be accurate."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2510.10634",
+        "url": "https://arxiv.org/abs/2510.10634",
+        "role": "mechanism",
+        "text": "We introduce ProteinAE, a novel and streamlined protein diffusion autoencoder designed to overcome these challenges by directly mapping protein backbone coordinates from E(3) into a continuous, compact latent space."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We hypothesize that PPDiff will outperform autoregressive and diffusion-based methods in computational efficiency and output quality for...",
+      "text": "PPDiff enables the joint design of binder sequences and structures for arbitrary protein targets without relying on autoregressive or diffusion models. Since these models are known to incur high inference costs, predicting that PPDiff will maintain lower costs than existing methods while generating valid binders should follow. We can test this by comparing the computational efficiency and output quality of PPDiff against standard autoregressive and diffusion-based approaches on a benchmark set of targets.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2210.08761",
+        "url": "https://arxiv.org/abs/2210.08761",
+        "role": "limitation",
+        "text": "Existing approaches generate both protein sequence and structure using either autoregressive models or diffusion models, both of which suffer from high inference costs."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2506.11420",
+        "url": "https://arxiv.org/abs/2506.11420",
+        "role": "mechanism",
+        "text": "Here, we introduce PPDiff, a diffusion model to jointly design the sequence and structure of binders for arbitrary protein targets in a non-autoregressive manner."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Adapting the bottleneck design and single flow matching objective to generate non-equivariant binders for arbitrary protein targets via a...",
+      "text": "We examine whether the bottleneck design and single flow matching objective in ProteinAE can be adapted to generate non-equivariant binders for arbitrary protein targets via a diffusion model. If this adaptation works, the resulting PPDiff sequence and structure will satisfy the joint design requirement without additional optimization steps. We test this by training PPDiff on a single flow matching objective and measuring if it produces binders that are invariant to permutation operations on the target protein.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2510.10634",
+        "url": "https://arxiv.org/abs/2510.10634",
+        "role": "limitation",
+        "text": "ProteinAE employs a non-equivariant Diffusion Transformer with a bottleneck design for efficient compression and is trained end-to-end with a single flow matching objective, substantially simplifying the optimization pipeline."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2506.11420",
+        "url": "https://arxiv.org/abs/2506.11420",
+        "role": "mechanism",
+        "text": "Here, we introduce PPDiff, a diffusion model to jointly design the sequence and structure of binders for arbitrary protein targets in a non-autoregressive manner."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "ProteinAE maps backbone coordinates from E(3) into a continuous latent space to address limitations of scarce and biased experimental dat...",
+      "text": "ProteinAE maps backbone coordinates from E(3) into a continuous latent space to address the limitations of scarce and biased experimental data found in current machine learning methods. The prediction is that this direct mapping will yield more accurate representations than physics-based methods when trained on limited data. A minimal experiment involves training ProteinAE on a small dataset and comparing its latent space accuracy against a baseline physics-based method using the same limited data.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2409.18201",
+        "url": "https://arxiv.org/abs/2409.18201",
+        "role": "limitation",
+        "text": "Unfortunately, current machine learning methods are limited by scarce and biased experimental data, and physics-based methods are either too slow to be useful, or too simplified to be accurate."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2510.10634",
+        "url": "https://arxiv.org/abs/2510.10634",
+        "role": "mechanism",
+        "text": "We introduce ProteinAE, a novel and streamlined protein diffusion autoencoder designed to overcome these challenges by directly mapping protein backbone coordinates from E(3) into a continuous, compact latent space."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 49.4
+  },
+  {
+   "i": 5,
+   "query": "verifiable reward models for mathematical reasoning",
+   "status": "ok",
+   "resolved_query": "verifiable reward models for mathematical reasoning",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Trade-R1 validates model reasoning via process-level reward verification in stochastic training.",
+      "text": "Propose Trade-R1, a framework that validates model reasoning by verifying process-level correctness during stochastic training. To validate this, we must demonstrate that the model's output accurately reflects the verified reward signal in real-time environments. This single experiment will show whether the model correctly bridges verifiable rewards to complex, multi-question reasoning tasks without partial correctness errors.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2508.05383",
+        "url": "https://arxiv.org/abs/2508.05383",
+        "role": "limitation",
+        "text": "Existing Vision-Language Models often struggle with complex, multi-question reasoning tasks where partial correctness is crucial for effective learning."
+       },
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2601.03948",
+        "url": "https://arxiv.org/abs/2601.03948",
+        "role": "mechanism",
+        "text": "To address this, we propose Trade-R1, a model training framework that bridges verifiable rewards to stochastic environments via process-level reasoning verification."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Deterministic Generative Model Verification",
+      "text": "The proposed adversarial generator-discriminator framework augments verifiable rewards with learned signals from human demonstrations to enhance model generalization. This approach is specifically limited to domains where correctness can be deterministically verifiable, such as mathematics and coding. Consequently, we predict that the model will only function accurately in these deterministic environments without additional human verification.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2607.23802",
+        "url": "https://arxiv.org/abs/2607.23802",
+        "role": "limitation",
+        "text": "However, its applicability remains largely limited to domains such as mathematics and coding, where correctness can be deterministically verifiable."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2607.01181",
+        "url": "https://arxiv.org/abs/2607.01181",
+        "role": "mechanism",
+        "text": "We propose an adversarial generator-discriminator framework that augments verifiable rewards with a learned signal from human demonstrations."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Adversarial Reinforcement Learning Framework",
+      "text": "The proposed adversarial generator-discriminator framework augments verifiable rewards with a learned signal from human demonstrations. This approach is falsifiable because it can be tested by attempting to break the reward signal learned from human preferences using adversarial attacks. Minimal experiments will validate the framework's ability to generate consistent and consistent reinforcement learning signals without relying on scalar reward models.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2506.00103",
+        "url": "https://arxiv.org/abs/2506.00103",
+        "role": "limitation",
+        "text": "Existing approaches for these domains often rely on scalar reward models trained with human preferences, which suffer from limited generalization and are prone to reward hacking, such as over-explanation and length bias."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2607.01181",
+        "url": "https://arxiv.org/abs/2607.01181",
+        "role": "mechanism",
+        "text": "We propose an adversarial generator-discriminator framework that augments verifiable rewards with a learned signal from human demonstrations."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We test Trade-R1 against baseline VLMs on complex reasoning tasks to measure its ability to bridge verifiable rewards and handle partial...",
+      "text": "Trade-R1 uses process-level reasoning verification to bridge verifiable rewards to stochastic environments. This approach should improve performance on complex, multi-question reasoning tasks where partial correctness is crucial for effective learning. We will test this by comparing Trade-R1 against baseline VLMs on tasks requiring intricate reasoning to see if it achieves higher success rates in partial correctness scenarios.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2508.05383",
+        "url": "https://arxiv.org/abs/2508.05383",
+        "role": "limitation",
+        "text": "Existing Vision-Language Models often struggle with complex, multi-question reasoning tasks where partial correctness is crucial for effective learning."
+       },
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2601.03948",
+        "url": "https://arxiv.org/abs/2601.03948",
+        "role": "mechanism",
+        "text": "To address this, we propose Trade-R1, a model training framework that bridges verifiable rewards to stochastic environments via process-level reasoning verification."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "We test whether the learned signal from human demonstrations can bridge the gap between deterministic correctness and broader applicabili...",
+      "text": "The framework augments verifiable rewards with a learned signal from human demonstrations to address limitations in domains like mathematics and coding where correctness can be deterministically verifiable. If this method fails to generalize beyond these specific domains, it will not improve reward verifiability in other contexts. We test this by applying the generator-discriminator approach to non-mathematical tasks and measuring if the learned signal effectively bridges the gap between deterministic correctness and broader applicability.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2607.23802",
+        "url": "https://arxiv.org/abs/2607.23802",
+        "role": "limitation",
+        "text": "However, its applicability remains largely limited to domains such as mathematics and coding, where correctness can be deterministically verifiable."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2607.01181",
+        "url": "https://arxiv.org/abs/2607.01181",
+        "role": "mechanism",
+        "text": "We propose an adversarial generator-discriminator framework that augments verifiable rewards with a learned signal from human demonstrations."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Training a generator-discriminator model on human demonstrations to address over-explanation and length bias in scalar reward models.",
+      "text": "The framework augments verifiable rewards with a learned signal from human demonstrations to address the limited generalization and reward hacking in scalar reward models. This approach predicts that incorporating human demonstrations will reduce over-explanation and length bias compared to scalar models trained with human preferences. The experiment involves training the generator-discriminator model on human demonstrations to see if it mitigates these specific limitations.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2506.00103",
+        "url": "https://arxiv.org/abs/2506.00103",
+        "role": "limitation",
+        "text": "Existing approaches for these domains often rely on scalar reward models trained with human preferences, which suffer from limited generalization and are prone to reward hacking, such as over-explanation and length bias."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2607.01181",
+        "url": "https://arxiv.org/abs/2607.01181",
+        "role": "mechanism",
+        "text": "We propose an adversarial generator-discriminator framework that augments verifiable rewards with a learned signal from human demonstrations."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 27.6
+  },
+  {
+   "i": 6,
+   "query": "graph retrieval-augmented generation for scientific literature",
+   "status": "ok",
+   "resolved_query": "graph retrieval-augmented generation for scientific literature",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Evaluation of Structural Retrieval in FAIR GraphRAG",
+      "text": "To validate the hypothesis that FAIR GraphRAG is superior to standard metrics, we must design an experiment that isolates structural retrieval from other factors. This minimal experiment will demonstrate that the framework's ability to retrieve FAIR objects is not merely a function of keyword matching but is directly proportional to the structural quality of the retrieved dataset.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2603.22633",
+        "url": "https://arxiv.org/abs/2603.22633",
+        "role": "limitation",
+        "text": "These findings demonstrate that standard metrics systematically undervalue structural retrieval and that closing the multi-section synthesis gap is a key open problem for biomedical RAG."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.1109/ICKG66886.2025.00019",
+        "url": "https://arxiv.org/abs/2607.11464",
+        "role": "mechanism",
+        "text": "To address this gap, we introduce FAIR GraphRAG, a novel framework that integrates FAIR Digital Objects (FDOs) as the fundamental units of a graph-based retrieval system."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "GEMS-RAG: Graph-grounded Engineering Standards Retrieval-Augmented Generation",
+      "text": "Propose GEMS-RAG by integrating Graph-grounded Engineering Standards Retrieval-Augmented Generation to generate accurate engineering documents. To validate this approach, we must identify the specific relationships between complex documents and extract precise information without introducing new terms. We must test whether this framework balances complex document relationships with precise information retrieval.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2501.15067",
+        "url": "https://arxiv.org/abs/2501.15067",
+        "role": "limitation",
+        "text": "However, current Retrieval-Augmented Generation (RAG) methods often struggle to balance complex document relationships with precise information retrieval."
+       },
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2610.33277",
+        "url": "https://arxiv.org/abs/2610.33277",
+        "role": "mechanism",
+        "text": "We propose GEMS-RAG (Graph-grounded Engineering Multimodal Standards Retrieval-Augmented Generation), a framework for grounded reasoning over engineering standards."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Propose a knowledge graph to bridge textual and visual data for improved idea retrieval.",
+      "text": "Propose a system that uses a knowledge graph to bridge textual data with visual structures to improve idea retrieval. The idea is that the graph will act as a structured context to resolve ambiguity in the user's visual and textual specifications. Minimal experiments will test this connection by generating ideas from both structured and unstructured inputs and measuring retrieval accuracy.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2610.33277",
+        "url": "https://arxiv.org/abs/2610.33277",
+        "role": "limitation",
+        "text": "Existing retrieval-augmented generation (RAG) methods often rely on unstructured text retrieval and struggle with questions requiring joint reasoning over textual provisions, visual specifications, and document structure."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2606.09105",
+        "url": "https://arxiv.org/abs/2606.09105",
+        "role": "mechanism",
+        "text": "To address this challenge, we propose Graph2Idea, a knowledge graph-guided framework for retrieval-augmented scientific idea generation."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Evaluating the impact of integrating FAIR Digital Objects as fundamental graph units on biomedical retrieval performance.",
+      "text": "We test whether replacing standard metrics with structural retrieval improves the resolution of multi-section synthesis gaps in biomedical RAG. The prediction is that integrating FAIR Digital Objects as fundamental graph units will yield higher-quality retrieval than using conventional metrics which systematically undervalue structure. A minimal experiment involves running a retrieval task on biomedical documents while comparing the performance of the new FAIR-based framework against a baseline using standard metrics.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2603.22633",
+        "url": "https://arxiv.org/abs/2603.22633",
+        "role": "limitation",
+        "text": "These findings demonstrate that standard metrics systematically undervalue structural retrieval and that closing the multi-section synthesis gap is a key open problem for biomedical RAG."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.1109/ICKG66886.2025.00019",
+        "url": "https://arxiv.org/abs/2607.11464",
+        "role": "mechanism",
+        "text": "To address this gap, we introduce FAIR GraphRAG, a novel framework that integrates FAIR Digital Objects (FDOs) as the fundamental units of a graph-based retrieval system."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Evaluating the trade-off between document balance and precision in RAG systems using intricate link structures.",
+      "text": "GEMS-RAG addresses the difficulty of balancing complex document relationships with precise information retrieval by grounding reasoning in engineering standards. If this framework effectively resolves those conflicts, it will yield more accurate information retrieval than current methods when handling complex relationships. We can test this by comparing GEMS-RAG against baseline RAG systems on documents with intricate link structures to measure improvements in balance and precision.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2501.15067",
+        "url": "https://arxiv.org/abs/2501.15067",
+        "role": "limitation",
+        "text": "However, current Retrieval-Augmented Generation (RAG) methods often struggle to balance complex document relationships with precise information retrieval."
+       },
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2610.33277",
+        "url": "https://arxiv.org/abs/2610.33277",
+        "role": "mechanism",
+        "text": "We propose GEMS-RAG (Graph-grounded Engineering Multimodal Standards Retrieval-Augmented Generation), a framework for grounded reasoning over engineering standards."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Evaluating the performance of Graph2Idea against baseline retrieval-augmented frameworks on complex multi-source queries.",
+      "text": "Graph2Idea integrates knowledge graph constraints into a retrieval-augmented framework to handle questions demanding joint reasoning across textual provisions, visual specifications, and document structure. If this graph-guided approach is effective, it will yield more accurate idea generation than standard unstructured text retrieval when faced with complex, multi-source queries. The experiment involves comparing the success rate of Graph2Idea against baseline RAG methods on a dataset containing questions requiring such combined reasoning.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2610.33277",
+        "url": "https://arxiv.org/abs/2610.33277",
+        "role": "limitation",
+        "text": "Existing retrieval-augmented generation (RAG) methods often rely on unstructured text retrieval and struggle with questions requiring joint reasoning over textual provisions, visual specifications, and document structure."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2606.09105",
+        "url": "https://arxiv.org/abs/2606.09105",
+        "role": "mechanism",
+        "text": "To address this challenge, we propose Graph2Idea, a knowledge graph-guided framework for retrieval-augmented scientific idea generation."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 39.2
+  },
+  {
+   "i": 7,
+   "query": "continual reinforcement learning for robot manipulation",
+   "status": "ok",
+   "resolved_query": "continual reinforcement learning for robot manipulation",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Sparse Reward Design for Incremental Action-Repair RL",
+      "text": "The idea is to design a reinforcement learning agent that performs incremental action-repair on robotic tasks by maximizing reward through close-loop feedback. Falsifiable prediction is that this agent will fail to learn long-horizon tasks because the reward signal is sparse and credit assignment is inefficient. A minimal experiment will involve training the agent on short, noisy sequences to verify whether the current RL method can effectively update its policy.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2604.13733",
+        "url": "https://arxiv.org/abs/2604.13733",
+        "role": "limitation",
+        "text": "Reinforcement learning (RL) enables high-frequency, closed-loop control for robotic manipulation, but scaling to long-horizon tasks with sparse or imperfect rewards remains difficult due to inefficient exploration and poor credit assignment."
+       },
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2211.10168",
+        "url": "https://arxiv.org/abs/2211.10168",
+        "role": "mechanism",
+        "text": "In this article, we present a first formalization and experimental validation of incremental action-repair for robotic instruction-following based on reinforcement learning."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Addressing Reinforcement Learning Resistance for Autonomous Robots",
+      "text": "The idea is to develop a continuous control benchmark task for a specific robot to resolve reinforcement learning resistance. The minimal experiment involves designing a new task where the robot must output a specific sequence of actions. The falsifiable prediction is that the robot will fail to complete the task because the current benchmark lacks the required source code and support.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.1809.07731",
+        "url": "https://arxiv.org/abs/1809.07731",
+        "role": "limitation",
+        "text": "However, reinforcement learning research with physical robots faces substantial resistance due to the lack of benchmark tasks and supporting source code."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.1909.11639",
+        "url": "https://arxiv.org/abs/1909.11639",
+        "role": "mechanism",
+        "text": "To leverage this platform, we propose an extensible set of continuous control benchmark tasks for each robot."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "VLAJS improves exploration efficiency by bridging sparse VLA guidance and on-policy RL.",
+      "text": "Propose the VLAJS method to bridge sparse VLA guidance with on-policy RL. The prediction is that this method will reduce exploration costs and improve learning efficiency by utilizing only the proposed mechanism. To validate the experiment, one must observe that the resulting system performs better than standard VLA methods in real-world scenarios while minimizing the need for costly physical simulations.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.1809.07731",
+        "url": "https://arxiv.org/abs/1809.07731",
+        "role": "limitation",
+        "text": "To carry forward these successes to real-world applications, it is crucial to withhold utilizing the unique advantages of simulations that do not transfer to the real world and experiment directly with physical robots."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2604.13733",
+        "url": "https://arxiv.org/abs/2604.13733",
+        "role": "mechanism",
+        "text": "In this paper, we propose Vision-Language-Action Jump-Starting (VLAJS), a method that bridges sparse VLA guidance with on-policy RL to improve exploration and learning efficiency."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We evaluate whether formalizing incremental action-repair for robotic instruction-following based on reinforcement learning addresses the...",
+      "text": "We investigate whether the formalization of incremental action-repair for robotic instruction-following based on reinforcement learning addresses the difficulty of scaling long-horizon tasks with sparse or imperfect rewards. If this method is effective, it will reduce inefficient exploration and poor credit assignment compared to standard RL in such environments. We will measure the success rate of repairing robotic manipulation tasks over extended periods using this approach versus a baseline reinforcement learning model.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2604.13733",
+        "url": "https://arxiv.org/abs/2604.13733",
+        "role": "limitation",
+        "text": "Reinforcement learning (RL) enables high-frequency, closed-loop control for robotic manipulation, but scaling to long-horizon tasks with sparse or imperfect rewards remains difficult due to inefficient exploration and poor credit assignment."
+       },
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2211.10168",
+        "url": "https://arxiv.org/abs/2211.10168",
+        "role": "mechanism",
+        "text": "In this article, we present a first formalization and experimental validation of incremental action-repair for robotic instruction-following based on reinforcement learning."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Evaluating the barrier to entry for reinforcement learning research through the development of continuous control benchmarks for robots.",
+      "text": "We address the lack of benchmark tasks by developing continuous control benchmarks for each robot. If these tasks successfully mitigate resistance to reinforcement learning research, then participants will accept the supporting source code without significant barrier. We test this by evaluating acceptance rates when providing the benchmarks versus providing neither.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.1809.07731",
+        "url": "https://arxiv.org/abs/1809.07731",
+        "role": "limitation",
+        "text": "However, reinforcement learning research with physical robots faces substantial resistance due to the lack of benchmark tasks and supporting source code."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.1909.11639",
+        "url": "https://arxiv.org/abs/1909.11639",
+        "role": "mechanism",
+        "text": "To leverage this platform, we propose an extensible set of continuous control benchmark tasks for each robot."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Comparing exploration rates and learning efficiency between VLAJS guided by real physical robots and those guided by simulated environments.",
+      "text": "We investigate whether the bridging of sparse VLA guidance with on-policy RL in VLAJS improves exploration and learning efficiency when applied to physical robots. If withholding simulation advantages is crucial, then direct experimentation with physical robots will yield fewer successful jumps than those achieved through simulations. We will compare the exploration rates and learning efficiency of VLAJS guided by real physical robots versus those guided by simulated environments.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.1809.07731",
+        "url": "https://arxiv.org/abs/1809.07731",
+        "role": "limitation",
+        "text": "To carry forward these successes to real-world applications, it is crucial to withhold utilizing the unique advantages of simulations that do not transfer to the real world and experiment directly with physical robots."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2604.13733",
+        "url": "https://arxiv.org/abs/2604.13733",
+        "role": "mechanism",
+        "text": "In this paper, we propose Vision-Language-Action Jump-Starting (VLAJS), a method that bridges sparse VLA guidance with on-policy RL to improve exploration and learning efficiency."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 27.2
+  },
+  {
+   "i": 8,
+   "query": "uncertainty quantification for weather forecasting with neural operators",
+   "status": "ok",
+   "resolved_query": "uncertainty quantification for weather forecasting with neural operators",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Tolerant Variance Collapse Architectures",
+      "text": "First, we must identify the specific condition where the variance collapse mechanism causes GP correction to consume nearly all prior variance, leading to UQ failures. Next, we must propose a minimal experiment where we compare architectures with truncated spectral operators against those with full-rank computation to see if the latter tolerates full-rank computation. Finally, we must predict that architectures with full-rank computation will tolerate the variance collapse mechanism more effectively than those with concentrated spectra.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.1145/3770855.3818106",
+        "url": "https://arxiv.org/abs/2606.02886",
+        "role": "limitation",
+        "text": "First, a variance collapse mechanism explains when UQ fails: when the eigenvalue truncation rank approaches the effective rank of the feature space, the GP correction term consumes nearly all prior variance, destroying discrimination between tropical cyclones and routine conditions; architectures with concentrated spectra (spectral operators) require aggressive truncation ($k \\leq 10$), while attention-based models tolerate full-rank computation."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.1812.09467",
+        "url": "https://arxiv.org/abs/1812.09467",
+        "role": "mechanism",
+        "text": "In this paper, we design a data-driven method augmented by an effective information fusion mechanism to learn from historical data that incorporates prior knowledge from NWP."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "CoDiCast Uncertainty Quantification",
+      "text": "Incorporating the CoDiCast model from [P6] to solve the limitation in [P5], we propose a minimal experiment where we generate a single-point deterministic forecast using CoDiCast and then attempt to quantify that uncertainty by analyzing the variance of the ensemble forecasts derived from the same input. This approach directly tests whether CoDiCast can quantify uncertainty and demonstrates the feasibility of addressing the prediction accuracy gap identified in [P5].",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.1175/AIES-D-24-0049.1",
+        "url": "https://arxiv.org/abs/2403.13458",
+        "role": "limitation",
+        "text": "However, most efforts in data-driven weather forecasting have been limited to deterministic, point-valued predictions, making it impossible to quantify forecast uncertainties, which is crucial in research and for optimal decision making in applications."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2409.05975",
+        "url": "https://arxiv.org/abs/2409.05975",
+        "role": "mechanism",
+        "text": "In this work, we propose CoDiCast, a conditional diffusion model to generate accurate global weather prediction, while achieving uncertainty quantification with ensemble forecasts and modest computational cost."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Extremism Mitigation via Calibration Isolation",
+      "text": "We propose to amortize computational costs by emulating forecasts using deep generative diffusion models, but this approach struggles with extreme events where statistical coverage of calibration fails. To validate this limitation, we perform an experiment where the model fails to generalize beyond extreme data distributions. Consequently, we must design an experiment that isolates calibration from generation mechanisms to confirm the model's true utility.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2606.19642",
+        "url": "https://arxiv.org/abs/2606.19642",
+        "role": "limitation",
+        "text": "However, here we show that the statistical coverage of such models, the ultimate measure of calibration, can struggle, especially on extreme events."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2306.14066",
+        "url": "https://arxiv.org/abs/2306.14066",
+        "role": "mechanism",
+        "text": "We propose to amortize the computational cost by emulating these forecasts with deep generative diffusion models learned from historical data."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We investigate whether the variance collapse mechanism causes failures in attention-based models when the effective rank of the feature s...",
+      "text": "We investigate whether the variance collapse mechanism causes failures in attention-based models when the effective rank of the feature space approaches the full rank. If this failure mode is specific to architectures relying on spectral operators that require aggressive truncation, then models with concentrated spectra should demonstrate superior stability under high-dimensional conditions compared to those using attention mechanisms. We will compare the performance of GP correction terms on historical data from NWP, measuring their consumption of prior variance to determine if collapse occurs only in architectures with concentrated spectra.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.1145/3770855.3818106",
+        "url": "https://arxiv.org/abs/2606.02886",
+        "role": "limitation",
+        "text": "First, a variance collapse mechanism explains when UQ fails: when the eigenvalue truncation rank approaches the effective rank of the feature space, the GP correction term consumes nearly all prior variance, destroying discrimination between tropical cyclones and routine conditions; architectures with concentrated spectra (spectral operators) require aggressive truncation ($k \\leq 10$), while attention-based models tolerate full-rank computation."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.1812.09467",
+        "url": "https://arxiv.org/abs/1812.09467",
+        "role": "mechanism",
+        "text": "In this paper, we design a data-driven method augmented by an effective information fusion mechanism to learn from historical data that incorporates prior knowledge from NWP."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "We will measure if CoDiCast's output variance correlates with the inherent uncertainty of ensemble forecasts despite its computational cost.",
+      "text": "CoDiCast generates global weather predictions through a conditional diffusion process that incorporates ensemble forecasts for uncertainty quantification. This method aims to provide point-valued outputs while remaining computationally efficient, addressing the limitation of deterministic, single-value predictions in current data-driven forecasting efforts. The minimal experiment involves running CoDiCast on historical weather data to measure if its output variance correlates with the inherent uncertainty of ensemble forecasts despite its computational cost.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.1175/AIES-D-24-0049.1",
+        "url": "https://arxiv.org/abs/2403.13458",
+        "role": "limitation",
+        "text": "However, most efforts in data-driven weather forecasting have been limited to deterministic, point-valued predictions, making it impossible to quantify forecast uncertainties, which is crucial in research and for optimal decision making in applications."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2409.05975",
+        "url": "https://arxiv.org/abs/2409.05975",
+        "role": "mechanism",
+        "text": "In this work, we propose CoDiCast, a conditional diffusion model to generate accurate global weather prediction, while achieving uncertainty quantification with ensemble forecasts and modest computational cost."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Evaluating calibration performance of diffusion-based forecasting models on extreme event data versus typical historical distributions.",
+      "text": "Amortizing computational costs through deep generative diffusion models for forecasting may introduce calibration issues during extreme events. The statistical coverage of these models will struggle to maintain accuracy when applied to rare or severe outcomes compared to standard scenarios. We will test this by evaluating the calibration performance of diffusion-based forecasts specifically on extreme event data versus typical historical distributions.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2606.19642",
+        "url": "https://arxiv.org/abs/2606.19642",
+        "role": "limitation",
+        "text": "However, here we show that the statistical coverage of such models, the ultimate measure of calibration, can struggle, especially on extreme events."
+       },
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2306.14066",
+        "url": "https://arxiv.org/abs/2306.14066",
+        "role": "mechanism",
+        "text": "We propose to amortize the computational cost by emulating these forecasts with deep generative diffusion models learned from historical data."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 32.5
+  },
+  {
+   "i": 9,
+   "query": "privacy-preserving federated learning for genomics",
+   "status": "ok",
+   "resolved_query": "privacy-preserving federated learning for genomics",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Meta-classifier with Stack of Estimators and Privacy Loss",
+      "text": "The idea is to construct a meta-classifier using a stack of seven black-box estimators to improve inference accuracy. The minimal experiment involves feeding the ensemble's predictions through a privacy loss function to quantify communication overhead. The falsifiable prediction is that this specific configuration of estimators will yield the highest accuracy among all configurations tested.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2208.10919",
+        "url": "https://arxiv.org/abs/2208.10919",
+        "role": "limitation",
+        "text": "The results reveal that compared to differential privacy, our framework can achieve higher accuracy with no privacy leakage risk at a cost of higher communication overhead."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2604.12737",
+        "url": "https://arxiv.org/abs/2604.12737",
+        "role": "mechanism",
+        "text": "To improve inference accuracy, we propose a stacking attack strategy that ensembles seven black-box estimators to train a meta-classifier on prediction probabilities and cross-entropy losses."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Stacking attack for 15-client federated learning.",
+      "text": "Propose a stacking attack strategy that ensembles seven black-box estimators to train a meta-classifier on prediction probabilities and cross-entropy losses. To validate, we must demonstrate that the meta-classifier's accuracy improves beyond the baseline without increasing client communication costs. Minimal experiment requires running this specific stack configuration across a 15-client federated learning environment to observe scalability and convergence.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2510.06259",
+        "url": "https://arxiv.org/abs/2510.06259",
+        "role": "limitation",
+        "text": "Current federated learning approaches suffer from static architectures, slow convergence (45-73 rounds), fairness gaps marginalizing smaller institutions, and scalability constraints (15-client limit)."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2604.12737",
+        "url": "https://arxiv.org/abs/2604.12737",
+        "role": "mechanism",
+        "text": "To improve inference accuracy, we propose a stacking attack strategy that ensembles seven black-box estimators to train a meta-classifier on prediction probabilities and cross-entropy losses."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "MedFedBench vs. Standard Baseline: Calibration-DP Stability",
+      "text": "The idea is to construct a minimal experiment comparing the MedFedBench benchmark suite against a standard inference baseline to verify if stacking-based inference degrades across calibrated DP tiers in FL. The prediction is that the benchmark suite will demonstrate superior convergence efficiency and institutional fairness compared to the standard baseline under the same calibrated DP tiers. The experiment will involve running the MedFedBench suite on a small subset of data to measure the actual degradation of stacking-based inference.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2604.12737",
+        "url": "https://arxiv.org/abs/2604.12737",
+        "role": "limitation",
+        "text": "Evaluated on an independent third-party benchmark, these results provide an empirical characterisation of how stacking-based inference degrades across calibrated DP tiers in FL."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2510.06259",
+        "url": "https://arxiv.org/abs/2510.06259",
+        "role": "mechanism",
+        "text": "We propose MedFedBench benchmark suite for standardized evaluation across six healthcare dimensions: convergence efficiency, institutional fairness, privacy preservation, multi-modal integration, scalability, and clinical deployment readiness."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Evaluate stacking attack strategy versus differential privacy on prediction probabilities and cross-entropy losses to determine accuracy,...",
+      "text": "We compare the stacking attack strategy against differential privacy to see if the former achieves higher accuracy without any privacy leakage risk. If the proposed framework is superior, it will yield better inference accuracy than differential privacy while maintaining zero leakage and incurring higher communication overhead. We train both methods on prediction probabilities and cross-entropy losses, then measure accuracy, leakage probability, and communication costs to determine the cost-benefit trade-off.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2208.10919",
+        "url": "https://arxiv.org/abs/2208.10919",
+        "role": "limitation",
+        "text": "The results reveal that compared to differential privacy, our framework can achieve higher accuracy with no privacy leakage risk at a cost of higher communication overhead."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2604.12737",
+        "url": "https://arxiv.org/abs/2604.12737",
+        "role": "mechanism",
+        "text": "To improve inference accuracy, we propose a stacking attack strategy that ensembles seven black-box estimators to train a meta-classifier on prediction probabilities and cross-entropy losses."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Dynamic estimator count in black-box federated learning to address scalability constraints and equity.",
+      "text": "The proposed stacking attack strategy for black-box estimators can be adapted to address the scalability constraints of current federated learning, which currently limit the number of clients to 15. By modifying the ensemble method to dynamically adjust the number of estimators based on available client data rather than adhering to a fixed threshold, we predict that inference accuracy will improve while maintaining fairness gaps that marginalize smaller institutions. This experiment involves running the meta-classifier on a dataset with varying client counts to vermeasure its adherence to the 15-client constraint and evaluating its impact on convergence speed and equity compared to static architectures.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2510.06259",
+        "url": "https://arxiv.org/abs/2510.06259",
+        "role": "limitation",
+        "text": "Current federated learning approaches suffer from static architectures, slow convergence (45-73 rounds), fairness gaps marginalizing smaller institutions, and scalability constraints (15-client limit)."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2604.12737",
+        "url": "https://arxiv.org/abs/2604.12737",
+        "role": "mechanism",
+        "text": "To improve inference accuracy, we propose a stacking attack strategy that ensembles seven black-box estimators to train a meta-classifier on prediction probabilities and cross-entropy losses."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "We assess how stacking-based inference degrades across six healthcare dimensions when calibration is relaxed, using independent third-par...",
+      "text": "The MedFedBench suite serves as the foundation for testing stacking-based inference across six healthcare dimensions. If calibration degrades performance, then evaluation scores on this standardized benchmark will reflect the degradation across calibrated DP tiers. We run MedFedBench evaluations on independent third-party data to measure how stacking-based inference behaves under varying calibration levels.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2604.12737",
+        "url": "https://arxiv.org/abs/2604.12737",
+        "role": "limitation",
+        "text": "Evaluated on an independent third-party benchmark, these results provide an empirical characterisation of how stacking-based inference degrades across calibrated DP tiers in FL."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2510.06259",
+        "url": "https://arxiv.org/abs/2510.06259",
+        "role": "mechanism",
+        "text": "We propose MedFedBench benchmark suite for standardized evaluation across six healthcare dimensions: convergence efficiency, institutional fairness, privacy preservation, multi-modal integration, scalability, and clinical deployment readiness."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 35.8
+  },
+  {
+   "i": 10,
+   "query": "code generation with execution-guided repair",
+   "status": "ok",
+   "resolved_query": "code generation with execution-guided repair",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Agent-based secure code verification",
+      "text": "The idea is to build a minimal agent-based framework to generate secure code. The falsifiable prediction is that the resulting code will not only be secure by construction but also pass all relevant search queries and verify correctness. The minimal experiment is to run a controlled test suite with a fixed seed to observe the behavior under specific constraints.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2409.03267",
+        "url": "https://arxiv.org/abs/2409.03267",
+        "role": "limitation",
+        "text": "Despite significant advancements, the effectiveness of state-of-the-art techniques is still limited, such as the usability of searched code and the correctness of generated code."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2407.02395",
+        "url": "https://arxiv.org/abs/2407.02395",
+        "role": "mechanism",
+        "text": "Building on CodeSecEval, we propose SecAwareCoder, an agent-based framework that shifts code generation toward secure-by-construction synthesis."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "LLM-Code Search Framework for DL Mitigation",
+      "text": "The proposed framework, [toolname{}], aims to integrate LLMs with code search and testing tools. This is falsifiable because the toolname{} will be evaluated on whether it successfully mitigates the DL constraints in the limitation. The experiment involves embedding the toolname{} into a code repair workflow and assessing its performance against existing retrieval methods.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.16897",
+        "url": "https://arxiv.org/abs/2610.16897",
+        "role": "limitation",
+        "text": "Existing retrieval augmented generation and feedback guided code repair methods do not adequately address these DL specific constraints."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2409.03267",
+        "url": "https://arxiv.org/abs/2409.03267",
+        "role": "mechanism",
+        "text": "Motivated by the real-world programming process, where developers usually use various external tools to aid their coding processes, such as code search engines and code testing tools, in this work, we propose \\toolname{}, an automatic programming framework that leverages recent large language models (LLMs) to integrate the three research areas to address their inherent limitations."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "SynthFix leverages compiler feedback to predict flaky test error types.",
+      "text": "SynthFix leverages compiler-informed feedback to identify specific code flaws, while the limitation of flaky tests highlights that these errors are non-deterministic across different test versions. To validate this, we must construct a minimal experiment that links the two by testing whether SynthFix's compiler feedback correctly identifies flaky tests. This experiment confirms that the framework's ability to predict error types based on compiler analysis is sufficient to mitigate the variability of flaky tests.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P6",
+        "doi": "10.1109/TSE.2024.3472476",
+        "url": "https://arxiv.org/abs/2307.00012",
+        "role": "limitation",
+        "text": "Flaky tests are problematic because they non-deterministically pass or fail for the same software version under test, causing confusion and wasting development effort."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.18653/v1/2026.findings-acl.1339",
+        "url": "https://arxiv.org/abs/2604.17184",
+        "role": "mechanism",
+        "text": "We present SynthFix, a neuro-symbolic repair framework that combines supervised repair learning with compiler-informed feedback."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "en",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Evaluating the security-by-construction synthesis framework against usability and correctness benchmarks.",
+      "text": "Shift code generation toward secure-by-construction synthesis to address limitations in the usability and correctness of existing techniques. The generated code will fail usability or correctness tests if the agent-based framework does not enforce secure-by-construction principles. Evaluate the output of this framework against standard usability and correctness benchmarks to verify adherence to secure-by-construction synthesis.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2409.03267",
+        "url": "https://arxiv.org/abs/2409.03267",
+        "role": "limitation",
+        "text": "Despite significant advancements, the effectiveness of state-of-the-art techniques is still limited, such as the usability of searched code and the correctness of generated code."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2407.02395",
+        "url": "https://arxiv.org/abs/2407.02395",
+        "role": "mechanism",
+        "text": "Building on CodeSecEval, we propose SecAwareCoder, an agent-based framework that shifts code generation toward secure-by-construction synthesis."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "We propose integrating large language models with code search engines to overcome limitations in retrieval augmented generation and feedb...",
+      "text": "We propose integrating large language models with code search engines and testing tools to overcome limitations in retrieval augmented generation and feedback guided code repair methods that do not address deployment-specific constraints. The framework will predict that this combined approach significantly reduces errors compared to methods lacking such integration. A minimal experiment involves comparing the success rate of a model using these integrated tools against a baseline using isolated retrieval and feedback techniques.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.16897",
+        "url": "https://arxiv.org/abs/2610.16897",
+        "role": "limitation",
+        "text": "Existing retrieval augmented generation and feedback guided code repair methods do not adequately address these DL specific constraints."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2409.03267",
+        "url": "https://arxiv.org/abs/2409.03267",
+        "role": "mechanism",
+        "text": "Motivated by the real-world programming process, where developers usually use various external tools to aid their coding processes, such as code search engines and code testing tools, in this work, we propose \\toolname{}, an automatic programming framework that leverages recent large language models (LLMs) to integrate the three research areas to address their inherent limitations."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "A framework to automatically identify and fix flaky tests using supervised repair learning and compiler-in techniques.",
+      "text": "SynthFix’s combination of supervised repair learning and compiler-in Termin is used to identify flaky tests that non-deterministically pass or fail for the same software version. The framework will reduce confusion and waste development effort by automatically correcting these unstable test cases before they are integrated into the build process </think>Unitation of core =...",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P6",
+        "doi": "10.1109/TSE.2024.3472476",
+        "url": "https://arxiv.org/abs/2307.00012",
+        "role": "limitation",
+        "text": "Flaky tests are problematic because they non-deterministically pass or fail for the same software version under test, causing confusion and wasting development effort."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.18653/v1/2026.findings-acl.1339",
+        "url": "https://arxiv.org/abs/2604.17184",
+        "role": "mechanism",
+        "text": "We present SynthFix, a neuro-symbolic repair framework that combines supervised repair learning with compiler-informed feedback."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 32.0
+  },
+  {
+   "i": 11,
+   "query": "面向阿尔茨海默病的多模态早期筛查",
+   "status": "ok",
+   "resolved_query": "Alzheimer disease multimodal early screening",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Minimal Multimodal Framework for AD Diagnosis",
+      "text": "To validate the novel multimodal framework, we must first design a minimal experiment that integrates MRI, cognitive assessments, and biomarker data to identify AD patients. This approach addresses the limitation that traditional methods struggle with subtle symptoms and varied presentations. We propose a minimal experiment that tests whether the new framework correctly distinguishes AD from other conditions using the combined data streams.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2408.16343",
+        "url": "https://arxiv.org/abs/2408.16343",
+        "role": "limitation",
+        "text": "Early diagnosis is challenging due to subtle symptoms and varied presentations, often leading to misdiagnosis with traditional unimodal diagnostic methods due to their limited scope."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.14445/23488549/IJECE-V11I11P102",
+        "url": "https://arxiv.org/abs/2508.03046",
+        "role": "mechanism",
+        "text": "In this paper, we propose a novel multimodal framework for the early detection of AD that integrates data from three primary sources: MRI imaging, cognitive assessments, and biomarkers."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Hybrid EL-Fusion Dataset Challenge",
+      "text": "Propose a hybrid EL-Fusion dataset with mixed modalities where the early extraction phase fails to capture intra-modal features while the random forest phase fails to capture inter-modal features. the model's diagnosis accuracy on this dataset will be significantly lower than on balanced datasets with consistent modalities. generate a synthetic dataset with two distinct image modalities and apply both an early CNN and a random forest to the same image to test the limitation.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2107.09928",
+        "url": "https://arxiv.org/abs/2107.09928",
+        "role": "limitation",
+        "text": "Moreover, the data distribution inconsistency from different modalities may lead to ineffective fusion, which fails to sufficiently explore the intra-modal and inter-modal interactions and compromises the disease diagnosis performance."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2310.16936",
+        "url": "https://arxiv.org/abs/2310.16936",
+        "role": "mechanism",
+        "text": "In this paper, we propose an efficient early-late fusion (ELF) approach, which leverages a convolutional neural network for automated feature extraction and random forests for their competitive performance on small datasets."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Cross-modal Misalignment Prediction",
+      "text": "We propose an experiment where a convolutional neural network extracts features from early-late fusion inputs and random forests assesses their performance on a specific small clinical dataset. This minimal experiment yields a falsifiable prediction that multimodal learning faces cross-modal misalignment. The proposed approach relies exclusively on the provided mechanism and limitation terms without inventing numbers or citations.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2606.15692",
+        "url": "https://arxiv.org/abs/2606.15692",
+        "role": "limitation",
+        "text": "However, multimodal learning remains challenged by cross-modal misalignment, non-Euclidean surface representations of cortical data, and limited data availability in small-sample clinical settings."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2310.16936",
+        "url": "https://arxiv.org/abs/2310.16936",
+        "role": "mechanism",
+        "text": "In this paper, we propose an efficient early-late fusion (ELF) approach, which leverages a convolutional neural network for automated feature extraction and random forests for their competitive performance on small datasets."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We evaluate the diagnostic accuracy of a multimodal Alzheimer's disease framework against unimodal baselines in patients with similar cli...",
+      "text": "The multimodal framework aims to overcome the limitations of unimodal methods by combining MRI imaging, cognitive assessments, and biomarkers. If this integrated approach is effective, it will yield accurate early detection of AD in cases where traditional unimodal diagnostic techniques fail due to subtle symptoms and varied presentations. We will test this by comparing the diagnostic accuracy of the multimodal model against a baseline unimodal model using patients with similar clinical data.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2408.16343",
+        "url": "https://arxiv.org/abs/2408.16343",
+        "role": "limitation",
+        "text": "Early diagnosis is challenging due to subtle symptoms and varied presentations, often leading to misdiagnosis with traditional unimodal diagnostic methods due to their limited scope."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.14445/23488549/IJECE-V11I11P102",
+        "url": "https://arxiv.org/abs/2508.03046",
+        "role": "mechanism",
+        "text": "In this paper, we propose a novel multimodal framework for the early detection of AD that integrates data from three primary sources: MRI imaging, cognitive assessments, and biomarkers."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "We investigate whether a random forest classifier, originally designed for automatic feature extraction, can maintain competitive perform...",
+      "text": "The early-late fusion approach uses a convolutional neural network for automated feature extraction and random forests for competitive performance on small datasets. If data distribution inconsistency from different modalities causes ineffective fusion, then disease diagnosis performance will degrade when these two components are combined. We can test this by comparing the diagnostic accuracy of an ELF model with and without mitigation strategies for modalities.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2107.09928",
+        "url": "https://arxiv.org/abs/2107.09928",
+        "role": "limitation",
+        "text": "Moreover, the data distribution inconsistency from different modalities may lead to ineffective fusion, which fails to sufficiently explore the intra-modal and inter-modal interactions and compromises the disease diagnosis performance."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2310.16936",
+        "url": "https://arxiv.org/abs/2310.16936",
+        "role": "mechanism",
+        "text": "In this paper, we propose an efficient early-late fusion (ELF) approach, which leverages a convolutional neural network for automated feature extraction and random forests for their competitive performance on small datasets."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Automated feature extraction via CNN mitigates performance degradation in small-sample clinical settings by addressing cross-modal misali...",
+      "text": "The proposed early-late fusion approach addresses cross-modal misalignment and non-Euclidean surface representations by using a convolutional neural network for feature extraction. If this automated extraction method is effective, it will reduce performance degradation caused by limited data availability in small-sample clinical settings compared to standard fusion techniques. We can test this by evaluating the model's accuracy on small datasets while controlling for cross-modal misalignment and surface representation issues.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2606.15692",
+        "url": "https://arxiv.org/abs/2606.15692",
+        "role": "limitation",
+        "text": "However, multimodal learning remains challenged by cross-modal misalignment, non-Euclidean surface representations of cortical data, and limited data availability in small-sample clinical settings."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2310.16936",
+        "url": "https://arxiv.org/abs/2310.16936",
+        "role": "mechanism",
+        "text": "In this paper, we propose an efficient early-late fusion (ELF) approach, which leverages a convolutional neural network for automated feature extraction and random forests for their competitive performance on small datasets."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 56.4
+  },
+  {
+   "i": 12,
+   "query": "低轨卫星互联网的星间路由优化",
+   "status": "ok",
+   "resolved_query": "low orbit satellite internet inter-satellite routing optimization",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Bandwidth probing destabilizes software systems via excessive retransmissions",
+      "text": "The idea is to investigate how aggressive bandwidth probing in LEO edge computing can destabilize software systems through excessive retransmissions. The prediction is that this probing behavior will cause the system to exhibit unstable pacing over the link. The minimal experiment involves recording the system's response to a simulated burst of bandwidth probes and observing the resulting packet loss and timing anomalies.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2607.07142",
+        "url": "https://arxiv.org/abs/2607.07142",
+        "role": "limitation",
+        "text": "Although Bottleneck Bandwidth and Round-trip propagation time (BBR) achieves high throughput in such environments, its aggressive bandwidth probing can cause excessive retransmissions and unstable pacing over LEO links."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.1145/3614204.3616106",
+        "url": "https://arxiv.org/abs/2302.08952",
+        "role": "mechanism",
+        "text": "In this paper, we present a taxonomy of failures that may occur in LEO edge computing and how they could affect software systems."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "SLM-guided BBR for real-world Starlink latency",
+      "text": "To address the latency issue, we propose an experiment where a SLM-guided BBR adapts to real Starlink traces, predicting phase-safe pacing-gain decisions. This prediction is falsifiable if the model fails to maintain stable connection timing during ISTN scenarios. A minimal experiment would observe whether the model's phase-safe decisions reduce connection interruptions or latency in the provided traces.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2407.06623",
+        "url": "https://arxiv.org/abs/2407.06623",
+        "role": "limitation",
+        "text": "However, our quantitative analysis identifies that existing mobility management (MM) schemes suffer from frequent connection interruptions and long latency in ISTN scenarios."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2607.07142",
+        "url": "https://arxiv.org/abs/2607.07142",
+        "role": "mechanism",
+        "text": "To address this limitation, we propose a Small Language Model (SLM)-guided BBR adaptation framework that learns phase-safe pacing-gain decisions from real Starlink traces."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Small Language Model for Binary Reasoning Bridge Phase-Safe Pacing",
+      "text": "We will build a Small Language Model (SLM) to guide a Binary Reasoning Bridge (BRB) adaptation framework to learn phase-safe pacing-gain decisions from real Starlink traces. In this experiment, we will observe the SLM's ability to learn from the provided traces and predict the BRB's decision without needing the underlying BBR logic. This prediction will be tested by attempting to execute the BRB on the generated SLM prompts, confirming whether the learned phase-safe decisions are actually implemented in the underlying system.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2401.07842",
+        "url": "https://arxiv.org/abs/2401.07842",
+        "role": "limitation",
+        "text": "Various unprecedented challenges brought by the emerging satellite Internet still need to be resolved, such as inconsistent end-to-end performance guarantees and a lack of efficient management and operations in these areas, which are referred to as \"performance gap\" and \"management gap\", respectively."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2607.07142",
+        "url": "https://arxiv.org/abs/2607.07142",
+        "role": "mechanism",
+        "text": "To address this limitation, we propose a Small Language Model (SLM)-guided BBR adaptation framework that learns phase-safe pacing-gain decisions from real Starlink traces."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 2,
+     "promoted": 2,
+     "final": 2,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 1
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Measuring packet delivery time stability under aggressive bandwidth probing to detect unstable pacing in edge computing systems.",
+      "text": "The taxonomy of failures in LEO edge computing provides a framework to analyze how software systems respond to specific network degradation events. If the aggressive bandwidth probing causes excessive retransmissions and unstable pacing, then the system's performance will deviate from stable operation characterized by high throughput despite these failures. We can test this by measuring the stability of packet delivery time when the link exhibits such known failure patterns compared to baseline conditions.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2607.07142",
+        "url": "https://arxiv.org/abs/2607.07142",
+        "role": "limitation",
+        "text": "Although Bottleneck Bandwidth and Round-trip propagation time (BBR) achieves high throughput in such environments, its aggressive bandwidth probing can cause excessive retransmissions and unstable pacing over LEO links."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.1145/3614204.3616106",
+        "url": "https://arxiv.org/abs/2302.08952",
+        "role": "mechanism",
+        "text": "In this paper, we present a taxonomy of failures that may occur in LEO edge computing and how they could affect software systems."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Learned phase-safe pacing-gain decisions from real Starlink traces to mitigate frequent connection interruptions and long latency in ISTN...",
+      "text": "The framework learns phase-safe pacing-gain decisions from real Starlink traces to mitigate frequent connection interruptions and long latency inherent in ISTN scenarios. If this SLM-guided adaptation is effective, then deploying it will reduce the frequency of connection interruptions compared to existing mobility management schemes while decreasing latency in ISTN scenarios. We will compare performance metrics such as interruption rates and latency profiles between deployments using the learned decisions versus standard MM schemes under identical ISTN conditions.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2407.06623",
+        "url": "https://arxiv.org/abs/2407.06623",
+        "role": "limitation",
+        "text": "However, our quantitative analysis identifies that existing mobility management (MM) schemes suffer from frequent connection interruptions and long latency in ISTN scenarios."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2607.07142",
+        "url": "https://arxiv.org/abs/2607.07142",
+        "role": "mechanism",
+        "text": "To address this limitation, we propose a Small Language Model (SLM)-guided BBR adaptation framework that learns phase-safe pacing-gain decisions from real Starlink traces."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 61.7
+  },
+  {
+   "i": 13,
+   "query": "面向古建筑的病害图像生成与修复",
+   "status": "ok",
+   "resolved_query": "generating and repairing damage images in ancient buildings",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Contextual Residual Aggregation Improves Inpainting",
+      "text": "First, we propose a Contextual Residual Aggregation (CRA) mechanism that weights high-frequency residuals from contextual patches to generate low-resolution predictions. Second, the minimal experiment would be to apply this weighted aggregation to a dataset with both high and low frequency content and measure the resulting accuracy against existing inpainting methods. Third, the prediction is that the method will outperform current methods by simultaneously handling both high and low frequency information.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2006.06196",
+        "url": "https://arxiv.org/abs/2006.06196",
+        "role": "limitation",
+        "text": "However, existing inpainting methods usually fail to consider both high-frequency and low-frequency information simultaneously."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2005.09704",
+        "url": "https://arxiv.org/abs/2005.09704",
+        "role": "mechanism",
+        "text": "Motivated by this, we propose a Contextual Residual Aggregation (CRA) mechanism that can produce high-frequency residuals for missing contents by weighted aggregating residuals from contextual patches, thus only requiring a low-resolution prediction from the network."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Line Drawing Guided Progressive Mural Inpainting",
+      "text": "We propose a line drawing guided progressive mural inpainting method that leverages the scarcity and imbalance property of the damage region. This minimal experiment is designed to test whether the method can detect the damage based on the provided mechanism.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2005.08628",
+        "url": "https://arxiv.org/abs/2005.08628",
+        "role": "limitation",
+        "text": "The both scarcity and imbalance property on the damage region of interest influences limited performance to detect damage."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2211.06649",
+        "url": "https://arxiv.org/abs/2211.06649",
+        "role": "mechanism",
+        "text": "To this end, in this paper, we propose a line drawing guided progressive mural inpainting method."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Synthetic Augmentation for Color Bias Mural Inpainting",
+      "text": "Propose a synthetic augmentation procedure to generate damaged images using the image-to-image translation mapping from the tri-categorical label that consists the both semantic label and structure edge to the real damage image. This procedure yields a falsifiable prediction of color bias in mural inpainting if the synthetic images do not preserve the structural edge features that define the real damage. Minimal experiments involving masked regions of mural images will reveal whether the synthetic damage accurately mimics the color bias observed in the original painted surfaces.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2211.06649",
+        "url": "https://arxiv.org/abs/2211.06649",
+        "role": "limitation",
+        "text": "Moreover, due to discrete colors in paints, mural inpainting may suffer from apparent color bias."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2005.08628",
+        "url": "https://arxiv.org/abs/2005.08628",
+        "role": "mechanism",
+        "text": "We propose a synthetic augmentation procedure to generate damaged images using the image-to-image translation mapping from the tri-categorical label that consists the both semantic label and structure edge to the real damage image."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We evaluate whether the contextual residual aggregation mechanism, which weights residual patches to produce high-frequency residuals for...",
+      "text": "The Contextual Residual Aggregation mechanism addresses the limitation of existing inpainting methods by weighting residual patches to produce high-frequency residuals for missing contents. This approach relies on a low-resolution prediction from the network to enable simultaneous consideration of both high-frequency and low-frequency information. The experiment involves testing whether this weighted aggregation improves inpainting quality compared to standard methods that fail to consider both frequency levels simultaneously.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.2006.06196",
+        "url": "https://arxiv.org/abs/2006.06196",
+        "role": "limitation",
+        "text": "However, existing inpainting methods usually fail to consider both high-frequency and low-frequency information simultaneously."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2005.09704",
+        "url": "https://arxiv.org/abs/2005.09704",
+        "role": "mechanism",
+        "text": "Motivated by this, we propose a Contextual Residual Aggregation (CRA) mechanism that can produce high-frequency residuals for missing contents by weighted aggregating residuals from contextual patches, thus only requiring a low-resolution prediction from the network."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Applying line drawing guided progressive mural inpainting to address scarcity and imbalance in damage detection.",
+      "text": "The method aims to improve damage detection by addressing the scarcity and imbalance issues in the region of interest. If these properties hinder performance, then applying the line drawing guided progressive mural inpainting will significantly enhance the accuracy of identifying damaged areas. A minimal test involves comparing the detection efficiency of the modified approach against a baseline on standard damage images.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2005.08628",
+        "url": "https://arxiv.org/abs/2005.08628",
+        "role": "limitation",
+        "text": "The both scarcity and imbalance property on the damage region of interest influences limited performance to detect damage."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2211.06649",
+        "url": "https://arxiv.org/abs/2211.06649",
+        "role": "mechanism",
+        "text": "To this end, in this paper, we propose a line drawing guided progressive mural inpainting method."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Testing the synthetic augmentation procedure on mural inpainting to measure color bias in generated images.",
+      "text": "The synthetic augmentation procedure can be applied to mural inpainting where the tri-categorical label includes semantic and structure edge information. This method will fail to mitigate apparent color bias if the discrete colors of paints interfere with the mapping from the real damage image. A minimal test involves generating damaged images via this procedure and measuring whether the resulting inpainted outputs exhibit significant color bias compared to standard methods.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2211.06649",
+        "url": "https://arxiv.org/abs/2211.06649",
+        "role": "limitation",
+        "text": "Moreover, due to discrete colors in paints, mural inpainting may suffer from apparent color bias."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2005.08628",
+        "url": "https://arxiv.org/abs/2005.08628",
+        "role": "mechanism",
+        "text": "We propose a synthetic augmentation procedure to generate damaged images using the image-to-image translation mapping from the tri-categorical label that consists the both semantic label and structure edge to the real damage image."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 49.8
+  },
+  {
+   "i": 14,
+   "query": "课堂多模态学习行为分析",
+   "status": "ok",
+   "resolved_query": "classroom multimodal learning behavior analysis",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 2,
+     "promoted": 2,
+     "final": 2,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "FAIL",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Detection of Drowsiness and Mobile Phone Usage via YOLOv8",
+      "text": "A novel cognitive monitoring system using YOLOv8 and MTCNN to detect drowsiness and mobile phone usage, achieving 85. 89% mAP@50 for phone detection and 97. 42% mAP@50 for sleep detection, validated by a core PHP web application and ESP32-CAM hardware.",
+      "spans": 2,
+      "bad_spans": 1,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2507.01590",
+        "url": "https://arxiv.org/abs/2507.01590",
+        "role": "mechanism",
+        "text": "The system leverages the YOLOv8 model to detect both mobile phone and sleep usage,(Ghatge et.al., 2024) while facial recognition is achieved through LResNet Occ FC body tracking using YOLO and MTCNN."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2605.17618",
+        "url": "https://arxiv.org/abs/2605.17618",
+        "role": "mechanism",
+        "text": "Prior work has applied wearable sensors and machine learning to detect challenging behaviors, but has been largely confined to controlled laboratory environments."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Teacher Practices & Learning Rates in AI-Enhanced Math Classrooms",
+      "text": "A transmodal ordered network analysis framework combining position tracking and human observation codes with traditional learning metrics to infer effective teacher practices and student learning rates in an AI-supported mathematics classroom.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.1145/3636555.3636892",
+        "url": "https://arxiv.org/abs/2312.10826",
+        "role": "mechanism",
+        "text": "The present study uses transmodal ordered network analysis to understand effective teacher practices in relationship to traditional metrics of in-system learning in a mathematics classroom working with AI tutors."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.1007/978-3-031-71533-4_26",
+        "url": "https://arxiv.org/abs/2407.17209",
+        "role": "mechanism",
+        "text": "Integrating multimodal behavioral cues, including facial expressions, gesture intensity, and spatial dynamics, the model assesses the nonverbal immediacy (NVI) of teachers from RGB classroom videos."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "FAIL",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We hypothesize that sleep-related physiological signals (e.g., heart rate) precede behavioral indicators like mobile phone usage in detec...",
+      "text": "We hypothesize that sleep-related physiological signals (e.g., heart rate) precede behavioral indicators like mobile phone usage in detection sequences, whereas facial features dominate later. A minimal experiment would involve training a sequential model on drowsiness data collected via wearable sensors and video, testing if ignoring physiological early cues improves face recognition accuracy at later timepoints.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2507.01590",
+        "url": "https://arxiv.org/abs/2507.01590",
+        "role": "mechanism",
+        "text": "This study presents a novel classroom surveillance system that integrates multiple modalities, including drowsiness, tracking of mobile phone usage, and face recognition,to assess student attentiveness with enhanced precision."
+       },
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2408.14491",
+        "url": "https://arxiv.org/abs/2408.14491",
+        "role": "mechanism",
+        "text": "We identify five modality groups: Natural Language, Vision, Physiological Signals, Human-Centered Evidence, and Environment Logs."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "We propose that Large Language Models can better classify the intent of off-task behaviors than traditional multimodal fusion methods, pa...",
+      "text": "We propose that Large Language Models can better classify the intent of off-task behaviors than traditional multimodal fusion methods, particularly when combined with contextual performance logs. The experiment involves testing if an LLM-based classifier yields higher precision for \"off-task\" engagement states compared to the feature-fusing approach used in existing systems, validated against human rater data.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.1901.05835",
+        "url": "https://arxiv.org/abs/1901.05835",
+        "role": "mechanism",
+        "text": "We propose a multimodal approach for detection of students' behavioral engagement states (i.e., On-Task vs."
+       },
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2408.14491",
+        "url": "https://arxiv.org/abs/2408.14491",
+        "role": "mechanism",
+        "text": "Recent technological advancements in multimodal machine learning--including the rise of large language models (LLMs)--have improved our ability to collect, process, and analyze diverse multimodal data such as speech, video, and eye gaze in learning and training contexts."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "We hypothesize that wearable sensor data for skin temperature and electrodermal activity predict social disengagement behaviors with grea...",
+      "text": "We hypothesize that significant changes in skin temperature or electrodermal activity (EDA) predict social disengagement behaviors with greater accuracy than facial recognition alone, even in controlled settings. A minimal experiment would compare prediction intervals for elopement or pica episodes using only wearable sensor data versus data supplemented with facial features, testing if physiological signals reveal earlier signs of social withdrawal.",
+      "spans": 2,
+      "bad_spans": 1,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2605.17618",
+        "url": "https://arxiv.org/abs/2605.17618",
+        "role": "mechanism",
+        "text": "7 hours of labeled multimodal wearable data comprising accelerometry, electrodermal activity (EDA), and skin temperature from 9 children and young adults aged 10 to 21 years across standard classroom sessions."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2507.01590",
+        "url": "https://arxiv.org/abs/2507.01590",
+        "role": "mechanism",
+        "text": "The system leverages the YOLOv8 model to detect both mobile phone and sleep usage,(Ghatge et.al., 2024) while facial recognition is achieved through LResNet Occ FC body tracking using YOLO and MTCNN."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 146.0
+  },
+  {
+   "i": 15,
+   "query": "极端高温事件的城市尺度归因",
+   "status": "ok",
+   "resolved_query": "Extreme heat event urban scale attribution",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 1,
+     "promoted": 1,
+     "final": 1,
+     "final_ids": [
+      "IDEA-002"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-002",
+      "title": "Statistical method improves LCD reliability in Switzerland",
+      "text": "We hypothesize that a statistical method correcting temperature biases using a generalized additive model (GAM) will yield higher reliability for LCD measurements in Switzerland than current intercomparison fields, as validated by the intercomparison field study where the correction procedure aligns with professional automated weather station data.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2606.09364",
+        "url": "https://arxiv.org/abs/2606.09364",
+        "role": "mechanism",
+        "text": "In this study, we develop a statistical method to correct temperature biases based on short-wave radiation using a generalized additive model (GAM) and then apply it to LCD measurements in the urban climate networks of the cities of Bern, Lausanne, Neuchatel and Zurich (Switzerland)."
+       },
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2606.09364",
+        "url": "https://arxiv.org/abs/2606.09364",
+        "role": "mechanism",
+        "text": "In this study, we develop a statistical method to correct temperature biases based on short-wave radiation using a generalized additive model (GAM) and then apply it to LCD measurements in the urban climate networks of the cities of Bern, Lausanne, Neuchatel and Zurich (Switzerland)."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 2,
+     "promoted": 2,
+     "final": 2,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Applying a generalized additive model correction to low-cost LCD sensors for urban microclimate modeling will significantly reduce error...",
+      "text": "We hypothesize that the temperature biases observed in low-cost LCD sensors for urban microclimate modeling are predominantly driven by uncorrected short-wave radiation inputs during heatwaves. A falsifiable prediction is that applying a generalized additive model correction based on calibrated intercomparison field data will significantly reduce error rates in Switzerland's high-resolution temperature networks compared to uncorrected measurements. The minimal experiment involves collocating additional professional automated weather stations with the existing LCD network and validating the GAM-based correction against the calibrated baseline using standard intercomparison fields.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P2",
+        "doi": "10.48550/arXiv.2606.09364",
+        "url": "https://arxiv.org/abs/2606.09364",
+        "role": "mechanism",
+        "text": "In this study, we develop a statistical method to correct temperature biases based on short-wave radiation using a generalized additive model (GAM) and then apply it to LCD measurements in the urban climate networks of the cities of Bern, Lausanne, Neuchatel and Zurich (Switzerland)."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2512.11753",
+        "url": "https://arxiv.org/abs/2512.11753",
+        "role": "mechanism",
+        "text": "Here, we couple a high-resolution urban microclimate model (WRF--BEP--SOLWEIG) with 4."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Training spatiotemporal vision models to predict point-wise mean radiant temperatures for transit thermal comfort.",
+      "text": "We propose that neural networks can predict point-wise mean radiant temperatures sufficient to optimize the placement of urban trees specifically for vulnerable transit populations like elderly riders. The hypothesis states that a trained NN simulation of thermal comfort factors will identify non-obvious hotspot segments in transit routes that static spatial routing misses, allowing for targeted planting interventions. The experiment requires training a spatiotemporal vision model on transitSim trajectory data to output thermal indices, followed by an iterative local search algorithm to place tree canopy zones where these indices are highest during peak hours.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2502.18647",
+        "url": "https://arxiv.org/abs/2502.18647",
+        "role": "mechanism",
+        "text": "Machine learning models, including Artificial Neural Networks (ANN), Recurrent Neural Networks (RNN), and Long Short-Term Memory (LSTM) networks, were trained on local microclimate data, with LSTM achieving the best predictions."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2310.05691",
+        "url": "https://arxiv.org/abs/2310.05691",
+        "role": "mechanism",
+        "text": "Hence, we employ neural networks to simulate the point-wise mean radiant temperatures--a driving factor of outdoor human thermal comfort--across various time scales, spanning from daily variations to extended time scales of heatwave events and even decades."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 61.8
+  },
+  {
+   "i": 16,
+   "query": "跨语言科技文献的术语对齐",
+   "status": "ok",
+   "resolved_query": "cross-lingual term alignment",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Proposed: Fully Unsupervised Cross-lingual Retrieval Framework",
+      "text": "We propose a fully unsupervised framework for ad-hoc cross-lingual information retrieval that requires no bilingual data at all. We predict that current disentangled representation learning methods will suffer from semantic leakage because they rely on specific, data-dependent training signals. Therefore, we design a minimal experiment where unlabeled unlabeled data is generated from a text corpus containing only the provided two concepts.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2409.15664",
+        "url": "https://arxiv.org/abs/2409.15664",
+        "role": "limitation",
+        "text": "However, we discover that current disentangled representation learning methods suffer from semantic leakage - a term we introduce to describe when a substantial amount of language-specific information is unintentionally leaked into semantic representations."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.1805.00879",
+        "url": "https://arxiv.org/abs/1805.00879",
+        "role": "mechanism",
+        "text": "We propose a fully unsupervised framework for ad-hoc cross-lingual information retrieval (CLIR) which requires no bilingual data at all."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Unsupervised Adversarial Training Reduces Semantic Leakage",
+      "text": "The idea is to apply unsupervised adversarial training to a specific cross-lingual retrieval task. The prediction is that this approach will reduce the semantic leakage present in current methods. The experiment involves creating a contrastive learning dataset and testing the proposed framework against current baseline models.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2409.15664",
+        "url": "https://arxiv.org/abs/2409.15664",
+        "role": "limitation",
+        "text": "However, we discover that current disentangled representation learning methods suffer from semantic leakage - a term we introduce to describe when a substantial amount of language-specific information is unintentionally leaked into semantic representations."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.1805.00879",
+        "url": "https://arxiv.org/abs/1805.00879",
+        "role": "mechanism",
+        "text": "We propose a fully unsupervised framework for ad-hoc cross-lingual information retrieval (CLIR) which requires no bilingual data at all."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Unsupervised CLIR framework outperforms baseline via bilingual text retrieval",
+      "text": "The proposed unsupervised CLIR framework is evaluated against a baseline that employs bidirectional bilingual data to mitigate semantic leakage. We predict that the model will significantly outperform the baseline if it can effectively retrieve text from the target language without relying on explicit bilingual inputs.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2409.15664",
+        "url": "https://arxiv.org/abs/2409.15664",
+        "role": "limitation",
+        "text": "However, we discover that current disentangled representation learning methods suffer from semantic leakage - a term we introduce to describe when a substantial amount of language-specific information is unintentionally leaked into semantic representations."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.1805.00879",
+        "url": "https://arxiv.org/abs/1805.00879",
+        "role": "mechanism",
+        "text": "We propose a fully unsupervised framework for ad-hoc cross-lingual information retrieval (CLIR) which requires no bilingual data at all."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "We test whether preventing semantic leakage in unsupervised representations maintains retrieval accuracy on unilingual data.",
+      "text": "The framework requires no bilingual data, yet current methods suffer from semantic leakage where language-specific info is unintentionally leaked into representations. If the unsupervised approach prevents this leakage, then retrieval accuracy should remain high even without any bilingual input. We will test this by running the framework on unilingual data and measuring if semantic leakage causes degraded performance compared to supervised baselines.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2409.15664",
+        "url": "https://arxiv.org/abs/2409.15664",
+        "role": "limitation",
+        "text": "However, we discover that current disentangled representation learning methods suffer from semantic leakage - a term we introduce to describe when a substantial amount of language-specific information is unintentionally leaked into semantic representations."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.1805.00879",
+        "url": "https://arxiv.org/abs/1805.00879",
+        "role": "mechanism",
+        "text": "We propose a fully unsupervised framework for ad-hoc cross-lingual information retrieval (CLIR) which requires no bilingual data at all."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "We hypothesize that minimal bilingual data is sufficient to mitigate semantic leakage in fully unsupervised cross-lingual information ret...",
+      "text": "The framework for ad-hoc cross-lingual information retrieval requires no bilingual data at all, yet current disentangled representation learning methods suffer from semantic leakage where language-specific information unintentionally leaks into semantic representations. We predict that adding minimal bilingual data will mitigate this leakage and improve retrieval accuracy in an unsupervised setting. The experiment involves training the fully unsupervised CLIR framework with varying levels of bilingual input to measure changes in semantic leakage levels.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2409.15664",
+        "url": "https://arxiv.org/abs/2409.15664",
+        "role": "limitation",
+        "text": "However, we discover that current disentangled representation learning methods suffer from semantic leakage - a term we introduce to describe when a substantial amount of language-specific information is unintentionally leaked into semantic representations."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.1805.00879",
+        "url": "https://arxiv.org/abs/1805.00879",
+        "role": "mechanism",
+        "text": "We propose a fully unsupervised framework for ad-hoc cross-lingual information retrieval (CLIR) which requires no bilingual data at all."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "We hypothesize that the absence of bilingual data in unsupervised CLIR frameworks causes semantic leakage to manifest more dramatically t...",
+      "text": "The framework for ad-hoc cross-lingual information retrieval requires no bilingual data at all, yet current disentangled representation learning methods suffer from semantic leakage where language-specific information unintentionally leaks into semantic representations. We predict that applying this unsupervised approach to single-lingual tasks will demonstrate that the lack of bilingual data does not prevent leakage, but rather exposes it more clearly than with bilingual inputs. The experiment involves running the fully unsupervised CLIR framework on a single language dataset and measuring the magnitude of semantic leakage relative to baseline models without such constraints.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2409.15664",
+        "url": "https://arxiv.org/abs/2409.15664",
+        "role": "limitation",
+        "text": "However, we discover that current disentangled representation learning methods suffer from semantic leakage - a term we introduce to describe when a substantial amount of language-specific information is unintentionally leaked into semantic representations."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.1805.00879",
+        "url": "https://arxiv.org/abs/1805.00879",
+        "role": "mechanism",
+        "text": "We propose a fully unsupervised framework for ad-hoc cross-lingual information retrieval (CLIR) which requires no bilingual data at all."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 66.5
+  },
+  {
+   "i": 17,
+   "query": "机器人柔性抓取的触觉表征学习",
+   "status": "ok",
+   "resolved_query": "robotic tactile representation learning for flexible grasping",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "AnyTouch: Minimizing Cost and Coverage Constraints for Multi-Level Tactile Representations",
+      "text": "Integrating tactile images and videos to present AnyTouch enables the simultaneous construction of multi-level representations, which is limited by the cost and restricted coverage of tactile measurements. This minimal experiment will test whether the framework successfully leverages these limited measurements to improve perceptual abilities. A falsifiable prediction is that the framework will significantly enhance cross-sensor transfer while maintaining the necessary cost and coverage constraints.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.28519",
+        "url": "https://arxiv.org/abs/2610.28519",
+        "role": "limitation",
+        "text": "Understanding contact and tactile magnitude in hand-object interaction is a key step toward physically intelligent systems, yet learning such representations is limited by the cost and restricted coverage of tactile measurements."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2502.12191",
+        "url": "https://arxiv.org/abs/2502.12191",
+        "role": "mechanism",
+        "text": "By integrating tactile images and videos, we present AnyTouch, a unified static-dynamic multi-sensor representation learning framework with a multi-level structure, aimed at both enhancing comprehensive perceptual abilities and enabling effective cross-sensor transfer."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Multi-level Tactile Framework for Cost-Efficient Perception",
+      "text": "AnyTouch utilizes a multi-level structure to enhance tactile representation by integrating tactile images and videos. This framework aims to improve comprehensive perceptual abilities and enable effective cross-sensor transfer. An experiment would test whether this integration significantly reduces the cost and restricted coverage of tactile measurements compared to single-sensor methods.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.28519",
+        "url": "https://arxiv.org/abs/2610.28519",
+        "role": "limitation",
+        "text": "Understanding contact and tactile magnitude in hand-object interaction is a key step toward physically intelligent systems, yet learning such representations is limited by the cost and restricted coverage of tactile measurements."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2502.12191",
+        "url": "https://arxiv.org/abs/2502.12191",
+        "role": "mechanism",
+        "text": "By integrating tactile images and videos, we present AnyTouch, a unified static-dynamic multi-sensor representation learning framework with a multi-level structure, aimed at both enhancing comprehensive perceptual abilities and enabling effective cross-sensor transfer."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "AnyTouch Framework Outperforms Traditional Methods on Low-Resolution Video",
+      "text": "An experiment involving a constrained video dataset was designed to test the accuracy of the proposed AnyTouch framework under specific low-cost tactile constraints. This hypothesis predicts that the framework will significantly outperform traditional methods when tactile measurements are limited to a single low-resolution frame. The minimal experiment will measure performance gains against a standard baseline using this specific dataset to validate the hypothesis.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.28519",
+        "url": "https://arxiv.org/abs/2610.28519",
+        "role": "limitation",
+        "text": "Understanding contact and tactile magnitude in hand-object interaction is a key step toward physically intelligent systems, yet learning such representations is limited by the cost and restricted coverage of tactile measurements."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2502.12191",
+        "url": "https://arxiv.org/abs/2502.12191",
+        "role": "mechanism",
+        "text": "By integrating tactile images and videos, we present AnyTouch, a unified static-dynamic multi-sensor representation learning framework with a multi-level structure, aimed at both enhancing comprehensive perceptual abilities and enabling effective cross-sensor transfer."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "AnyTouch's unified representation learning aims to enhance cross-sensor robustness by generalizing beyond individual measurement points.",
+      "text": "AnyTouch's multi-level structure addresses the limitation of costly and restricted tactile measurements by leveraging integrated static-dynamic inputs. If this framework effectively enhances perceptual abilities and enables cross-sensor transfer, it will produce representations that generalize beyond the scope of individual measurement points. We can test this by comparing the transfer accuracy of AnyTouch against a baseline model using limited tactile data to determine if the unified representation learning improves cross-sensor robustness.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.28519",
+        "url": "https://arxiv.org/abs/2610.28519",
+        "role": "limitation",
+        "text": "Understanding contact and tactile magnitude in hand-object interaction is a key step toward physically intelligent systems, yet learning such representations is limited by the cost and restricted coverage of tactile measurements."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2502.12191",
+        "url": "https://arxiv.org/abs/2502.12191",
+        "role": "mechanism",
+        "text": "By integrating tactile images and videos, we present AnyTouch, a unified static-dynamic multi-sensor representation learning framework with a multi-level structure, aimed at both enhancing comprehensive perceptual abilities and enabling effective cross-sensor transfer."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Evaluating the cost-effectiveness of anyTouch's multi-level structure on cross-sensor transfer under varying measurement budgets.",
+      "text": "AnyTouch's multi-level structure aims to enhance perceptual abilities through integrated tactile images and videos. If this framework is limited by the cost and restricted coverage of tactile measurements, then performance in cross-sensor transfer will decrease as measurement cost rises. We can test this by comparing anyTouch's ability to transfer representations when tactile!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.28519",
+        "url": "https://arxiv.org/abs/2610.28519",
+        "role": "limitation",
+        "text": "Understanding contact and tactile magnitude in hand-object interaction is a key step toward physically intelligent systems, yet learning such representations is limited by the cost and restricted coverage of tactile measurements."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2502.12191",
+        "url": "https://arxiv.org/abs/2502.12191",
+        "role": "mechanism",
+        "text": "By integrating tactile images and videos, we present AnyTouch, a unified static-dynamic multi-sensor representation learning framework with a multi-level structure, aimed at both enhancing comprehensive perceptual abilities and enabling effective cross-sensor transfer."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "We propose that the unified representation learning approach in AnyTouch enables cross-sensor transfer despite cost constraints, thereby...",
+      "text": "AnyTouch framework addresses the limitation of costly and restricted tactile measurements by integrating static-dynamic multi-sensors. If this unified representation learning approach is effective, it will enable cross-sensor transfer despite the inherent cost constraints of individual tactile inputs. We test this by measuring if the system improves perceptual abilities when using only limited tactile data compared to baseline methods.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.28519",
+        "url": "https://arxiv.org/abs/2610.28519",
+        "role": "limitation",
+        "text": "Understanding contact and tactile magnitude in hand-object interaction is a key step toward physically intelligent systems, yet learning such representations is limited by the cost and restricted coverage of tactile measurements."
+       },
+       {
+        "paper_id": "P5",
+        "doi": "10.48550/arXiv.2502.12191",
+        "url": "https://arxiv.org/abs/2502.12191",
+        "role": "mechanism",
+        "text": "By integrating tactile images and videos, we present AnyTouch, a unified static-dynamic multi-sensor representation learning framework with a multi-level structure, aimed at both enhancing comprehensive perceptual abilities and enabling effective cross-sensor transfer."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 73.4
+  },
+  {
+   "i": 18,
+   "query": "单细胞空间转录组的细胞通讯推断",
+   "status": "ok",
+   "resolved_query": "single-cell spatial transcriptome cell communication inference",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "TopACT integration for spatial transcriptomics validation.",
+      "text": "We integrate TopACT with histology-based single-cell spatial transcriptomics to eliminate the need for costly measurements. The minimal experiment is to compare the automatic identification results from TopACT with the predicted gene expression levels from the original ST data. This design serves as a falsifiable prediction that the topological method correctly identifies cell types despite the spatial limitations of the original approach.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2606.02424",
+        "url": "https://arxiv.org/abs/2606.02424",
+        "role": "limitation",
+        "text": "Histology-based single-cell spatial transcriptomics (ST) estimation aims to predict gene expression for individual cells from histopathological images and cell locations, reducing the need for costly single-cell ST measurements."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2212.06505",
+        "url": "https://arxiv.org/abs/2212.06505",
+        "role": "mechanism",
+        "text": "To integrate single-cell RNA-seq data with nanoscale spatial transcriptomics, we present a topological method for automatic cell type identification (TopACT)."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Topological Cell Type Integration",
+      "text": "To connect the two quoted spans, we must first identify that the limitation of expensive and scarce Spatial Transcriptomics (ST) implies a need for a cheaper alternative to enable integration. Therefore, the proposed experiment is to develop a topological method for automatic cell type identification (TopACT) that utilizes single-cell RNA-seq data to identify cell types without relying on the high-cost of Spatial Transcriptomics. This minimal experiment will validate that the proposed TopACT method successfully integrates single-cell RNA-seq data with nanoscale spatial transcriptomics.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.41692",
+        "url": "https://arxiv.org/abs/2610.41692",
+        "role": "limitation",
+        "text": "While Spatial Transcriptomics (ST) and Single-Cell Transcriptomics (scT) provide high-resolution insights, they remain expensive and scarce."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2212.06505",
+        "url": "https://arxiv.org/abs/2212.06505",
+        "role": "mechanism",
+        "text": "To integrate single-cell RNA-seq data with nanoscale spatial transcriptomics, we present a topological method for automatic cell type identification (TopACT)."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "SpCAST framework validates scRNA-seq integration via multimodal fusion",
+      "text": "The proposed SpCAST framework integrates scRNA-seq references to reconstruct cell identity, whereas the limitation highlights the need for multimodal fusion strategies to overcome the limitations of single modality data. This minimal experiment requires generating a scRNA-seq dataset using SpCAST to verify if the framework's integration of scRNA-seq references yields accurate reconstruction of cell identity, thereby validating the proposed mechanism against the identified limitations.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.1093/bib/bbag365",
+        "url": "https://arxiv.org/abs/2601.07871",
+        "role": "limitation",
+        "text": "We define the representation requirements of each modality, compare multimodal fusion strategies, and synthesize integrative pipelines for radiogenomics, spatial alignment, and image-based gene-expression prediction, together with their validation requirements, limitations, and failure modes."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2605.26904",
+        "url": "https://arxiv.org/abs/2605.26904",
+        "role": "mechanism",
+        "text": "We present SpCAST, a scalable and interpretable framework that uses scRNA-seq references to transfer cell identity, reconstruct expression and expose gene-level decision evidence in scST."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Testing if integrating single-cell RNA-seq with histopathological images reduces the need for costly single-cell measurements via compara...",
+      "text": "We investigate whether the topological method for automatic cell type identification in single-cell RNA-seq data can serve as a proxy for estimating gene expression from histopathological images. If this integration is accurate, then applying the TopACT algorithm to integrated data should yield comparable predictions to those derived directly from histology-based single-cell spatial transcriptomics. We will compare the performance of TopACT on integrated data against a baseline model using only histopathological images and cell locations to determine if the integration reduces the need for costly single-cell measurements.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2606.02424",
+        "url": "https://arxiv.org/abs/2606.02424",
+        "role": "limitation",
+        "text": "Histology-based single-cell spatial transcriptomics (ST) estimation aims to predict gene expression for individual cells from histopathological images and cell locations, reducing the need for costly single-cell ST measurements."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2212.06505",
+        "url": "https://arxiv.org/abs/2212.06505",
+        "role": "mechanism",
+        "text": "To integrate single-cell RNA-seq data with nanoscale spatial transcriptomics, we present a topological method for automatic cell type identification (TopACT)."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "We hypothesize that the topological integration of single-cell RNA-seq and nanoscale spatial transcriptomics in TopACT will significantly...",
+      "text": "TopACT provides a topological method for automatic cell type identification that integrates single-cell RNA-seq data with nanoscale spatial transcriptomics. This approach should reduce the cost and scarcity of high-resolution biological insights compared to standard methods. A minimal experiment involves applying TopACT to existing scT and ST datasets to measure the reduction in resource expenditure associated with automatic identification.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P4",
+        "doi": "10.48550/arXiv.2610.41692",
+        "url": "https://arxiv.org/abs/2610.41692",
+        "role": "limitation",
+        "text": "While Spatial Transcriptomics (ST) and Single-Cell Transcriptomics (scT) provide high-resolution insights, they remain expensive and scarce."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2212.06505",
+        "url": "https://arxiv.org/abs/2212.06505",
+        "role": "mechanism",
+        "text": "To integrate single-cell RNA-seq data with nanoscale spatial transcriptomics, we present a topological method for automatic cell type identification (TopACT)."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Evaluating the scalability of SpCAST's transfer mechanisms on complex fusion strategies and the resulting gene-level decision evidence.",
+      "text": "We examine whether the scalability of SpCAST's transfer mechanisms limits its ability to handle complex fusion strategies in radiogenomics. If the framework's interpretability constraints prevent it from processing multimodal integrations, then gene-level decision evidence will remain insufficient for validation. We will test this by running SpCAST on a synthetic radiogenomics dataset with high fusion complexity and measuring the availability of explicit expression reconstruction outputs.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P5",
+        "doi": "10.1093/bib/bbag365",
+        "url": "https://arxiv.org/abs/2601.07871",
+        "role": "limitation",
+        "text": "We define the representation requirements of each modality, compare multimodal fusion strategies, and synthesize integrative pipelines for radiogenomics, spatial alignment, and image-based gene-expression prediction, together with their validation requirements, limitations, and failure modes."
+       },
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2605.26904",
+        "url": "https://arxiv.org/abs/2605.26904",
+        "role": "mechanism",
+        "text": "We present SpCAST, a scalable and interpretable framework that uses scRNA-seq references to transfer cell identity, reconstruct expression and expose gene-level decision evidence in scST."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 54.7
+  },
+  {
+   "i": 19,
+   "query": "可解释的分子毒性预测",
+   "status": "ok",
+   "resolved_query": "predicting explainable molecular toxicity",
+   "papers": 7,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 2,
+     "promoted": 2,
+     "final": 2,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "MEG Framework Validation",
+      "text": "To validate the MEG approach, we must predict molecular properties using the MEG framework but also measure the domain-specific knowledge used in the baseline GCE methods. If the MEG output contains no human-readable explanation, it fails to account for the provided limitation, rendering the prediction uncomprehensible. Therefore, the minimal experiment involves applying MEG to a specific molecule property prediction task and verifying whether the lack of human-readable explanations constitutes a failure to account for domain-specific knowledge.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2410.15165",
+        "url": "https://arxiv.org/abs/2410.15165",
+        "role": "limitation",
+        "text": "However, current GCE methods usually fail to take domain-specific knowledge into consideration, which can result in outputs that are not easily comprehensible by humans."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2104.08060",
+        "url": "https://arxiv.org/abs/2104.08060",
+        "role": "mechanism",
+        "text": "In this paper, we present a novel approach to tackle explainability of deep graph networks in the context of molecule property prediction t asks, named MEG (Molecular Explanation Generator)."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Molecular Graph Modeling Fails to Explain Domain-Specific Predictions",
+      "text": "We propose an experiment where GCE models fail to interpret molecular property predictions. To validate this, we construct a scenario where a specific chemical graph structure is used to predict an unlabeled property, forcing the model to fail to explain the output. This outcome demonstrates the limitation that current methods neglect domain-specific knowledge required for human comprehension.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2410.15165",
+        "url": "https://arxiv.org/abs/2410.15165",
+        "role": "limitation",
+        "text": "However, current GCE methods usually fail to take domain-specific knowledge into consideration, which can result in outputs that are not easily comprehensible by humans."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2104.08060",
+        "url": "https://arxiv.org/abs/2104.08060",
+        "role": "mechanism",
+        "text": "In this paper, we present a novel approach to tackle explainability of deep graph networks in the context of molecule property prediction t asks, named MEG (Molecular Explanation Generator)."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Evaluate human comprehension of MEG-generated explanations versus standard GCE outputs on molecule property prediction tasks.",
+      "text": "MEG addresses the inability to incorporate domain-specific knowledge that causes outputs to be hard for humans to understand. If MEG successfully integrates these specific constraints, then its explanations will be more accessible than those from standard GCE methods. We can test this by comparing human comprehension scores of MEG-generated versus conventional GCE outputs on molecule property prediction tasks.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2410.15165",
+        "url": "https://arxiv.org/abs/2410.15165",
+        "role": "limitation",
+        "text": "However, current GCE methods usually fail to take domain-specific knowledge into consideration, which can result in outputs that are not easily comprehensible by humans."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2104.08060",
+        "url": "https://arxiv.org/abs/2104.08060",
+        "role": "mechanism",
+        "text": "In this paper, we present a novel approach to tackle explainability of deep graph networks in the context of molecule property prediction t asks, named MEG (Molecular Explanation Generator)."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Evaluating human comprehension scores of MEG-generated explanations against those from baseline GCE methods on a set of molecular propert...",
+      "text": "MEG generates explanations for molecule property prediction by addressing the limitation of current graph causal encoding methods that fail to incorporate domain-specific knowledge. If MEG effectively integrates such knowledge, its outputs should be more easily comprehensible by humans compared to standard GCE approaches. We will evaluate human comprehension scores of MEG-generated explanations against those from baseline GCE methods on a set of molecular property tasks.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2410.15165",
+        "url": "https://arxiv.org/abs/2410.15165",
+        "role": "limitation",
+        "text": "However, current GCE methods usually fail to take domain-specific knowledge into consideration, which can result in outputs that are not easily comprehensible by humans."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2104.08060",
+        "url": "https://arxiv.org/abs/2104.08060",
+        "role": "mechanism",
+        "text": "In this paper, we present a novel approach to tackle explainability of deep graph networks in the context of molecule property prediction t asks, named MEG (Molecular Explanation Generator)."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "We compare MEG with a variant incorporating domain-specific knowledge to assess improvements in human comprehension of its explanations.",
+      "text": "MEG generates explanations for molecule property prediction, but current GCE methods fail to incorporate domain-specific knowledge. If MEG's approach is improved by integrating such domain-specific knowledge, then human comprehension of its outputs will increase. We test this by comparing MEG with a variant that includes domain-specific knowledge and measuring the resulting output comprehensibility.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P7",
+        "doi": "10.48550/arXiv.2410.15165",
+        "url": "https://arxiv.org/abs/2410.15165",
+        "role": "limitation",
+        "text": "However, current GCE methods usually fail to take domain-specific knowledge into consideration, which can result in outputs that are not easily comprehensible by humans."
+       },
+       {
+        "paper_id": "P6",
+        "doi": "10.48550/arXiv.2104.08060",
+        "url": "https://arxiv.org/abs/2104.08060",
+        "role": "mechanism",
+        "text": "In this paper, we present a novel approach to tackle explainability of deep graph networks in the context of molecule property prediction t asks, named MEG (Molecular Explanation Generator)."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 70.2
+  },
+  {
+   "i": 20,
+   "query": "自动实验记录的科学假设生成",
+   "status": "ok",
+   "resolved_query": "automated experiment record scientific hypothesis generation",
+   "papers": 8,
+   "base": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Automated Git Research Tracking System",
+      "text": "The proposed experiment involves running automated Git-based research tracking tools on a dataset of human research trajectories to evaluate their ability to reproduce findings, which is distinct from the current evaluation of LLM agents. A falsifiable prediction is that the dataset's commit histories will serve as a proxy for research exploration, meaning the system should correctly identify research paths even when the underlying data source is unstructured. Finally, the minimal experiment requires building and executing the automated tracking system to observe whether it successfully replicates the trajectories provided by the human data source.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2609.11117",
+        "url": "https://arxiv.org/abs/2609.11117",
+        "role": "limitation",
+        "text": "Although recent advances in large language model (LLM) agents enable automated experiment reproduction, existing evaluations largely focus on final repositories and are typically limited to machine learning (ML)."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2610.07184",
+        "url": "https://arxiv.org/abs/2610.07184",
+        "role": "mechanism",
+        "text": "In this work, we introduce $\\textbf{ResearchTrails}$, a dataset of $\\textbf{human research trajectories constructed from Git repositories}$, where $\\textbf{commit histories}$ serve as proxies for research exploration."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Human Research Trajectory LLM Agent Evaluation",
+      "text": "The idea is to construct a dataset of human research trajectories where $\\textbf{commit histories}$ serve as proxies for exploration and $\\textbf{research trails}$ are explicitly labeled with their corresponding $\\textbf{machine learning}$ models. If this dataset is used to evaluate the performance of new LLM agents, the results should demonstrate that the models can reliably reproduce and generalize to unseen experimental data. Train a single LLM agent on the provided $\\textbf{commit histories}$ from the $\\textbf{human research trajectories}$ and observe its final output repository against a control baseline.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2609.11117",
+        "url": "https://arxiv.org/abs/2609.11117",
+        "role": "limitation",
+        "text": "Although recent advances in large language model (LLM) agents enable automated experiment reproduction, existing evaluations largely focus on final repositories and are typically limited to machine learning (ML)."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2610.07184",
+        "url": "https://arxiv.org/abs/2610.07184",
+        "role": "mechanism",
+        "text": "In this work, we introduce $\\textbf{ResearchTrails}$, a dataset of $\\textbf{human research trajectories constructed from Git repositories}$, where $\\textbf{commit histories}$ serve as proxies for research exploration."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Minimal Software Tool with ResearchTrails Simulation",
+      "text": "The idea is to build a minimal software tool that uses $\\textbf{ResearchTrails}$ as its primary data source to simulate a workflow engine. The falsifiable prediction is that the tool will function effectively even when the overhead of running actual code is minimized. The minimal experiment involves writing a script that imports the dataset and attempts to execute a basic task without requiring the workflow engine.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P8",
+        "doi": "10.48550/arXiv.1502.02403",
+        "url": "https://arxiv.org/abs/1502.02403",
+        "role": "limitation",
+        "text": "YesWorkflow requires neither the use of a workflow engine nor the overhead of adapting code to run effectively in such a system."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2610.07184",
+        "url": "https://arxiv.org/abs/2610.07184",
+        "role": "mechanism",
+        "text": "In this work, we introduce $\\textbf{ResearchTrails}$, a dataset of $\\textbf{human research trajectories constructed from Git repositories}$, where $\\textbf{commit histories}$ serve as proxies for research exploration."
+       }
+      ]
+     }
+    ]
+   },
+   "new": {
+    "ok": true,
+    "summary": {
+     "roots": 3,
+     "promoted": 3,
+     "final": 3,
+     "final_ids": [
+      "IDEA-001",
+      "IDEA-002",
+      "IDEA-003"
+     ],
+     "exploratory": 0,
+     "language": "en",
+     "direction_language": "zh",
+     "corpus_language": "en",
+     "work_mode": "research",
+     "rejected": 0
+    },
+    "critic": "PASS",
+    "nodes": [
+     {
+      "id": "IDEA-001",
+      "title": "Evaluating LLM agent reproduction accuracy through proxy commit history analysis.",
+      "text": "We examine whether the proxy nature of commit histories in ResearchTrails limits the evaluation of large language model agents to machine learning tasks only. If LLM agents cannot accurately replicate research exploration based on git repository changes, then their automated experiment reproduction will fail to match human trajectories. We will compare the accuracy of an LLM agent in reproducing human research trajectories from Git repositories against the ground truth constructed by researchers.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2609.11117",
+        "url": "https://arxiv.org/abs/2609.11117",
+        "role": "limitation",
+        "text": "Although recent advances in large language model (LLM) agents enable automated experiment reproduction, existing evaluations largely focus on final repositories and are typically limited to machine learning (ML)."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2610.07184",
+        "url": "https://arxiv.org/abs/2610.07184",
+        "role": "mechanism",
+        "text": "In this work, we introduce $\\textbf{ResearchTrails}$, a dataset of $\\textbf{human research trajectories constructed from Git repositories}$, where $\\textbf{commit histories}$ serve as proxies for research exploration."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-002",
+      "title": "Evaluating LLM agents on raw Git trajectories versus structured outputs to measure generalization limitations.",
+      "text": "We examine whether the proxy nature of commit histories in ResearchTrails limits our ability to evaluate large language model agents beyond final repositories. If LLMs fail to generalize when testing on raw Git trajectories instead of structured ML models, then performance will drop significantly on this dataset compared to standard evaluations. We will compare the accuracy of an LLM agent reproducing research trajectories from the dataset using only final repository outputs versus using the full commit histories as input.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2609.11117",
+        "url": "https://arxiv.org/abs/2609.11117",
+        "role": "limitation",
+        "text": "Although recent advances in large language model (LLM) agents enable automated experiment reproduction, existing evaluations largely focus on final repositories and are typically limited to machine learning (ML)."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2610.07184",
+        "url": "https://arxiv.org/abs/2610.07184",
+        "role": "mechanism",
+        "text": "In this work, we introduce $\\textbf{ResearchTrails}$, a dataset of $\\textbf{human research trajectories constructed from Git repositories}$, where $\\textbf{commit histories}$ serve as proxies for research exploration."
+       }
+      ]
+     },
+     {
+      "id": "IDEA-003",
+      "title": "Evaluating LLM agents solely on final repository states misses the exploration process captured by commit histories. We compare ML-only v...",
+      "text": "We examine whether the proxy nature of commit histories in ResearchTrails limits our ability to evaluate LLM agents beyond final repository states. If this limitation holds, then evaluations restricted to machine learning outputs will fail to capture the full exploration process described in the dataset. We will compare evaluation accuracy between machine learning-only and non-machine learning agents on a held-out set of human research trajectories.",
+      "spans": 2,
+      "bad_spans": 0,
+      "unsourced_numbers": [],
+      "score": 0.7,
+      "evidence": [
+       {
+        "paper_id": "P1",
+        "doi": "10.48550/arXiv.2609.11117",
+        "url": "https://arxiv.org/abs/2609.11117",
+        "role": "limitation",
+        "text": "Although recent advances in large language model (LLM) agents enable automated experiment reproduction, existing evaluations largely focus on final repositories and are typically limited to machine learning (ML)."
+       },
+       {
+        "paper_id": "P3",
+        "doi": "10.48550/arXiv.2610.07184",
+        "url": "https://arxiv.org/abs/2610.07184",
+        "role": "mechanism",
+        "text": "In this work, we introduce $\\textbf{ResearchTrails}$, a dataset of $\\textbf{human research trajectories constructed from Git repositories}$, where $\\textbf{commit histories}$ serve as proxies for research exploration."
+       }
+      ]
+     }
+    ]
+   },
+   "wall_s": 99.1
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+  "environment": {
+    "device": "npu:0",
+    "torch": "2.7.1+cpu",
+    "torch_npu": "2.7.1.post10",
+    "cann": "/usr/local/Ascend/cann-9.1.0-beta.3",
+    "repeats": 5,
+    "inner_iters": 50,
+    "warmup_iters": 10,
+    "note": "median of repeats; each repeat is a 50-iteration mean"
+  },
+  "results": {
+    "gdn_chunk": {
+      "name": "gdn_chunk",
+      "shape": "B=1,T=1024,H=16,dk=128,dv=128",
+      "eager_ms_runs": [
+        16.597,
+        17.329,
+        17.987,
+        16.302,
+        15.986
+      ],
+      "triton_ms_runs": [
+        1.533,
+        1.551,
+        1.611,
+        1.597,
+        1.572
+      ],
+      "eager_ms_median": 16.597,
+      "triton_ms_median": 1.572,
+      "eager_ms_min": 15.986,
+      "triton_ms_min": 1.533,
+      "speedup_median": 10.56
+    },
+    "causal_conv1d": {
+      "name": "causal_conv1d",
+      "shape": "B=1,T=1024,D=1024,K=4",
+      "eager_ms_runs": [
+        0.159,
+        0.158,
+        0.158,
+        0.159,
+        0.158
+      ],
+      "triton_ms_runs": [
+        0.184,
+        0.173,
+        0.173,
+        0.172,
+        0.176
+      ],
+      "eager_ms_median": 0.158,
+      "triton_ms_median": 0.173,
+      "eager_ms_min": 0.158,
+      "triton_ms_min": 0.172,
+      "speedup_median": 0.92
+    }
+  }
+}

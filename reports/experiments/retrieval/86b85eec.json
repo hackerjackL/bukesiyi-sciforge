@@ -1,0 +1,94 @@
+{
+ "schema_version": "1.0",
+ "source": "arxiv-api",
+ "query": "retrieval augmented generation with verifiable citations",
+ "resolved_query": "retrieval augmented generation with verifiable citations",
+ "resolve_method": "passthrough-en",
+ "retrieved_at": "2026-10-26T15:45:00+00:00",
+ "papers": [
+  {
+   "id": "2510.11394",
+   "title": "VeriCite: Towards Reliable Citations in Retrieval-Augmented Generation via Rigorous Verification",
+   "authors": [
+    "Haosheng Qian",
+    "Yixing Fan",
+    "Jiafeng Guo",
+    "Ruqing Zhang",
+    "Qi Chen",
+    "Dawei Yin",
+    "Xueqi Cheng"
+   ],
+   "year": 2025,
+   "venue": "arXiv",
+   "categories": [
+    "cs.IR"
+   ],
+   "url": "https://arxiv.org/abs/2510.11394",
+   "doi": "10.1145/3767695.3769505",
+   "abstract": "Retrieval-Augmented Generation (RAG) has emerged as a crucial approach for enhancing the responses of large language models (LLMs) with external knowledge sources. Despite the impressive performance in complex question-answering tasks, RAG still struggles with hallucinations. Attributing RAG-generated content through in-line citations has demonstrated potential in reducing hallucinations and facilitating human verification. Existing citation generation methods primarily rely on either fine-tuning the generator or employing post-processing approaches for citation matching. However, the former approach demands substantial annotated data and computational resources, while the latter often encounters difficulties in managing multiple citations and frequently produces suboptimal results. In this paper, we introduce a novel framework, called VeriCite, designed to rigorously validate supporting evidence and enhance answer attribution. Specifically, VeriCite breaks down into a three-stage generation: 1) The initial answer generation first generates a response based on all available contexts and has its claims verified through the NLI model; 2) the supporting evidence selection assesses the utility of each document and extracts useful supporting evidences; 3) the final answer refinement integrates the initial response and collected evidences to produce the final, refined answer.We conduct experiments across five open-source LLMs and four datasets, demonstrating that VeriCite can significantly improve citation quality while maintaining the correctness of the answers.",
+   "limitations": ""
+  },
+  {
+   "id": "2606.28358",
+   "title": "How Do LLMs Cite? A Mechanistic Interpretation of Attribution in Retrieval-Augmented Generation",
+   "authors": [
+    "Ian van Dort",
+    "Maria Heuss"
+   ],
+   "year": 2026,
+   "venue": "arXiv",
+   "categories": [
+    "cs.IR",
+    "cs.AI",
+    "cs.CL"
+   ],
+   "url": "https://arxiv.org/abs/2606.28358",
+   "doi": "10.1007/978-3-032-21324-2_35",
+   "abstract": "Retrieval-Augmented Generation (RAG) aims to enhance the trustworthiness of Large Language Models (LLMs) by grounding their outputs in external documents, often using inline citations for verifiability. However, the faithfulness of these citations -- whether the model genuinely uses a source to generate an answer -- remains a critical, unverified assumption. This paper offers the first mechanistic account of how a large language model decides whether to attach an inline citation while answering a factoid question. Using the Llama-3.1-8B-Instruct model in a controlled experimental environment based on the PopQA dataset, we employ an activation patching approach. We map the underlying mechanism responsible for citation, discovering that it is not a single, localized component but a distributed, multi-stage \"attributional ensemble\" of attention heads and MLP layers. We show that amplifying or attenuating only those critical heads and MLPs repairs over 90% of missed citations and eliminates 69% of spurious ones on PopQA without harming answer accuracy. Although gains on the multi-document HotpotQA benchmark are modest, the same component set still moves citation rates in the intended direction, indicating that the underlying mechanism is not dataset-specific. The results reveal a potential disconnect between the model's apparent reasoning and its internal computational pathway, suggesting that inline citations can create a false sense of security.",
+   "limitations": ""
+  },
+  {
+   "id": "2510.22521",
+   "title": "Open Multimodal Retrieval-Augmented Factual Image Generation",
+   "authors": [
+    "Yang Tian",
+    "Fan Liu",
+    "Jingyuan Zhang",
+    "Wei Bi",
+    "Yupeng Hu",
+    "Liqiang Nie"
+   ],
+   "year": 2025,
+   "venue": "arXiv",
+   "categories": [
+    "cs.CV",
+    "cs.AI",
+    "cs.IR",
+    "cs.LG"
+   ],
+   "url": "https://arxiv.org/abs/2510.22521",
+   "doi": "10.48550/arXiv.2510.22521",
+   "abstract": "Large Multimodal Models (LMMs) have achieved remarkable progress in generating photorealistic and prompt-aligned images, but they often produce outputs that contradict verifiable knowledge, especially when prompts involve fine-grained attributes or time-sensitive events. Conventional retrieval-augmented approaches attempt to address this issue by introducing external information, yet they are fundamentally incapable of grounding generation in accurate and evolving knowledge due to their reliance on static sources and shallow evidence integration. To bridge this gap, we introduce ORIG, an agentic open multimodal retrieval-augmented framework for Factual Image Generation (FIG), a new task that requires both visual realism and factual grounding. ORIG iteratively retrieves and filters multimodal evidence from the web and incrementally integrates the refined knowledge into enriched prompts to guide generation. To support systematic evaluation, we build FIG-Eval, a benchmark spanning ten categories across perceptual, compositional, and temporal dimensions. Experiments demonstrate that ORIG substantially improves factual consistency and overall image quality over strong baselines, highlighting the potential of open multimodal retrieval for factual image generation.",
+   "limitations": ""
+  },
+  {
+   "id": "2506.16988",
+   "title": "RAGentA: Multi-Agent Retrieval-Augmented Generation for Attributed Question Answering",
+   "authors": [
+    "Ines Besrour",
+    "Jingbo He",
+    "Tobias Schreieder",
+    "Michael Färber"
+   ],
+   "year": 2025,
+   "venue": "arXiv",
+   "categories": [
+    "cs.IR"
+   ],
+   "url": "https://arxiv.org/abs/2506.16988",
+   "doi": "10.48550/arXiv.2506.16988",
+   "abstract": "We present RAGentA, a multi-agent retrieval-augmented generation (RAG) framework for attributed question answering (QA) with large language models (LLMs). With the goal of trustworthy answer generation, RAGentA focuses on optimizing answer correctness, defined by coverage and relevance to the question and faithfulness, which measures the extent to which answers are grounded in retrieved documents. RAGentA uses a multi-agent architecture that iteratively filters retrieved documents, generates attributed answers with in-line citations, and verifies completeness through dynamic refinement. Central to the framework is a hybrid retrieval strategy that combines sparse and dense methods, improving Recall@20 by 12.5% compared to the best single retrieval model, resulting in more correct and well-supported answers. Evaluated on a synthetic QA dataset derived from the FineWeb index, RAGentA outperforms standard RAG baselines, achieving gains of 1.09% in correctness and 10.72% in faithfulness. These results demonstrate the effectiveness of our multi-agent RAG architecture and hybrid retrieval strategy in advancing trustworthy QA with LLMs.",
+   "limitations": ""
+  }
+ ]
+}

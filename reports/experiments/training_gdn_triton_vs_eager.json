@@ -1,0 +1,28 @@
+{
+  "config": "6586 mix, 2k, mbs4/GBS8, 60 iters",
+  "rows": [
+    {
+      "name": "triton",
+      "eager": false,
+      "iters": 60,
+      "step_ms_median": 912.1,
+      "step_ms_mean": 1003.3,
+      "loss_first": 1.051554,
+      "loss_last": 1.266995,
+      "log": "/workspace/qwen3_5_0.8B_ascend/logs/ab_triton.log"
+    },
+    {
+      "name": "eager",
+      "eager": true,
+      "iters": 60,
+      "step_ms_median": 4787.6,
+      "step_ms_mean": 4963.7,
+      "loss_first": 1.051829,
+      "loss_last": 1.268857,
+      "log": "/workspace/qwen3_5_0.8B_ascend/logs/ab_eager.log"
+    },
+    {
+      "speedup_eager_over_triton": 5.25
+    }
+  ]
+}

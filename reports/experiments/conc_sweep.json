@@ -1,0 +1,679 @@
+{
+ "schema_version": "1.0",
+ "experiment": "http concurrency sweep 1/2/4/8/16",
+ "model": "save_path_app_idea/hf_export",
+ "device": "npu:0",
+ "method": "deploy.py bench(): untimed warm-up then timed batch; median of --repeats passes added here",
+ "prompt_tokens": 27,
+ "max_tokens": 32,
+ "repeats": 3,
+ "prompt": "Explain in one short paragraph why linear attention is useful for long context.",
+ "server_health": {
+  "cap8": {
+   "max_batch_size": 8,
+   "dtype": "bfloat16",
+   "gdn_impl": "triton",
+   "conv_impl": "triton",
+   "mtp": {
+    "requested": false,
+    "loaded": false,
+    "enabled": false,
+    "failed_reason": null
+   }
+  },
+  "cap16": {
+   "max_batch_size": 16,
+   "dtype": "bfloat16",
+   "gdn_impl": "triton",
+   "conv_impl": "triton",
+   "mtp": {
+    "requested": false,
+    "loaded": false,
+    "enabled": false,
+    "failed_reason": null
+   }
+  }
+ },
+ "points": {
+  "1": {
+   "cap8": {
+    "aggregate_tok_s_median": 34.28,
+    "aggregate_tok_s_runs": [
+     34.28,
+     35.76,
+     34.07
+    ],
+    "min": 34.07,
+    "max": 35.76,
+    "failed_total": 0
+   },
+   "cap16": {
+    "aggregate_tok_s_median": 35.81,
+    "aggregate_tok_s_runs": [
+     35.81,
+     35.54,
+     36.68
+    ],
+    "min": 35.54,
+    "max": 36.68,
+    "failed_total": 0
+   }
+  },
+  "2": {
+   "cap8": {
+    "aggregate_tok_s_median": 65.26,
+    "aggregate_tok_s_runs": [
+     65.57,
+     65.26,
+     64.22
+    ],
+    "min": 64.22,
+    "max": 65.57,
+    "failed_total": 0
+   },
+   "cap16": {
+    "aggregate_tok_s_median": 64.4,
+    "aggregate_tok_s_runs": [
+     63.32,
+     64.9,
+     64.4
+    ],
+    "min": 63.32,
+    "max": 64.9,
+    "failed_total": 0
+   }
+  },
+  "4": {
+   "cap8": {
+    "aggregate_tok_s_median": 124.99,
+    "aggregate_tok_s_runs": [
+     125.54,
+     124.99,
+     124.51
+    ],
+    "min": 124.51,
+    "max": 125.54,
+    "failed_total": 0
+   },
+   "cap16": {
+    "aggregate_tok_s_median": 128.75,
+    "aggregate_tok_s_runs": [
+     128.75,
+     128.12,
+     135.98
+    ],
+    "min": 128.12,
+    "max": 135.98,
+    "failed_total": 0
+   }
+  },
+  "8": {
+   "cap8": {
+    "aggregate_tok_s_median": 238.25,
+    "aggregate_tok_s_runs": [
+     238.44,
+     238.25,
+     234.61
+    ],
+    "min": 234.61,
+    "max": 238.44,
+    "failed_total": 0
+   },
+   "cap16": {
+    "aggregate_tok_s_median": 248.83,
+    "aggregate_tok_s_runs": [
+     248.83,
+     253.11,
+     238.13
+    ],
+    "min": 238.13,
+    "max": 253.11,
+    "failed_total": 0
+   }
+  },
+  "16": {
+   "cap8": {
+    "aggregate_tok_s_median": 240.45,
+    "aggregate_tok_s_runs": [
+     240.45,
+     201.8,
+     251.3
+    ],
+    "min": 201.8,
+    "max": 251.3,
+    "failed_total": 0
+   },
+   "cap16": {
+    "aggregate_tok_s_median": 421.47,
+    "aggregate_tok_s_runs": [
+     424.98,
+     421.32,
+     421.47
+    ],
+    "min": 421.32,
+    "max": 424.98,
+    "failed_total": 0
+   }
+  }
+ },
+ "raw": {
+  "cap8": {
+   "label": "cap8",
+   "port": 18131,
+   "model": "qwen3.5-0.8b",
+   "prompt": "Explain in one short paragraph why linear attention is useful for long context.",
+   "prompt_tokens": 27,
+   "max_tokens": 32,
+   "repeats": 3,
+   "method": "deploy.py bench(): untimed warm-up then timed batch; median of --repeats passes added here",
+   "server_health": {
+    "max_batch_size": 8,
+    "dtype": "bfloat16",
+    "gdn_impl": "triton",
+    "conv_impl": "triton",
+    "mtp": {
+     "requested": false,
+     "loaded": false,
+     "enabled": false,
+     "failed_reason": null
+    }
+   },
+   "rows": [
+    {
+     "concurrency": 1,
+     "runs": [
+      {
+       "concurrency": 1,
+       "wall_s": 0.934,
+       "ok": 1,
+       "failed": 0,
+       "output_tokens": 32,
+       "aggregate_tok_s": 34.28,
+       "per_request_tok_s": 34.28,
+       "cold_first_request_s": 0.968,
+       "errors": []
+      },
+      {
+       "concurrency": 1,
+       "wall_s": 0.895,
+       "ok": 1,
+       "failed": 0,
+       "output_tokens": 32,
+       "aggregate_tok_s": 35.76,
+       "per_request_tok_s": 35.76,
+       "cold_first_request_s": 0.898,
+       "errors": []
+      },
+      {
+       "concurrency": 1,
+       "wall_s": 0.939,
+       "ok": 1,
+       "failed": 0,
+       "output_tokens": 32,
+       "aggregate_tok_s": 34.07,
+       "per_request_tok_s": 34.07,
+       "cold_first_request_s": 0.908,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      34.28,
+      35.76,
+      34.07
+     ],
+     "aggregate_tok_s_median": 34.28,
+     "aggregate_tok_s_min": 34.07,
+     "aggregate_tok_s_max": 35.76,
+     "failed_total": 0
+    },
+    {
+     "concurrency": 2,
+     "runs": [
+      {
+       "concurrency": 2,
+       "wall_s": 0.976,
+       "ok": 2,
+       "failed": 0,
+       "output_tokens": 64,
+       "aggregate_tok_s": 65.57,
+       "per_request_tok_s": 32.79,
+       "cold_first_request_s": 0.947,
+       "errors": []
+      },
+      {
+       "concurrency": 2,
+       "wall_s": 0.981,
+       "ok": 2,
+       "failed": 0,
+       "output_tokens": 64,
+       "aggregate_tok_s": 65.26,
+       "per_request_tok_s": 32.63,
+       "cold_first_request_s": 0.937,
+       "errors": []
+      },
+      {
+       "concurrency": 2,
+       "wall_s": 0.997,
+       "ok": 2,
+       "failed": 0,
+       "output_tokens": 64,
+       "aggregate_tok_s": 64.22,
+       "per_request_tok_s": 32.11,
+       "cold_first_request_s": 0.952,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      65.57,
+      65.26,
+      64.22
+     ],
+     "aggregate_tok_s_median": 65.26,
+     "aggregate_tok_s_min": 64.22,
+     "aggregate_tok_s_max": 65.57,
+     "failed_total": 0
+    },
+    {
+     "concurrency": 4,
+     "runs": [
+      {
+       "concurrency": 4,
+       "wall_s": 1.02,
+       "ok": 4,
+       "failed": 0,
+       "output_tokens": 128,
+       "aggregate_tok_s": 125.54,
+       "per_request_tok_s": 31.39,
+       "cold_first_request_s": 0.957,
+       "errors": []
+      },
+      {
+       "concurrency": 4,
+       "wall_s": 1.024,
+       "ok": 4,
+       "failed": 0,
+       "output_tokens": 128,
+       "aggregate_tok_s": 124.99,
+       "per_request_tok_s": 31.25,
+       "cold_first_request_s": 0.947,
+       "errors": []
+      },
+      {
+       "concurrency": 4,
+       "wall_s": 1.028,
+       "ok": 4,
+       "failed": 0,
+       "output_tokens": 128,
+       "aggregate_tok_s": 124.51,
+       "per_request_tok_s": 31.13,
+       "cold_first_request_s": 0.958,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      125.54,
+      124.99,
+      124.51
+     ],
+     "aggregate_tok_s_median": 124.99,
+     "aggregate_tok_s_min": 124.51,
+     "aggregate_tok_s_max": 125.54,
+     "failed_total": 0
+    },
+    {
+     "concurrency": 8,
+     "runs": [
+      {
+       "concurrency": 8,
+       "wall_s": 1.074,
+       "ok": 8,
+       "failed": 0,
+       "output_tokens": 256,
+       "aggregate_tok_s": 238.44,
+       "per_request_tok_s": 29.81,
+       "cold_first_request_s": 0.957,
+       "errors": []
+      },
+      {
+       "concurrency": 8,
+       "wall_s": 1.074,
+       "ok": 8,
+       "failed": 0,
+       "output_tokens": 256,
+       "aggregate_tok_s": 238.25,
+       "per_request_tok_s": 29.78,
+       "cold_first_request_s": 0.952,
+       "errors": []
+      },
+      {
+       "concurrency": 8,
+       "wall_s": 1.091,
+       "ok": 8,
+       "failed": 0,
+       "output_tokens": 256,
+       "aggregate_tok_s": 234.61,
+       "per_request_tok_s": 29.33,
+       "cold_first_request_s": 0.969,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      238.44,
+      238.25,
+      234.61
+     ],
+     "aggregate_tok_s_median": 238.25,
+     "aggregate_tok_s_min": 234.61,
+     "aggregate_tok_s_max": 238.44,
+     "failed_total": 0
+    },
+    {
+     "concurrency": 16,
+     "runs": [
+      {
+       "concurrency": 16,
+       "wall_s": 2.129,
+       "ok": 16,
+       "failed": 0,
+       "output_tokens": 512,
+       "aggregate_tok_s": 240.45,
+       "per_request_tok_s": 15.03,
+       "cold_first_request_s": 0.962,
+       "errors": []
+      },
+      {
+       "concurrency": 16,
+       "wall_s": 2.537,
+       "ok": 16,
+       "failed": 0,
+       "output_tokens": 512,
+       "aggregate_tok_s": 201.8,
+       "per_request_tok_s": 12.61,
+       "cold_first_request_s": 0.958,
+       "errors": []
+      },
+      {
+       "concurrency": 16,
+       "wall_s": 2.037,
+       "ok": 16,
+       "failed": 0,
+       "output_tokens": 512,
+       "aggregate_tok_s": 251.3,
+       "per_request_tok_s": 15.71,
+       "cold_first_request_s": 0.915,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      240.45,
+      201.8,
+      251.3
+     ],
+     "aggregate_tok_s_median": 240.45,
+     "aggregate_tok_s_min": 201.8,
+     "aggregate_tok_s_max": 251.3,
+     "failed_total": 0
+    }
+   ]
+  },
+  "cap16": {
+   "label": "cap16",
+   "port": 18132,
+   "model": "qwen3.5-0.8b",
+   "prompt": "Explain in one short paragraph why linear attention is useful for long context.",
+   "prompt_tokens": 27,
+   "max_tokens": 32,
+   "repeats": 3,
+   "method": "deploy.py bench(): untimed warm-up then timed batch; median of --repeats passes added here",
+   "server_health": {
+    "max_batch_size": 16,
+    "dtype": "bfloat16",
+    "gdn_impl": "triton",
+    "conv_impl": "triton",
+    "mtp": {
+     "requested": false,
+     "loaded": false,
+     "enabled": false,
+     "failed_reason": null
+    }
+   },
+   "rows": [
+    {
+     "concurrency": 1,
+     "runs": [
+      {
+       "concurrency": 1,
+       "wall_s": 0.893,
+       "ok": 1,
+       "failed": 0,
+       "output_tokens": 32,
+       "aggregate_tok_s": 35.81,
+       "per_request_tok_s": 35.81,
+       "cold_first_request_s": 0.902,
+       "errors": []
+      },
+      {
+       "concurrency": 1,
+       "wall_s": 0.9,
+       "ok": 1,
+       "failed": 0,
+       "output_tokens": 32,
+       "aggregate_tok_s": 35.54,
+       "per_request_tok_s": 35.54,
+       "cold_first_request_s": 0.896,
+       "errors": []
+      },
+      {
+       "concurrency": 1,
+       "wall_s": 0.873,
+       "ok": 1,
+       "failed": 0,
+       "output_tokens": 32,
+       "aggregate_tok_s": 36.68,
+       "per_request_tok_s": 36.68,
+       "cold_first_request_s": 0.9,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      35.81,
+      35.54,
+      36.68
+     ],
+     "aggregate_tok_s_median": 35.81,
+     "aggregate_tok_s_min": 35.54,
+     "aggregate_tok_s_max": 36.68,
+     "failed_total": 0
+    },
+    {
+     "concurrency": 2,
+     "runs": [
+      {
+       "concurrency": 2,
+       "wall_s": 1.011,
+       "ok": 2,
+       "failed": 0,
+       "output_tokens": 64,
+       "aggregate_tok_s": 63.32,
+       "per_request_tok_s": 31.66,
+       "cold_first_request_s": 0.932,
+       "errors": []
+      },
+      {
+       "concurrency": 2,
+       "wall_s": 0.986,
+       "ok": 2,
+       "failed": 0,
+       "output_tokens": 64,
+       "aggregate_tok_s": 64.9,
+       "per_request_tok_s": 32.45,
+       "cold_first_request_s": 0.925,
+       "errors": []
+      },
+      {
+       "concurrency": 2,
+       "wall_s": 0.994,
+       "ok": 2,
+       "failed": 0,
+       "output_tokens": 64,
+       "aggregate_tok_s": 64.4,
+       "per_request_tok_s": 32.2,
+       "cold_first_request_s": 0.934,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      63.32,
+      64.9,
+      64.4
+     ],
+     "aggregate_tok_s_median": 64.4,
+     "aggregate_tok_s_min": 63.32,
+     "aggregate_tok_s_max": 64.9,
+     "failed_total": 0
+    },
+    {
+     "concurrency": 4,
+     "runs": [
+      {
+       "concurrency": 4,
+       "wall_s": 0.994,
+       "ok": 4,
+       "failed": 0,
+       "output_tokens": 128,
+       "aggregate_tok_s": 128.75,
+       "per_request_tok_s": 32.19,
+       "cold_first_request_s": 0.933,
+       "errors": []
+      },
+      {
+       "concurrency": 4,
+       "wall_s": 0.999,
+       "ok": 4,
+       "failed": 0,
+       "output_tokens": 128,
+       "aggregate_tok_s": 128.12,
+       "per_request_tok_s": 32.03,
+       "cold_first_request_s": 0.912,
+       "errors": []
+      },
+      {
+       "concurrency": 4,
+       "wall_s": 0.941,
+       "ok": 4,
+       "failed": 0,
+       "output_tokens": 128,
+       "aggregate_tok_s": 135.98,
+       "per_request_tok_s": 34.0,
+       "cold_first_request_s": 0.879,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      128.75,
+      128.12,
+      135.98
+     ],
+     "aggregate_tok_s_median": 128.75,
+     "aggregate_tok_s_min": 128.12,
+     "aggregate_tok_s_max": 135.98,
+     "failed_total": 0
+    },
+    {
+     "concurrency": 8,
+     "runs": [
+      {
+       "concurrency": 8,
+       "wall_s": 1.029,
+       "ok": 8,
+       "failed": 0,
+       "output_tokens": 256,
+       "aggregate_tok_s": 248.83,
+       "per_request_tok_s": 31.1,
+       "cold_first_request_s": 0.885,
+       "errors": []
+      },
+      {
+       "concurrency": 8,
+       "wall_s": 1.011,
+       "ok": 8,
+       "failed": 0,
+       "output_tokens": 256,
+       "aggregate_tok_s": 253.11,
+       "per_request_tok_s": 31.64,
+       "cold_first_request_s": 0.875,
+       "errors": []
+      },
+      {
+       "concurrency": 8,
+       "wall_s": 1.075,
+       "ok": 8,
+       "failed": 0,
+       "output_tokens": 256,
+       "aggregate_tok_s": 238.13,
+       "per_request_tok_s": 29.77,
+       "cold_first_request_s": 0.881,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      248.83,
+      253.11,
+      238.13
+     ],
+     "aggregate_tok_s_median": 248.83,
+     "aggregate_tok_s_min": 238.13,
+     "aggregate_tok_s_max": 253.11,
+     "failed_total": 0
+    },
+    {
+     "concurrency": 16,
+     "runs": [
+      {
+       "concurrency": 16,
+       "wall_s": 1.205,
+       "ok": 16,
+       "failed": 0,
+       "output_tokens": 512,
+       "aggregate_tok_s": 424.98,
+       "per_request_tok_s": 26.56,
+       "cold_first_request_s": 0.958,
+       "errors": []
+      },
+      {
+       "concurrency": 16,
+       "wall_s": 1.215,
+       "ok": 16,
+       "failed": 0,
+       "output_tokens": 512,
+       "aggregate_tok_s": 421.32,
+       "per_request_tok_s": 26.33,
+       "cold_first_request_s": 0.95,
+       "errors": []
+      },
+      {
+       "concurrency": 16,
+       "wall_s": 1.215,
+       "ok": 16,
+       "failed": 0,
+       "output_tokens": 512,
+       "aggregate_tok_s": 421.47,
+       "per_request_tok_s": 26.34,
+       "cold_first_request_s": 0.928,
+       "errors": []
+      }
+     ],
+     "aggregate_tok_s_runs": [
+      424.98,
+      421.32,
+      421.47
+     ],
+     "aggregate_tok_s_median": 421.47,
+     "aggregate_tok_s_min": 421.32,
+     "aggregate_tok_s_max": 424.98,
+     "failed_total": 0
+    }
+   ]
+  }
+ }
+}

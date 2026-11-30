@@ -1,0 +1,419 @@
+{
+  "aggregate": {
+    "dataset": "qasper",
+    "tag": "new50",
+    "n": 50,
+    "n_ok": 50,
+    "rouge_l": 0.1363,
+    "token_f1": 0.1495,
+    "elapsed_sec": 42.1,
+    "model": "qwen3.5-0.8b",
+    "api_base": "http://127.0.0.1:18130/v1",
+    "git_commit": "a2c6b6606a3e52462eb6713542d335e9b9833f6e",
+    "timestamp": "2026-10-27T05:47:28+00:00",
+    "slice": "data/eval/qasper_val661.json",
+    "slice_name": "qasper_val661.json"
+  },
+  "rows": [
+    {
+      "id": "1912.01214-0",
+      "ref": "pivoting pivoting$_{\\rm m}$",
+      "gen": "We use the following pivot-based baselines:\n1.  The standard NMT model (WMT14)\n2.  The NMT model trained on the WMT14 dataset with a 100% transfer learning rate\n3.  The NMT model trained on the WMT14 dataset with a 50% transfer learning rate",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 19.99
+    },
+    {
+      "id": "1912.01214-1",
+      "ref": "Europarl MultiUN",
+      "gen": "They used the WMT 2014 En-Fr and En-Vi datasets.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 4.01
+    },
+    {
+      "id": "1912.01214-2",
+      "ref": "De-En, En-Fr, Fr-En, En-Es, Ro-En, En-De, Ar-En, En-Ru",
+      "gen": "English, German, Spanish, French, Russian, Arabic, Chinese, Portuguese, Turkish, Russian, Arabic, German, English, Spanish, French, Russian, Arabic, Chinese, Portuguese, Turkish, Russian, Arabic, German, English, Spanish, French, Russian, Arabic, Chinese, Portuguese, Turkish, Russian, Arabic, German, English, Spanish, French, Russian, Arabic, Chinese,",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 21.41
+    },
+    {
+      "id": "1810.08699-3",
+      "ref": "Stanford NER spaCy 2.0  recurrent model with a CRF top layer",
+      "gen": "We evaluate the following models:\n- BiLSTM-NN\n- BiLSTM-NN+GloVe\n- BiLSTM-NN+GloVe+GloVe\n- BiLSTM-NN+GloVe+GloVe+GloVe\n- BiLSTM-NN+GloVe+GloVe+GloVe+Glo",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 21.41
+    },
+    {
+      "id": "1609.00425-4",
+      "ref": "politics, business, science, and AskReddit, and 1000 additional posts from the Reddit frontpage.",
+      "gen": "The topics are: politics, religion, science, technology, and personal life.",
+      "rouge_l": 0.2609,
+      "token_f1": 0.3478,
+      "secs": 3.2
+    },
+    {
+      "id": "1609.00425-5",
+      "ref": "logistic regression models",
+      "gen": "They build a predictive model that uses a combination of linguistic and behavioral features to identify dogmatic comments.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 4.16
+    },
+    {
+      "id": "1801.05147-6",
+      "ref": "F1 scores of 85.99 on the DL-PS data,  75.15 on the EC-MT data and 71.53 on the EC-UQ data",
+      "gen": "The proposed system achieves 86.1% accuracy on the first domain and 84.1% accuracy on the second domain.",
+      "rouge_l": 0.2727,
+      "token_f1": 0.2727,
+      "secs": 7.14
+    },
+    {
+      "id": "1909.09067-7",
+      "ref": "paragraphs lines Information on physical page segmentation (for PDFs only), paragraph segmentation, and line segmentation",
+      "gen": "The corpus contains information on text structure, typography, and images.",
+      "rouge_l": 0.24,
+      "token_f1": 0.24,
+      "secs": 2.39
+    },
+    {
+      "id": "1909.09067-8",
+      "ref": "font type font style Information on the font type and font style (e.g., italics, bold print) of a token and its position on the physical page",
+      "gen": "The corpus contains information on text structure, typography, and images.",
+      "rouge_l": 0.1622,
+      "token_f1": 0.2162,
+      "secs": 4.13
+    },
+    {
+      "id": "1704.06194-9",
+      "ref": "SimpleQuestions WebQSP",
+      "gen": "SimpleQuestions and WebQSP benchmarks",
+      "rouge_l": 0.6667,
+      "token_f1": 0.6667,
+      "secs": 2.46
+    },
+    {
+      "id": "1704.06194-10",
+      "ref": "break the relation names into word sequences  relation-level and word-level relation representations bidirectional LSTMs (BiLSTMs)  residual learning method",
+      "gen": "Residual bidirectional LSTMs",
+      "rouge_l": 0.1739,
+      "token_f1": 0.2609,
+      "secs": 2.52
+    },
+    {
+      "id": "1704.06194-11",
+      "ref": "Knowledge Base Question Answering",
+      "gen": "Knowledge Base Question Answering",
+      "rouge_l": 1.0,
+      "token_f1": 1.0,
+      "secs": 2.23
+    },
+    {
+      "id": "1704.06194-12",
+      "ref": "answer questions by obtaining information from KB tuples",
+      "gen": "A hierarchical recurrent neural network (HRNN) with residual connections",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 3.92
+    },
+    {
+      "id": "1909.00512-13",
+      "ref": "They measure self-similarity, intra-sentence similarity and maximum explainable variance of the embeddings in the upper layers.",
+      "gen": "We propose to investigate the context specificity of contextualizing models by examining the geometry of their embeddings. Specifically, we investigate whether the contextualized representations of the same word are more context-specific in the upper layers of contextualizing models than in the lower layers.",
+      "rouge_l": 0.2258,
+      "token_f1": 0.2258,
+      "secs": 14.27
+    },
+    {
+      "id": "1909.00512-14",
+      "ref": "They use the first principal component of a word's contextualized representation in a given layer as its static embedding.",
+      "gen": "They calculate a static embedding for each word by averaging the contextualized representations of that word across all contexts.",
+      "rouge_l": 0.2051,
+      "token_f1": 0.4103,
+      "secs": 4.78
+    },
+    {
+      "id": "2003.03106-15",
+      "ref": "F1 scores are:\nHUBES-PHI: Detection(0.965), Classification relaxed (0.95), Classification strict (0.937)\nMedoccan: Detection(0.972), Classification (0.967)",
+      "gen": "The BERT-based model achieves a F1 score of 0.61 on the test set.",
+      "rouge_l": 0.1053,
+      "token_f1": 0.1053,
+      "secs": 4.78
+    },
+    {
+      "id": "2003.03106-16",
+      "ref": "NER model CRF classifier trained with sklearn-crfsuite classifier has been developed that consists of regular-expressions and dictionary look-up",
+      "gen": "The other algorithms tested are:\n- Naïve Bayes classifier\n- Random Forest classifier\n- SVM classifier",
+      "rouge_l": 0.1143,
+      "token_f1": 0.1143,
+      "secs": 5.35
+    },
+    {
+      "id": "2003.03106-17",
+      "ref": "MEDDOCAN NUBes-PHI",
+      "gen": "The datasets used are:\n- Clinical Data 1 (CD1)\n- Clinical Data 2 (CD2)\n- Clinical Data 3 (CD3)\n- Clinical Data 4 (CD4)\n- Clinical Data 5 (CD5)\n- Clinical Data 6 (CD6)\n- Clinical Data 7 (CD7)\n- Clinical Data",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 21.54
+    },
+    {
+      "id": "1708.01464-18",
+      "ref": "Using file size on disk",
+      "gen": "The model is compactness measured by the number of parameters, which is 11,000.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 6.75
+    },
+    {
+      "id": "1708.01464-19",
+      "ref": "system presented by deri2016grapheme",
+      "gen": "A neural sequence-to-sequence approach to g2p trained on spelling--pronunciation pairs in hundreds of languages.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 6.89
+    },
+    {
+      "id": "1708.01464-20",
+      "ref": "Phoneme Error Rate (PER) Word Error Rate (WER) Word Error Rate 100 (WER 100)",
+      "gen": "BLEU, ROUGE, and phoneme error rates",
+      "rouge_l": 0.2,
+      "token_f1": 0.2,
+      "secs": 2.2
+    },
+    {
+      "id": "2002.03407-21",
+      "ref": "20 evaluators were recruited from our institution and asked to each perform 20 annotations",
+      "gen": "two human evaluators",
+      "rouge_l": 0.1176,
+      "token_f1": 0.1176,
+      "secs": 2.41
+    },
+    {
+      "id": "2002.03407-22",
+      "ref": "pointer networks with coverage mechanism (PG-net)",
+      "gen": "Transformer-based model",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 1.1
+    },
+    {
+      "id": "1909.11687-23",
+      "ref": "baseline without knowledge distillation (termed NoKD) Patient Knowledge Distillation (PKD)",
+      "gen": "We compare our method against three existing techniques: (1) knowledge distillation, (2) knowledge distillation with shared projections, and (3) knowledge distillation with shared subword representations.",
+      "rouge_l": 0.2286,
+      "token_f1": 0.2286,
+      "secs": 11.56
+    },
+    {
+      "id": "1605.06083-24",
+      "ref": "spot patterns by just looking at a collection of images tag all descriptions with part-of-speech information I applied Louvain clustering",
+      "gen": "We used a combination of statistical methods and manual inspection to identify examples of stereotypes and biases in the Flickr30K dataset.",
+      "rouge_l": 0.1395,
+      "token_f1": 0.1395,
+      "secs": 8.22
+    },
+    {
+      "id": "1605.06083-25",
+      "ref": "Ethnic bias",
+      "gen": "The dataset contains examples of stereotyping and bias, including:\n- Stereotyping of women as having a \"smaller\" body type\n- Stereotyping of women as having a \"tall\" body type\n- Stereotyping of women as having a \"short\" body type\n- Stereotyping of women as having a \"skinny\" body type\n- Stereotyping",
+      "rouge_l": 0.0417,
+      "token_f1": 0.0417,
+      "secs": 21.01
+    },
+    {
+      "id": "1804.05918-26",
+      "ref": "explicit discourse relations",
+      "gen": "The model performs best on relations that are more likely to be implicit, such as those involving the topic and the discourse relation, and worst on relations that are more likely to be explicit, such as those involving the discourse relation and the topic.",
+      "rouge_l": 0.0851,
+      "token_f1": 0.1277,
+      "secs": 12.39
+    },
+    {
+      "id": "1809.04267-27",
+      "ref": "The question generation model provides each candidate answer with a score by measuring semantic relevance between the question and the generated question based on the semantics of the candidate answer.",
+      "gen": "on the test set",
+      "rouge_l": 0.1176,
+      "token_f1": 0.1176,
+      "secs": 1.92
+    },
+    {
+      "id": "1612.06685-28",
+      "ref": "occupation industry profile information language use gender",
+      "gen": "Gender, age, and state of mind",
+      "rouge_l": 0.1538,
+      "token_f1": 0.1538,
+      "secs": 3.11
+    },
+    {
+      "id": "1612.06685-29",
+      "ref": "using the Meaning Extraction Method",
+      "gen": "They obtained psychological dimensions of people by analyzing the frequency of words in the user's blog posts.",
+      "rouge_l": 0.087,
+      "token_f1": 0.087,
+      "secs": 5.01
+    },
+    {
+      "id": "1912.04961-30",
+      "ref": "QA PGNet Multi-decoder QA PGNet with lookup table embedding",
+      "gen": "A QA approach",
+      "rouge_l": 0.1538,
+      "token_f1": 0.1538,
+      "secs": 1.2
+    },
+    {
+      "id": "1910.10781-31",
+      "ref": "CSAT dataset 20 newsgroups Fisher Phase 1 corpus",
+      "gen": "They used a small, domain-specific dataset for evaluation.",
+      "rouge_l": 0.1176,
+      "token_f1": 0.1176,
+      "secs": 2.53
+    },
+    {
+      "id": "1910.10781-32",
+      "ref": "Transformer over BERT (ToBERT)",
+      "gen": "The RNN layer works better than the transformer layer.",
+      "rouge_l": 0.1538,
+      "token_f1": 0.1538,
+      "secs": 2.48
+    },
+    {
+      "id": "1603.09631-33",
+      "ref": "CrowdFlower",
+      "gen": "Dialogues were collected by a user interacting with a system, and the system was asked to answer questions about the dialogues.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 6.06
+    },
+    {
+      "id": "1603.09631-34",
+      "ref": "4.49 turns",
+      "gen": "Average length of dialog is 1.00.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 3.08
+    },
+    {
+      "id": "1911.06964-35",
+      "ref": "by training an autocomplete system on 500K randomly sampled sentences from Yelp reviews",
+      "gen": "We evaluate the system using a set of predefined keywords, where the model predicts the full sentence by selecting the most frequent keyword. The evaluation metrics are the percentage of correctly predicted sentences and the average number of tokens used per sentence.",
+      "rouge_l": 0.0727,
+      "token_f1": 0.1091,
+      "secs": 10.51
+    },
+    {
+      "id": "1911.06964-36",
+      "ref": "completion times and accuracies",
+      "gen": "We tested user variations in terms of the number of tokens in the input sentence and the number of tokens in the output sentence.",
+      "rouge_l": 0.0714,
+      "token_f1": 0.0714,
+      "secs": 6.3
+    },
+    {
+      "id": "1911.06964-37",
+      "ref": "Unif and Stopword",
+      "gen": "Typing full sentences, using a keyword-only system, and using a keyword-only system with a pre-trained language model",
+      "rouge_l": 0.087,
+      "token_f1": 0.087,
+      "secs": 5.94
+    },
+    {
+      "id": "2001.02284-38",
+      "ref": "It defined a sequence labeling task to extract custom entities from user input and label the next action (out of 13  custom actions defined).",
+      "gen": "The IPA label data is obtained from the users' interactions with the system.",
+      "rouge_l": 0.1081,
+      "token_f1": 0.1622,
+      "secs": 4.46
+    },
+    {
+      "id": "2002.01664-39",
+      "ref": "Through the All India Radio new channel where actors read news.",
+      "gen": "The data was collected from a large-scale study conducted by the University of Delhi, where 635 hours of audio data were collected from 7 languages.",
+      "rouge_l": 0.1081,
+      "token_f1": 0.1081,
+      "secs": 6.76
+    },
+    {
+      "id": "2002.01664-40",
+      "ref": "extension of the NetVLAD adds Ghost clusters along with the NetVLAD clusters",
+      "gen": "Ghost-VLAD is a pooling strategy for language identification by considering Indian languages. The idea is to obtain utterance level features for any variable length audio for robust language recognition.",
+      "rouge_l": 0.0952,
+      "token_f1": 0.0952,
+      "secs": 8.15
+    },
+    {
+      "id": "2002.01664-41",
+      "ref": "Hindi, English, Kannada, Telugu, Assamese, Bengali and Malayalam",
+      "gen": "The 7 Indian languages are Hindi, Marathi, Tamil, Telugu, Gujarati, Kannada, and Sanskrit.",
+      "rouge_l": 0.2857,
+      "token_f1": 0.381,
+      "secs": 5.61
+    },
+    {
+      "id": "1808.09111-42",
+      "ref": "Wall Street Journal (WSJ) portion of the Penn Treebank",
+      "gen": "Penn Treebank (PTB) and the Penn Treebank 2016 (PTB16) datasets",
+      "rouge_l": 0.3158,
+      "token_f1": 0.3158,
+      "secs": 4.68
+    },
+    {
+      "id": "1808.09111-43",
+      "ref": "The neural projector must be invertible.",
+      "gen": "The invertibility condition is that the posterior distribution of the word representation given the discrete syntactic structure must be a valid Gaussian distribution.",
+      "rouge_l": 0.2069,
+      "token_f1": 0.2069,
+      "secs": 5.88
+    },
+    {
+      "id": "1906.08593-44",
+      "ref": "GRU-based encoder, interaction block, and classifier consisting of stacked fully-connected layers.",
+      "gen": "They use the attention mechanism from the paper \"Attention is all you need\" as a base for their attention conflict mechanisms.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 5.09
+    },
+    {
+      "id": "1906.08593-45",
+      "ref": "Task 1: Quora Duplicate Question Pair Detection Task 2: Ranking questions",
+      "gen": "They test their method on NLU tasks: NMT, NLU, and NLU-2.",
+      "rouge_l": 0.087,
+      "token_f1": 0.087,
+      "secs": 4.37
+    },
+    {
+      "id": "1809.00540-46",
+      "ref": "rupnik2016news",
+      "gen": "German news dataset (German News) English news dataset (English News) Spanish news dataset (Spanish News)",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 3.76
+    },
+    {
+      "id": "1809.00540-47",
+      "ref": "F1, precision, recall, accuracy",
+      "gen": "The evaluation metric is the number of clusters that are not empty.",
+      "rouge_l": 0.0,
+      "token_f1": 0.0,
+      "secs": 3.1
+    },
+    {
+      "id": "2004.03354-48",
+      "ref": "BC5CDR-disease, NCBI-disease, BC5CDR-chem, BC4CHEMD, BC2GM, JNLPBA, LINNAEUS, Species-800",
+      "gen": "They evaluated on eight biomedical Named Entity Recognition tasks: Patient, Drug, Disease, Location, Organization, Product, Health, and Food.",
+      "rouge_l": 0.0667,
+      "token_f1": 0.0667,
+      "secs": 4.1
+    },
+    {
+      "id": "2004.03354-49",
+      "ref": "PubMed+PMC",
+      "gen": "They used the PubMed corpus",
+      "rouge_l": 0.2857,
+      "token_f1": 0.2857,
+      "secs": 1.2
+    }
+  ]
+}

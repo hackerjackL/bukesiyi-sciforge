@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-10-25T14:02:47+00:00",
+  "problem_anchor": "What shared retrieval bottleneck appears across these four local papers, and which minimal ablation separates memory limits from attention limits?",
+  "language": "en",
+  "policy": "Each match links one verbatim limitation span to one verbatim mechanism span. Matching is deterministic lexical overlap plus a shared-metric bonus. It does not run an experiment and does not prove novelty.",
+  "matches": [
+    {
+      "match_id": "M-GAP-01-1",
+      "gap_id": "GAP-01",
+      "rank": 1,
+      "score": 2.25,
+      "redundancy": 0.25,
+      "overlap_terms": [],
+      "coherence_terms": [
+        "attention",
+        "language",
+        "modeling",
+        "sequence",
+        "transformers"
+      ],
+      "coherence": 0.417,
+      "limitation": {
+        "paper_id": "P1",
+        "doi": null,
+        "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+        "method_name": "Mamba",
+        "text": "First, we identify a key limitation of prior models: the ability to efficiently select data in an input-dependent manner (i.e. focus on or ignore particular inputs)."
+      },
+      "mechanism": {
+        "paper_id": "P3",
+        "doi": null,
+        "title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+        "method_name": "Ld2",
+        "mechanism_phrase": "delta-rule update + hardware-efficient algorithm",
+        "text": "This work describes a hardware-efficient algorithm for training linear transformers with the delta rule, which exploits a memory-efficient representation for computing products of Householder matrices [11]."
+      },
+      "metric": "memory",
+      "metric_zh": "内存",
+      "setting": "",
+      "setting_paper_id": null,
+      "setting_doi": null,
+      "co_mentioned_in": [],
+      "connection_policy": "Lexical limitation/mechanism match only. A match is a candidate connection, not a validated gap or novelty claim."
+    },
+    {
+      "match_id": "M-GAP-01-2",
+      "gap_id": "GAP-01",
+      "rank": 2,
+      "score": 1.5,
+      "redundancy": 0.0,
+      "overlap_terms": [],
+      "coherence_terms": [
+        "attention",
+        "transformers"
+      ],
+      "coherence": 0.167,
+      "limitation": {
+        "paper_id": "P1",
+        "doi": null,
+        "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+        "method_name": "Mamba",
+        "text": "First, we identify a key limitation of prior models: the ability to efficiently select data in an input-dependent manner (i.e. focus on or ignore particular inputs)."
+      },
+      "mechanism": {
+        "paper_id": "P4",
+        "doi": null,
+        "title": "GATED DELTA NETWORKS: IMPROVING MAMBA2 WITH DELTA RULE",
+        "method_name": "GATED DELTA NETWORKS",
+        "mechanism_phrase": "gating + delta-rule update",
+        "text": "We observe that these mechanisms are complementary—gating enables rapid memory erasure while the delta rule facilitates targeted updates."
+      },
+      "metric": "memory",
+      "metric_zh": "内存",
+      "setting": "",
+      "setting_paper_id": null,
+      "setting_doi": null,
+      "co_mentioned_in": [],
+      "connection_policy": "Lexical limitation/mechanism match only. A match is a candidate connection, not a validated gap or novelty claim."
+    },
+    {
+      "match_id": "M-GAP-02-1",
+      "gap_id": "GAP-02",
+      "rank": 1,
+      "score": 3.0,
+      "redundancy": 0.0,
+      "overlap_terms": [],
+      "coherence_terms": [
+        "attention",
+        "language",
+        "state"
+      ],
+      "coherence": 0.25,
+      "limitation": {
+        "paper_id": "P2",
+        "doi": null,
+        "title": "Simple linear attention language models balance the recall-throughput tradeoff",
+        "method_name": "BASED",
+        "text": "However, the efficiency of attention-based models is bottle-necked during inference by the KV-cache’s aggressive memory consumption."
+      },
+      "mechanism": {
+        "paper_id": "P1",
+        "doi": null,
+        "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+        "method_name": "Mamba",
+        "mechanism_phrase": "selective state-space",
+        "text": "We integrate these selective SSMs into a simplified end-to-end neural network architecture without attention or even MLP blocks (Mamba)."
+      },
+      "metric": "memory",
+      "metric_zh": "内存",
+      "setting": "",
+      "setting_paper_id": null,
+      "setting_doi": null,
+      "co_mentioned_in": [
+        "P4"
+      ],
+      "connection_policy": "Lexical limitation/mechanism match only. A match is a candidate connection, not a validated gap or novelty claim."
+    },
+    {
+      "match_id": "M-GAP-02-2",
+      "gap_id": "GAP-02",
+      "rank": 2,
+      "score": 3.0,
+      "redundancy": 0.0,
+      "overlap_terms": [
+        "memory"
+      ],
+      "coherence_terms": [
+        "attention",
+        "linear",
+        "memory"
+      ],
+      "coherence": 0.25,
+      "limitation": {
+        "paper_id": "P2",
+        "doi": null,
+        "title": "Simple linear attention language models balance the recall-throughput tradeoff",
+        "method_name": "BASED",
+        "text": "However, the efficiency of attention-based models is bottle-necked during inference by the KV-cache’s aggressive memory consumption."
+      },
+      "mechanism": {
+        "paper_id": "P4",
+        "doi": null,
+        "title": "GATED DELTA NETWORKS: IMPROVING MAMBA2 WITH DELTA RULE",
+        "method_name": "GATED DELTA NETWORKS",
+        "mechanism_phrase": "gating + delta-rule update",
+        "text": "We observe that these mechanisms are complementary—gating enables rapid memory erasure while the delta rule facilitates targeted updates."
+      },
+      "metric": "memory",
+      "metric_zh": "内存",
+      "setting": "",
+      "setting_paper_id": null,
+      "setting_doi": null,
+      "co_mentioned_in": [],
+      "connection_policy": "Lexical limitation/mechanism match only. A match is a candidate connection, not a validated gap or novelty claim."
+    },
+    {
+      "match_id": "M-GAP-03-1",
+      "gap_id": "GAP-03",
+      "rank": 1,
+      "score": 4.0,
+      "redundancy": 0.0,
+      "overlap_terms": [
+        "transformers"
+      ],
+      "coherence_terms": [
+        "attention",
+        "language",
+        "modeling",
+        "sequence",
+        "transformers"
+      ],
+      "coherence": 0.417,
+      "limitation": {
+        "paper_id": "P3",
+        "doi": null,
+        "title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+        "method_name": "Ld2",
+        "text": "However, these models still underperform transformers especially on tasks that require in-context retrieval."
+      },
+      "mechanism": {
+        "paper_id": "P1",
+        "doi": null,
+        "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+        "method_name": "Mamba",
+        "mechanism_phrase": "selective state-space",
+        "text": "We propose a new class of selective state space models, that improves on prior work on several axes to achieve the modeling power of Transformers while scaling linearly in sequence length."
+      },
+      "metric": "retrieval",
+      "metric_zh": "检索",
+      "setting": "",
+      "setting_paper_id": null,
+      "setting_doi": null,
+      "co_mentioned_in": [
+        "P4"
+      ],
+      "connection_policy": "Lexical limitation/mechanism match only. A match is a candidate connection, not a validated gap or novelty claim."
+    },
+    {
+      "match_id": "M-GAP-03-2",
+      "gap_id": "GAP-03",
+      "rank": 2,
+      "score": 2.5,
+      "redundancy": 0.0,
+      "overlap_terms": [],
+      "coherence_terms": [
+        "attention",
+        "language",
+        "linear",
+        "recurrent"
+      ],
+      "coherence": 0.333,
+      "limitation": {
+        "paper_id": "P3",
+        "doi": null,
+        "title": "Parallelizing Linear Transformers with the Delta Rule over Sequence Length",
+        "method_name": "Ld2",
+        "text": "However, these models still underperform transformers especially on tasks that require in-context retrieval."
+      },
+      "mechanism": {
+        "paper_id": "P2",
+        "doi": null,
+        "title": "Simple linear attention language models balance the recall-throughput tradeoff",
+        "method_name": "BASED",
+        "mechanism_phrase": "several IO-aware optimizations",
+        "text": "To make BASED competitive with SoTA attention (Dao, 2023) and recurrent (Gu and Dao, 2023) models under wall-clock and throughput metrics, we introduce several IO-aware optimizations."
+      },
+      "metric": "retrieval",
+      "metric_zh": "检索",
+      "setting": "",
+      "setting_paper_id": null,
+      "setting_doi": null,
+      "co_mentioned_in": [],
+      "connection_policy": "Lexical limitation/mechanism match only. A match is a candidate connection, not a validated gap or novelty claim."
+    },
+    {
+      "match_id": "M-GAP-04-1",
+      "gap_id": "GAP-04",
+      "rank": 1,
+      "score": 2.0,
+      "redundancy": 0.0,
+      "overlap_terms": [
+        "attention"
+      ],
+      "coherence_terms": [
+        "attention",
+        "linear",
+        "memory"
+      ],
+      "coherence": 0.25,
+      "limitation": {
+        "paper_id": "P4",
+        "doi": null,
+        "title": "GATED DELTA NETWORKS: IMPROVING MAMBA2 WITH DELTA RULE",
+        "method_name": "GATED DELTA NETWORKS",
+        "text": "Linear Transformers have gained attention as efficient alternatives to standard Transformers, but their performance in retrieval and long-context tasks has been limited."
+      },
+      "mechanism": {
+        "paper_id": "P2",
+        "doi": null,
+        "title": "Simple linear attention language models balance the recall-throughput tradeoff",
+        "method_name": "BASED",
+        "mechanism_phrase": "several IO-aware optimizations",
+        "text": "To make BASED competitive with SoTA attention (Dao, 2023) and recurrent (Gu and Dao, 2023) models under wall-clock and throughput metrics, we introduce several IO-aware optimizations."
+      },
+      "metric": "retrieval",
+      "metric_zh": "检索",
+      "setting": "",
+      "setting_paper_id": null,
+      "setting_doi": null,
+      "co_mentioned_in": [],
+      "connection_policy": "Lexical limitation/mechanism match only. A match is a candidate connection, not a validated gap or novelty claim."
+    }
+  ]
+}
