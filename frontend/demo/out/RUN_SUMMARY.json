@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "generated_at": "2026-10-25T14:03:53.296Z",
-  "orchestrator": "SciForge-OSS",
+  "orchestrator": "不可思议sciforge",
   "problem_anchor": "What shared retrieval bottleneck appears across these four local papers, and which minimal ablation separates memory limits from attention limits?",
   "work_mode": "lab",
   "mode": "Qwen proposals + verbatim evidence",

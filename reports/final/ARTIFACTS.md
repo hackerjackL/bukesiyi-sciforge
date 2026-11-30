@@ -21,7 +21,7 @@ The release tarball for the app model is
 
 ```bash
 # base (rewrite/anchor/translation) + app-idea SFT (proposals) + UI
-bash frontend/sciforge-oss/start.sh
+bash frontend/bukesiyi-sciforge/start.sh
 
 # or manually
 python3 server.py --port 18120 --device npu:0 --model-path models/Qwen3.5-0.8B

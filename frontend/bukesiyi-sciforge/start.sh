@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # ==========================================================================
-# SciForge-OSS launcher — local Ascend NPU model + deterministic idea-stage UI.
+# 不可思议sciforge launcher — local Ascend NPU model + deterministic idea-stage UI.
 #
-#   bash frontend/sciforge-oss/start.sh [start|ui|model|build|status]
+#   bash frontend/bukesiyi-sciforge/start.sh [start|ui|model|build|status]
 #
 #   start (default): ensure the NPU model server on :18120, install/build if
 #                    needed, then launch the UI on :18121 in the background.
@@ -46,9 +46,9 @@ UI_PID="$RUN_DIR/ui.pid"
 
 mkdir -p "$RUN_DIR"
 
-log()  { printf '[sciforge-oss] %s\n' "$*"; }
-warn() { printf '[sciforge-oss] WARN: %s\n' "$*" >&2; }
-fail() { printf '[sciforge-oss] ERROR: %s\n' "$*" >&2; }
+log()  { printf '[bukesiyi-sciforge] %s\n' "$*"; }
+warn() { printf '[bukesiyi-sciforge] WARN: %s\n' "$*" >&2; }
+fail() { printf '[bukesiyi-sciforge] ERROR: %s\n' "$*" >&2; }
 
 server_healthy() {
     curl -fsS --max-time 2 "$MODEL_API/v1/models" >/dev/null 2>&1

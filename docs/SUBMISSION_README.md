@@ -1,6 +1,6 @@
 # 2026 C4-AI 昇腾赛道 · 作品 README
 
-**作品名称**：SciForge-OSS —— Qwen3.5-0.8B 昇腾 NPU 全栈适配、科学 Agent 后训练与可审计创意筛选台  
+**作品名称**：不可思议sciforge —— Qwen3.5-0.8B 昇腾 NPU 全栈适配、科学 Agent 后训练与可审计创意筛选台  
 **团队名称**：不可思议（天津商业大学）  
 **仓库**：https://gitcode.com/GewisLab/bukesiyi-sciforge  
 **文档版本**：2026-10-24 final
@@ -83,7 +83,7 @@ python3 server.py --port 18130 --device npu:1 --max-batch-size 8 \
 curl -s http://127.0.0.1:18120/health; curl -s http://127.0.0.1:18130/health
 
 # 4) 决赛演示台（自动起上面两个模型）
-cd frontend/sciforge-oss && bash start.sh   # base :18120, idea :18130, UI :18121
+cd frontend/bukesiyi-sciforge && bash start.sh   # base :18120, idea :18130, UI :18121
 ```
 
 ## 3. 代码结构说明
@@ -101,12 +101,12 @@ data/COCO/                    2000 图 / 1800+200 对话 / 9000 caption + 重建
 tests/                        严格算子测试、cache/MTP 等价、评测指标测试
 reports/                      PRECISION_REPORT.md / PERFORMANCE_REPORT.md / 原始 JSON
 docs/                         SUBMISSION_README / ENVIRONMENT / REPRODUCE / 创意书
-frontend/sciforge-oss/       Qwen 提案 + 逐字证据 + critic + verifier（React + Express）
+frontend/bukesiyi-sciforge/    Qwen 提案 + 逐字证据 + critic + verifier（React + Express）
 scripts/                      bootstrap / fetch / reproduce / check_claims / build_pdf
 submission/                   三份提交 PDF + SHA256SUMS
 ```
 
-SciForge-OSS 有三种工作模式，共用同一套证据引擎与 critic：
+不可思议sciforge 有三种工作模式，共用同一套证据引擎与 critic：
 
 - `科研选题`：实时 arXiv 检索，DOI 由接口返回；
 - `实验室知识库`：上传 PDF/DOCX/MD/TXT，`scripts/kb/ingest.py` 在本地解析并生成
@@ -159,7 +159,7 @@ python3 evaluation/final/eval_public.py \
 | 262k NIAH | 4/4 命中（8k/32k/131k/262k） | `niah.json` |
 | 公开 benchmark（完整 held-out） | app-idea SFT：SciTLDR .1936→**.2137**、QASPER .0403→**.1311**、proposals .1304→**.1408**、OpenReview .1218→**.1507**（ROUGE-L） | `data/eval/`、`reports/final/FULL_BENCHMARKS.md` |
 | COCO caption | BLEU-4 .2037 / ROUGE-L .4485 / CIDEr .5724 | `coco_official_caption.json` |
-| SciForge-OSS | 实时 arXiv 或本地 PDF → Qwen 1–3 提案 → critic PASS；verifier 在 NPU 上约 53 s | `frontend/demo/out/RUN_SUMMARY.json` |
+| 不可思议sciforge | 实时 arXiv 或本地 PDF → Qwen 1–3 提案 → critic PASS；verifier 在 NPU 上约 53 s | `frontend/demo/out/RUN_SUMMARY.json` |
 | 随机双语端到端（seed42） | 20 题（10 中/10 英）全部完成：20/20 ok、54 提案、54/54 唯一标题、108/108 逐字证据、20/20 critic PASS、25 条受控中文译述 | `reports/experiments/random_bilingual_seed42.json` |
 | **应用后训练模型（app-idea SFT）** | 20 题同论文 A/B（**交付的 Triton 推理路径**）：critic PASS **19/20 vs 19/20**（唯一失败两侧同因）、**58 vs 55** 提案、坏引文 **1 vs 1**（即那道同因失败的题）、空跑 **0 vs 0**；本地 0.8B verifier **8–7–4（持平）**；四个公开集保持/提升 | `reports/experiments/APP_IDEA_SFT.md`、`appidea_ab_seed44_triton.json` |
 | Learned verifier（decision） | pairwise 0.852 vs 0.669；top-3 0.92 vs 0.72（25 held-out） | `reports/experiments/VERIFIER.md` |
@@ -172,9 +172,9 @@ python3 evaluation/final/eval_public.py \
 - 在线检索：`scripts/retrieval/fetch_arxiv.py` 以 arXiv API 检索最多 8 篇论文，返回真实 DOI（`10.48550/arXiv.<id>`），结果写入带 query/时间戳的本地 JSON；UI 的“联网检索”即此路径。中文问题先由本地 Qwen 改写为一条英文 arXiv 检索词（无硬编码术语表），再按覆盖度过滤。输出语言跟随证据语言：中文问题检索到英文论文时提案用英文写，避免跨语言改写引入未被原文支持的措辞；证据引文始终逐字保留。中文用户可展开模型中文译述，该译述须通过数字与引用一致性校验，且页面明确标注它不是逐字证据。
 - 证据链：`literature/EVIDENCE_TABLE.json` 逐句抽取限制/机制/设置，`literature/MATCHES.json` 做限制×机制匹配；每条提案必须引用两段逐字原文，critic 校验 substring、数字来源、模板重复与语言一致性。
 
-决赛演示视频：`demo/sciforge-oss-demo.mp4`（2:25，1920×1080 真实 UI 录制；含完整检索/推演/证据/提案/选择流程，无模拟指标）。
+决赛演示视频：`demo/bukesiyi-sciforge-demo.mp4`（2:25，1920×1080 真实 UI 录制；含完整检索/推演/证据/提案/选择流程，无模拟指标）。
 
-最终答辩 PPT：`docs/ppt/SciForge-OSS_C4AI_2026.pptx`（13 页，1920×1080，白底；同目录有 PDF 预览）。
+最终答辩 PPT：`docs/ppt/bukesiyi-sciforge_C4AI_2026.pptx`（13 页，1920×1080，白底；同目录有 PDF 预览）。
 
 完整分析见：
 

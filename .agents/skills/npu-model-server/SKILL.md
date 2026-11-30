@@ -18,23 +18,23 @@ is not the default.
 cd /workspace/qwen3_5_0.8B_ascend
 
 # start (default port 8100, batch 8, 32k context)
-bash frontend/sciforge-oss/start.sh model
+bash frontend/bukesiyi-sciforge/start.sh model
 
 # status / health / metrics
-bash frontend/sciforge-oss/status.sh
+bash frontend/bukesiyi-sciforge/status.sh
 curl -s http://127.0.0.1:8100/health
 curl -s http://127.0.0.1:8100/metrics
 
 # stop / logs
-bash frontend/sciforge-oss/stop.sh
-tail -n 80 frontend/sciforge-oss/.run/model.log
+bash frontend/bukesiyi-sciforge/stop.sh
+tail -n 80 frontend/bukesiyi-sciforge/.run/model.log
 ```
 
 To serve a post-trained checkpoint instead of the base model:
 
 ```bash
 QWEN_MODEL_PATH=/workspace/qwen3_5_0.8B_ascend/save_path_app_idea/hf_export \
-  bash frontend/sciforge-oss/start.sh model
+  bash frontend/bukesiyi-sciforge/start.sh model
 ```
 
 ## Provider (AtomCode)

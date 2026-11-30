@@ -5,7 +5,7 @@ Machine-readable summary of the same run:
 
 ## What this tests
 
-The claim under test is: the SciForge-OSS idea stage is not replaying a canned
+The claim under test is: the 不可思议sciforge idea stage is not replaying a canned
 demo. Each query must trigger a **live arXiv retrieval**, the local
 Qwen3.5-0.8B must write new proposals from **that run's abstracts**, every quote
 must be a verbatim substring of the retrieved abstract, and the result must be
@@ -35,7 +35,7 @@ No prompt, paper list or output is supplied by the harness. The only fixed input
 are the 20 question strings.
 
 Server: base `models/Qwen3.5-0.8B`, bf16, `server.py`, one Ascend 910, greedy
-defaults. UI: `frontend/sciforge-oss`.
+defaults. UI: `frontend/bukesiyi-sciforge`.
 
 ## Seed 42 — result
 
@@ -136,7 +136,7 @@ quoted proposals instead of a template; no hardcoded idea was substituted.
 ```bash
 python3 server.py --port 18120 --device npu:0 --max-batch-size 8 \
   --max-model-len 32768 --model-path models/Qwen3.5-0.8B
-cd frontend/sciforge-oss && bash start.sh ui
+cd frontend/bukesiyi-sciforge && bash start.sh ui
 
 python3 scripts/eval/random_bilingual_eval.py \
   --queries tests/fixtures/random_queries_seed42.json \
@@ -145,7 +145,7 @@ python3 scripts/eval/summarize_random_eval.py \
   reports/experiments/random_bilingual_seed42.json
 ```
 
-The run dirs under `frontend/sciforge-oss/.runs/RUN-*` contain
+The run dirs under `frontend/bukesiyi-sciforge/.runs/RUN-*` contain
 `literature/verified_papers.json`, `EVIDENCE_TABLE.json`, `MATCHES.json`,
 `refine-logs/IDEA_DAG.json`, `CRITIC_AUDIT.json` and `FINAL_PROPOSAL.md` for each
 row.

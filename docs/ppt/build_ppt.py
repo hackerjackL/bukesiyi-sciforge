@@ -5,9 +5,9 @@ from pptx import Presentation
 from pptx.util import Inches
 
 ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "SciForge-OSS_C4AI_2026.pptx"
+OUT = ROOT / "bukesiyi-sciforge_C4AI_2026.pptx"
 NOTES = {
-    1: "标题页。所有数字来自 main 的 reports/；视频 demo/sciforge-oss-demo.mp4。",
+    1: "标题页。所有数字来自 main 的 reports/；视频 demo/bukesiyi-sciforge-demo.mp4。",
     2: "四段链路：实时 arXiv、逐字证据、app-idea SFT 提案、critic+verifier。无预制 DOI/论文/提案。",
     3: "双模型：base :18120 做改写/锚定/译述；SFT :18130 做提案；verifier 与确定性引擎单独运行。",
     4: "迁移 Skill v1.1：加载 228.07 s（冷 Triton 编译缓存；热缓存约 34 s）、smoke 0.11 s、cosine .999797 / rel_l2 1.32% / top-1 93.5%、5/5 算子、c1/c4/c8 33.89/124.29/241.32 tok/s（全 Triton 路径）；报告含 SHA256 与 server 停止证据。",
@@ -35,9 +35,9 @@ def main() -> int:
         slide.shapes.add_picture(str(img), 0, 0, width=prs.slide_width,
                                  height=prs.slide_height)
         slide.notes_slide.notes_text_frame.text = NOTES.get(i, "")
-    prs.core_properties.title = "SciForge-OSS · Qwen3.5-0.8B on Ascend 910"
+    prs.core_properties.title = "不可思议sciforge · Qwen3.5-0.8B on Ascend 910"
     prs.core_properties.subject = "C4-AI 2026 Ascend track"
-    prs.core_properties.author = "SciForge-OSS"
+    prs.core_properties.author = "不可思议sciforge"
     prs.save(OUT)
     print(OUT)
     return 0

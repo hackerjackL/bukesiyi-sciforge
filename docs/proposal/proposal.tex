@@ -33,7 +33,7 @@
 \begin{tabular}{lp{10.2cm}}
 参赛学校： & 天津商业大学 \\[0.8em]
 团队名称： & 不可思议 \\[0.8em]
-作品名称： & SciForge-OSS（Qwen3.5-0.8B Ascend NPU 全栈适配与 Triton 算子深度优化） \\[0.8em]
+作品名称： & 不可思议sciforge（Qwen3.5-0.8B Ascend NPU 全栈适配与 Triton 算子深度优化） \\[0.8em]
 赛题方向： & 大模型推理/训练性能优化（Ascend Triton 算子开发） \\[0.8em]
 联系人（队长）： & 以大赛官网报名信息为准 \\[0.8em]
 联系电话（队长）： & 以大赛官网报名信息为准 \\
@@ -44,7 +44,7 @@
 % ==================== 一、参赛团队信息表 ====================
 \section{参赛团队信息表}
 
-\noindent 作品名称：SciForge-OSS（Qwen3.5-0.8B Ascend NPU 全栈适配与 Triton 算子深度优化）\\
+\noindent 作品名称：不可思议sciforge（Qwen3.5-0.8B Ascend NPU 全栈适配与 Triton 算子深度优化）\\
 团队名称：不可思议（10 字符内）\\
 参赛学校：天津商业大学（以队长学校为准，请按实际报名信息修改）\\
 
@@ -109,7 +109,7 @@
 % ==================== 三、创意描述 ====================
 \section{创意描述}
 
-\textbf{一句话描述关键创新点}：面向"数据不能上云"的高校与科研机构，在Ascend 910 上完成 Qwen3.5-0.8B 的 MindSpeed-MM 全栈适配与 Triton 算子调优（GDN \textbf{10.56x}，RMSNorm/RoPE 2.67x/3.98x），以 10,727 条多任务数据后训练科学 Agent（survey 参考 token-F1 0.269$\rightarrow$\textbf{0.491}），并提供 KV Cache + bf16 批量推理（HTTP c1/c8 22.4/166.2 tok/s；历史 fp32 60.5/116.4）、\textbf{262k} 长上下文（prefill 14.84 s / 47.3 GB（bf16），NIAH 4/4）与可审计的 SciForge-OSS 创意筛选台：本地部署、可复现；Qwen 提案必须通过引用/数字/原文校验，模型离线或校验不通过时如实失败/省略提案，不用模板回填。
+\textbf{一句话描述关键创新点}：面向"数据不能上云"的高校与科研机构，在Ascend 910 上完成 Qwen3.5-0.8B 的 MindSpeed-MM 全栈适配与 Triton 算子调优（GDN \textbf{10.56x}，RMSNorm/RoPE 2.67x/3.98x），以 10,727 条多任务数据后训练科学 Agent（survey 参考 token-F1 0.269$\rightarrow$\textbf{0.491}），并提供 KV Cache + bf16 批量推理（HTTP c1/c8 22.4/166.2 tok/s；历史 fp32 60.5/116.4）、\textbf{262k} 长上下文（prefill 14.84 s / 47.3 GB（bf16），NIAH 4/4）与可审计的 不可思议sciforge 创意筛选台：本地部署、可复现；Qwen 提案必须通过引用/数字/原文校验，模型离线或校验不通过时如实失败/省略提案，不用模板回填。
 
 \vspace{0.5em}
 \noindent\textbf{三大核心亮点}：
@@ -330,7 +330,7 @@ KV Cache 推理优化 & Prefill+Decode 两阶段 generate，复用 past\_key\_va
 \hline
 MTP 投机解码 & \texttt{server.py --mtp}（batch1，1 draft token）：64/64 greedy token 与基线一致；TPOT 28.5$\rightarrow$19.1 ms，吞吐 31.30$\rightarrow$44.48 tok/s（1.42x），接受率 89.6\%；batch>1/采样自动回退 & 已完成（默认关闭） \\
 \hline
-SciForge-OSS 控制台（React+Express，模型 :18120 / UI :18121，Qwen3.5-0.8B 基于逐字证据写 1--3 条提案，实时 arXiv / 本地 PDF + critic + verifier + 人工选择） & 已完成 \\
+不可思议sciforge 控制台（React+Express，模型 :18120 / UI :18121，Qwen3.5-0.8B 基于逐字证据写 1--3 条提案，实时 arXiv / 本地 PDF + critic + verifier + 人工选择） & 已完成 \\
 \hline
 \end{longtable}}
 

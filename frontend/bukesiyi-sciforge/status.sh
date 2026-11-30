@@ -18,7 +18,7 @@ UI_PORT="${PORT:-18121}"
 MODEL_API="http://${MODEL_HOST}:${MODEL_PORT}"
 UI_URL="http://${UI_HOST}:${UI_PORT}"
 
-log() { printf '[sciforge-oss] %s\n' "$*"; }
+log() { printf '[bukesiyi-sciforge] %s\n' "$*"; }
 
 if curl -fsS --max-time 2 "$MODEL_API/v1/models" >/dev/null 2>&1; then
     log "model: healthy ($MODEL_API)"

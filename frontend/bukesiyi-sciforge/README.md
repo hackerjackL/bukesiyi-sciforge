@@ -1,4 +1,4 @@
-# SciForge-OSS — evidence-first idea console
+# 不可思议sciforge — evidence-first idea console
 
 A local, non-SaaS console that turns one research question into 1–3 grounded,
 human-selectable idea-stage proposals. Qwen3.5-0.8B on Ascend NPU writes the
@@ -33,7 +33,7 @@ Chinese local documents use CJK bigram grounding.
 ## Quick start
 
 ```bash
-cd /workspace/qwen3_5_0.8B_ascend/frontend/sciforge-oss
+cd /workspace/qwen3_5_0.8B_ascend/frontend/bukesiyi-sciforge
 bash start.sh      # base Qwen :18120 (npu:0) + app-idea SFT :18130 (npu:1) + UI :18121
 # open http://127.0.0.1:18121
 ```
@@ -117,12 +117,12 @@ Artifact paths are whitelisted and path traversal is rejected.
 ## File tree
 
 ```
-frontend/sciforge-oss/
+frontend/bukesiyi-sciforge/
   package.json / package-lock.json
   vite.config.js / index.html
   .env.example / .env.local (local, gitignored)
   start.sh / stop.sh / status.sh
-  LICENSE-SciForge-OSS.txt
+  LICENSE-SciForge-UI.txt
   public/{gewislab.png,favicon.svg}
   server/
     index.mjs      Express API, run orchestrator, static/dev serving
@@ -147,7 +147,7 @@ Environment: Node v22.20.0, Python 3.12.13, Ascend 910, local Qwen3.5-0.8B.
 | `python3 -m pytest -q tests` (CPU subset) | 22 passed |
 | `bash scripts/reproduce_quick.sh` | PASS; `check_claims.py` ALL CONSISTENT |
 | Research run (`RUN-20261106-193146-484D`) | real run record: verifier scoring logged on `npu:1` |
-| Demo | `demo/sciforge-oss-demo.mp4`, 2:25, real UI recording |
+| Demo | `demo/bukesiyi-sciforge-demo.mp4`, 2:25, real UI recording |
 
 The run IDs are local `.runs/` records (gitignored); rerun the same inputs to
 reproduce. Qwen proposal count varies with validation (1–3; a run with no
@@ -169,9 +169,9 @@ validated output fails rather than inventing one).
 ## Attribution & license
 
 - Visual language (glass surfaces, blue/slate palette, stepper, artifact viewer)
-  is adapted from **GewisLab SciForge-OSS / sciforge-ui** (PolyForm
-  Noncommercial 1.0.0); license text is in `LICENSE-SciForge-OSS.txt`.
-- The SciForge-OSS cloud app was read only; nothing was committed or pushed to it.
+  is adapted from **GewisLab SciForge-UI / sciforge-ui** (PolyForm
+  Noncommercial 1.0.0); license text is in `LICENSE-SciForge-UI.txt`.
+- The SciForge-UI cloud app was read only; nothing was committed or pushed to it.
 - No teacher/distillation model is used anywhere in this pipeline; the proposal
   model is the app-idea SFT of the same Qwen3.5-0.8B base.
 - This directory's glue code follows the repository's MIT license. The

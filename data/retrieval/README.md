@@ -1,6 +1,6 @@
 # arXiv retrieval — live only
 
-The product path does **not** ship a prebuilt DOI corpus. `frontend/sciforge-oss`
+The product path does **not** ship a prebuilt DOI corpus. `frontend/bukesiyi-sciforge`
 requires a live `POST /api/retrieve` call before a run:
 
 ```text

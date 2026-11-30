@@ -1,10 +1,10 @@
 # Changelog
 
-## 2026-10-25 — SciForge-OSS final
+## 2026-10-25 — 不可思议sciforge final
 
 Single released artifact for the 2026 C4-AI Ascend track.
 
-- **SciForge-OSS** is the single application.
+- **不可思议sciforge** is the single application.
 - Qwen3.5-0.8B writes 1–3 proposals from verbatim limitation/mechanism spans;
   the critic rejects unsupported citations, numbers, overclaims, duplicate
   titles and non-verbatim evidence. No template proposal fallback.

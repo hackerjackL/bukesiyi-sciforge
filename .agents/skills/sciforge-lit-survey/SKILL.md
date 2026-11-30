@@ -74,7 +74,7 @@ This writes `literature/EVIDENCE_TABLE.{json,md}`: verbatim limitation,
 mechanism, result and setting sentences copied from each abstract. It does not
 call a model and does not add text.
 
-### Live (local OpenAI-compatible server on port 18120 (the base model started by `bash frontend/sciforge-oss/start.sh`))
+### Live (local OpenAI-compatible server on port 18120 (the base model started by `bash frontend/bukesiyi-sciforge/start.sh`))
 
 ```bash
 python3 .agents/skills/_sciforge_common/sciforge.py lit-survey \

@@ -86,7 +86,7 @@ WITH_CAPTION=1 bash scripts/fetch_assets.sh
 bash scripts/reproduce_npu.sh coco
 ```
 
-SciForge-OSS (Qwen proposal demo): `cd frontend/sciforge-oss &&
+不可思议sciforge (Qwen proposal demo): `cd frontend/bukesiyi-sciforge &&
 bash start.sh` starts base Qwen on :18120 (rewrite/anchor/translation), the
 app-idea SFT on :18130 (proposals) and the UI on :18121; `bash start.sh ui`
 runs without NPU; `bash start.sh status` / `bash stop.sh`. Engine: `sciforge.py`;
@@ -171,7 +171,7 @@ python3 scripts/verifier/train_verifier.py
 python3 scripts/verifier/score_run.py --run-dir frontend/demo/out --device npu:1
 ```
 
-The head is tracked at `data/verifier/verifier.pt`; SciForge-OSS invokes
+The head is tracked at `data/verifier/verifier.pt`; 不可思议sciforge invokes
 `score_run.py` after a run when `SCIFORGE_VERIFIER=1`. Raw scoring records:
 `data/verifier/reference_scores.jsonl.gz`.
 

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# Stop SciForge-OSS and (optionally) the managed NPU model server.
+# Stop 不可思议sciforge and (optionally) the managed NPU model server.
 #
-#   bash frontend/sciforge-oss/stop.sh            # stop UI + managed model
-#   bash frontend/sciforge-oss/stop.sh --ui-only
-#   bash frontend/sciforge-oss/stop.sh --model-only
+#   bash frontend/bukesiyi-sciforge/stop.sh            # stop UI + managed model
+#   bash frontend/bukesiyi-sciforge/stop.sh --ui-only
+#   bash frontend/bukesiyi-sciforge/stop.sh --model-only
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -12,7 +12,7 @@ UI_PID="$RUN_DIR/ui.pid"
 MODEL_PID="$RUN_DIR/model.pid"
 IDEA_PID="$RUN_DIR/model_idea.pid"
 
-log() { printf '[sciforge-oss] %s\n' "$*"; }
+log() { printf '[bukesiyi-sciforge] %s\n' "$*"; }
 
 stop_pid() {
     local label="$1" file="$2" pid

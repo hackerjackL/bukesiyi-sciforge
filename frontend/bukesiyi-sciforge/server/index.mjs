@@ -1,5 +1,5 @@
 /**
- * SciForge-OSS — deterministic-first idea-stage API + static UI server.
+ * 不可思议sciforge — deterministic-first idea-stage API + static UI server.
  *
  * The only source of factual artifacts is the repository's sciforge.py engine.
  * The local 0.8B model may rewrite text, but invalid output is discarded and the
@@ -27,7 +27,7 @@ import {
 } from './engine.mjs';
 
 const execFileAsync = promisify(execFile);
-const PRODUCT = 'SciForge-OSS';
+const PRODUCT = '不可思议sciforge';
 const VERSION = '1.0.0';
 const CAPABILITY_BOUNDARY =
   'Idea-stage only. Deterministic stages extract verbatim evidence; Qwen3.5-0.8B writes ' +
@@ -824,7 +824,7 @@ if (config.dev) {
         .status(503)
         .type('html')
         .send(
-          '<pre style="font:14px monospace;padding:24px">SciForge-OSS UI is not built.\n\n' +
+          '<pre style="font:14px monospace;padding:24px">不可思议sciforge UI is not built.\n\n' +
             'Run:  npm run build\n' +
             'Then: npm start</pre>'
         );
@@ -841,14 +841,14 @@ app.use((error, _req, res, _next) => {
 
 const server = app.listen(config.port, config.host, () => {
   const mode = config.dev ? 'dev (vite middleware)' : 'production';
-  console.log(`[sciforge-oss] ${mode} listening on http://${config.host}:${config.port}`);
-  console.log(`[sciforge-oss] model ${config.llm.model} @ ${config.llm.baseUrl}`);
-  console.log(`[sciforge-oss] engine ${config.engine}`);
-  console.log(`[sciforge-oss] runs   ${config.runsDir}`);
+  console.log(`[bukesiyi-sciforge] ${mode} listening on http://${config.host}:${config.port}`);
+  console.log(`[bukesiyi-sciforge] model ${config.llm.model} @ ${config.llm.baseUrl}`);
+  console.log(`[bukesiyi-sciforge] engine ${config.engine}`);
+  console.log(`[bukesiyi-sciforge] runs   ${config.runsDir}`);
 });
 
 function shutdown(signal) {
-  console.log(`[sciforge-oss] ${signal} — shutting down`);
+  console.log(`[bukesiyi-sciforge] ${signal} — shutting down`);
   server.close(() => process.exit(0));
   setTimeout(() => process.exit(0), 3000).unref();
 }

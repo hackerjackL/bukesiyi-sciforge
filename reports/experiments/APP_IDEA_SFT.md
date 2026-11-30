@@ -124,7 +124,7 @@ verifier (base encoder + verifier.pt) / npu:1  re-rank
 deterministic engine          evidence, gaps, matches, critic
 ```
 
-This is wired in `frontend/sciforge-oss/start.sh` and `server/env.mjs`
+This is wired in `frontend/bukesiyi-sciforge/start.sh` and `server/env.mjs`
 (`SCIFORGE_IDEA_BASE_URL`, `SCIFORGE_REWRITE_BASE_URL`,
 `SCIFORGE_TRANSLATE_BASE_URL`). The UI labels the split.
 

@@ -1,7 +1,7 @@
-# SciForge-OSS · Qwen3.5-0.8B on Ascend 910
+# 不可思议sciforge · Qwen3.5-0.8B on Ascend 910
 
 **2026 C4-AI 昇腾赛道 · 最终版报告**  
-代码：`main` · 权重：AtomGit Release 附件（SHA256 校验） · 演示：`demo/sciforge-oss-demo.mp4`（2:25，1920×1080）
+代码：`main` · 权重：AtomGit Release 附件（SHA256 校验） · 演示：`demo/bukesiyi-sciforge-demo.mp4`（2:25，1920×1080）
 
 ## 摘要
 
@@ -22,7 +22,7 @@ verifier           npu:1            冻结 0.8B 编码器 + verifier.pt，只重
 UI                 :18121           结果 / 提案 / 产物
 ```
 
-启动：`bash frontend/sciforge-oss/start.sh`。模型离线或校验失败时直接失败，
+启动：`bash frontend/bukesiyi-sciforge/start.sh`。模型离线或校验失败时直接失败，
 不用确定性提案回填。
 
 ## 2. 迁移与算子
@@ -93,7 +93,7 @@ token 等价。最终模型部署按并发扩展性标定（`reports/experiments
   必须为中文、数字与 `[P#]` 引用与英文提案完全一致，否则不显示。
 - 每条提案带两段逐字 span 和 DOI；UI 可下载 22 个原始产物（IDEA_DAG、
   FINAL_PROPOSAL、CRITIC_AUDIT、证据表、检索记录等）。
-- 演示视频：`demo/sciforge-oss-demo.mp4`，2:25，1920×1080，真实 UI 录制。
+- 演示视频：`demo/bukesiyi-sciforge-demo.mp4`，2:25，1920×1080，真实 UI 录制。
 
 ## 7. 复现
 
@@ -102,7 +102,7 @@ git clone https://gitcode.com/GewisLab/bukesiyi-sciforge.git
 cd qwen3_5_0.8B_ascend
 git lfs install && git lfs pull
 bash scripts/bootstrap.sh          # base LFS + app-idea SFT release asset
-bash frontend/sciforge-oss/start.sh
+bash frontend/bukesiyi-sciforge/start.sh
 ```
 
 迁移/评测：
@@ -131,8 +131,8 @@ python3 scripts/eval/verify_ab_runs.py \
 
 - 代码与文档：`main`
 - 最终权重：`qwen3.5-0.8b-app-idea.tar.gz`（release 附件，SHA256 校验）
-- 视频：`demo/sciforge-oss-demo.mp4`
-- PPT：`docs/ppt/SciForge-OSS_C4AI_2026.pptx`
+- 视频：`demo/bukesiyi-sciforge-demo.mp4`
+- PPT：`docs/ppt/bukesiyi-sciforge_C4AI_2026.pptx`
 - 报告：`reports/FINAL_REPORT_2026.pdf`
 - 关键 raw JSON：`reports/final/<dataset>_<split>_<model>.json`、`reports/experiments/appidea_ab_seed44_*.json`、
   `reports/migration/run-003/`、`reports/deployment/run-003/`

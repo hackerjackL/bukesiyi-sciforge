@@ -8,10 +8,10 @@ export function Header({ health, run, onDownload }) {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <a className="brand" href="/" aria-label="SciForge-OSS home">
+        <a className="brand" href="/" aria-label="不可思议sciforge home">
           <div className="brand-text">
             <div className="brand-title">
-              SciForge <span>OSS</span>
+              不可思议 <span>sciforge</span>
             </div>
             <div className="brand-sub">证据优先 · 创意推演</div>
           </div>

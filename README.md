@@ -1,11 +1,11 @@
-# 不可思议 + SciForge-OSS
+# 不可思议sciforge
 
 > 所获得第九届（2026）"中国高校计算机大赛—人工智能创意赛"暨昇腾 AI 创新大赛 **全国总决赛三等奖** 获奖作品开源仓库。
 
 | 项 | 内容 |
 |---|---|
 | **赛队名称** | 不可思议 |
-| **作品名称** | SciForge-OSS |
+| **作品名称** | 不可思议sciforge |
 | **参赛赛道** | 2026 中国高校计算机大赛—人工智能创意赛 · 昇腾 AI 创新大赛（C4-AI Ascend） |
 | **参赛学校** | 天津商业大学 |
 | **获奖等级** | 第九届（2026）全国总决赛 **三等奖** |
@@ -87,7 +87,7 @@ examples/                     MindSpeed-MM 示例与训练 yaml
   └── logs/raw/                         一次保留的、可引用的真实运行
 .agents/skills/sciforge-*/              精简版 SciForge idea-stage skills
 .agents/skills/_sciforge_common/        确定性 SciForge 引擎
-frontend/sciforge-oss/       证据优先控制台（Qwen 提案 + critic + verifier）
+frontend/bukesiyi-sciforge/   证据优先控制台（Qwen 提案 + critic + verifier）
 data/eval/                   冻结的公开 held-out 切片（3.1 MB，含 MANIFEST.json）
 data/COCO/                   COCO 图片 ID 清单 + caption 数据构建脚本（图片本身未收录）
 reports/                      修正后的指标；reports/final/ 是原始结果
@@ -105,7 +105,7 @@ submission/                   赛事交付 PDF（README/精度/性能/创意书/
 | `data/COCO/dataset/` COCO 图片与标注 | ~322 MB | `WITH_CAPTION=1 bash scripts/fetch_assets.sh`，或按 `data/COCO/IMAGE_IDS.json` + `scripts/fetch_coco_images.py` 从官方源重下（ID 清单与构建脚本已在仓内） |
 | `data/agentic/` 生成的 SFT 数据 | ~55 MB | `python3 scenario/agentic/build_app_idea_data.py --workers 8` 重新生成 |
 | `data/verifier/` verifier 权重 | ~31 MB | 由 `scripts/verifier/train_verifier.py` 训练 |
-| 决赛演示视频 | — | 未收录；`frontend/sciforge-oss/` 可在本地起服务复现界面 |
+| 决赛演示视频 | — | 未收录；`frontend/bukesiyi-sciforge/` 可在本地起服务复现界面 |
 
 ### 重新生成 `submission/` 下的 PDF
 
@@ -165,7 +165,7 @@ bash scripts/reproduce_npu.sh all    # 算子 / 100-iter / 评测 / COCO / 长�
 - 未实现 paged KV cache、chunked prefill、tensor parallel。MTP **已**实现在 `server.py --mtp`（batch-1 greedy）。
 - COCO 是通用图像描述，不是科学基准。
 - 本地知识库只读文本层 PDF/DOCX/MD/TXT；无文本层的扫描件会拒绝。
-- SciForge-OSS 的提案阶段需要本地 Qwen 服务，没有确定性/离线回退；Qwen 挂了会可见地失败。
+- 不可思议sciforge 的提案阶段需要本地 Qwen 服务，没有确定性/离线回退；Qwen 挂了会可见地失败。
 - 中文问题 + 英文证据会产出英文提案加模型自写的中文展示翻译；翻译不是证据，英文片段保持逐字，UI 明确标注。
 - app-idea SFT 专精提案、丢失中文→英文 query 改写，因此应用保留 base 模型做改写/anchor/翻译，SFT 只用于 `IDEA / PROPOSAL / CITE`。
 - verifier 在参考标签上训练，不在人工 gold 上；它只重排确定性候选，不能创造新想法。

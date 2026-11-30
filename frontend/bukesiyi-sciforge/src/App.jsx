@@ -357,7 +357,7 @@ export default function App() {
 
         <footer className="footer">
           <div className="footer-meta">
-            <span>SciForge-OSS · 仅到 idea stage · 不跑实验 / 不写论文</span>
+            <span>不可思议sciforge · 仅到 idea stage · 不跑实验 / 不写论文</span>
           </div>
         </footer>
       </main>

@@ -37,7 +37,7 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("result", type=Path)
     ap.add_argument("--runs-dir", type=Path,
-                    default=ROOT / "frontend/sciforge-oss/.runs")
+                    default=ROOT / "frontend/bukesiyi-sciforge/.runs")
     ap.add_argument("--json-out", type=Path, default=None)
     ap.add_argument("--md-out", type=Path, default=None)
     args = ap.parse_args()

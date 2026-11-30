@@ -68,7 +68,7 @@ python3 .agents/skills/_sciforge_common/sciforge.py idea \
   --workspace frontend/demo/out --max-final 3
 ```
 
-### Live (local OpenAI-compatible server on port 18120 (the base model started by `bash frontend/sciforge-oss/start.sh`))
+### Live (local OpenAI-compatible server on port 18120 (the base model started by `bash frontend/bukesiyi-sciforge/start.sh`))
 
 ```bash
 python3 .agents/skills/_sciforge_common/sciforge.py pipeline \

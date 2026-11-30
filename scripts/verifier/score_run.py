@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Score a completed SciForge run and write refine-logs/DECISION.json.
 
-This is the runtime path used by SciForge-OSS.  It loads the frozen base
+This is the runtime path used by 不可思议sciforge.  It loads the frozen base
 Qwen3.5-0.8B encoder and the trained verifier head, scores every candidate, and records both the
 verifier ranking and the deterministic mechanical baseline.  No scores are
 invented: if the model/head cannot load, the command exits non-zero and the UI
