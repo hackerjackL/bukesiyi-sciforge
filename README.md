@@ -84,6 +84,7 @@ examples/                     MindSpeed-MM 示例与训练 yaml
 .agents/skills/_sciforge_common/        确定性 SciForge 引擎
 frontend/sciforge-oss/       证据优先控制台（Qwen 提案 + critic + verifier）
 data/eval/                   冻结的公开 held-out 切片（3.1 MB，含 MANIFEST.json）
+data/COCO/                   COCO 图片 ID 清单 + caption 数据构建脚本（图片本身未收录）
 reports/                      修正后的指标；reports/final/ 是原始结果
 docs/ENVIRONMENT.md           确切版本、安装步骤、已知偏差
 submission/                   赛事交付 PDF（README/精度/性能/创意书/技术总结）
@@ -96,10 +97,24 @@ submission/                   赛事交付 PDF（README/精度/性能/创意书/
 | 内容 | 大小 | 获取方式 |
 |---|---|---|
 | `models/Qwen3.5-0.8B/` 模型权重 | ~1.6 GB | 从 HuggingFace `Qwen/Qwen3.5-0.8B` 下载，放到 `models/Qwen3.5-0.8B/` |
-| `data/COCO/` COCO 图片与标注 | ~322 MB | `WITH_CAPTION=1 bash scripts/fetch_assets.sh`，或 `data/COCO/IMAGE_IDS.json` + `scripts/fetch_coco_images.py` 从官方源重下 |
+| `data/COCO/dataset/` COCO 图片与标注 | ~322 MB | `WITH_CAPTION=1 bash scripts/fetch_assets.sh`，或按 `data/COCO/IMAGE_IDS.json` + `scripts/fetch_coco_images.py` 从官方源重下（ID 清单与构建脚本已在仓内） |
 | `data/agentic/` 生成的 SFT 数据 | ~55 MB | `python3 scenario/agentic/build_app_idea_data.py --workers 8` 重新生成 |
 | `data/verifier/` verifier 权重 | ~31 MB | 由 `scripts/verifier/train_verifier.py` 训练 |
 | 决赛演示视频 | — | 未收录；`frontend/sciforge-oss/` 可在本地起服务复现界面 |
+
+### 重新生成 `submission/` 下的 PDF
+
+`submission/` 里的 5 个 PDF 由 Markdown/LaTeX 源构建，改动源文件后重新生成：
+
+```bash
+bash scripts/build_deliverables.sh     # 需 pandoc + xelatex
+python3 scripts/check_claims.py        # 文档声明与原始产物一致性核对（189 项）
+```
+
+`build_deliverables.sh` 默认用 TeX Live 自带的 `FandolSong`。某些 TeX 安装
+（如 macOS 的 TinyTeX）无法按名字解析 kpathsea 字体，此时指定一个本机可用的
+CJK 字体即可：`CJK_MAINFONT="Songti SC" bash scripts/build_deliverables.sh`。
+脚本里的仓库地址从 `git remote origin` 派生，因此在开发仓与开源仓都能得到正确结果。
 
 ## 已验证结果（2026-10-23，Ascend 910）
 

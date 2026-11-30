@@ -171,7 +171,13 @@ def main() -> int:
               ".agents/skills/npu-model-server/SKILL.md",
               "reports/FINAL_REPORT_2026.md", "reports/PERFORMANCE_REPORT.md",
               "docs/ppt/slides.html", "docs/ppt/build_ppt.py"):
-        t = (ROOT / f).read_text(encoding="utf-8")
+        # The award open-source repository ships code, Skill, docs and reports
+        # but deliberately omits demo/ and other large assets, so a listed file
+        # may legitimately be absent. Only audit what is actually present.
+        path = ROOT / f
+        if not path.is_file():
+            continue
+        t = path.read_text(encoding="utf-8")
         low = t.lower()
         has_retired = any(n in t for n in retired_nums)
         has_marker = any(m in low for m in
@@ -232,7 +238,12 @@ def main() -> int:
               "docs/REPRODUCE.md", "MODEL_CARD.md", "demo/README.md",
               "demo/VOICEOVER.md", "demo/PPT_OUTLINE.md",
               "demo/cards/outro.html", "docs/ppt/build_ppt.py"):
-        t = (ROOT / f).read_text(encoding="utf-8")
+        # Same partial-checkout tolerance as above: demo/ is not shipped in the
+        # award open-source repository, so audit only the files that exist.
+        path = ROOT / f
+        if not path.is_file():
+            continue
+        t = path.read_text(encoding="utf-8")
         check("0 vs 0 bad spans" not in t and "0 vs 0** bad spans" not in t
               and "坏引文 0 vs 0" not in t and "坏 span 0 vs 0" not in t
               and "zero bad" not in t.lower() and "zero non-verbatim" not in t,
