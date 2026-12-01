@@ -10,6 +10,8 @@
 | **参赛学校** | 天津商业大学 |
 | **获奖等级** | 第九届（2026）全国总决赛 **三等奖** |
 | **代码仓库** | <https://gitcode.com/GewisLab/bukesiyi-sciforge> |
+| **开发 / 归档仓** | <https://ai.gitcode.com/GewisLab/qwen3_5_0.8B_ascend> |
+| **CANN 社区竞赛仓 PR** | <https://gitcode.com/cann/cann-ops-competitions/merge_requests/3620> |
 | **许可证** | 代码 MIT；Qwen3.5 权重 Apache-2.0（见 `MODEL_README.md`） |
 
 > **命名说明**：按赛事要求，获奖作品开源代码以「赛队名 + 作品名」命名。GitCode 仓库路径（slug）不允许出现 `+`，故显示名为 `不可思议sciforge`、URL slug 为 `bukesiyi-sciforge`。
